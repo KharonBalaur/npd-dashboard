@@ -7,7 +7,7 @@ Chuyển từ `CLAUDE.md` nguyên văn (chỉ đổi chỗ, không bỏ thông t
   token 7 ngày (gửi remember khi login), mỗi lần tải dữ liệu nếu còn dưới 3,5 ngày thì renew() đổi token mới 7 ngày.
   Đổi mật khẩu: máy chủ vô hiệu mọi token cũ và trả token mới cho phiên hiện tại; thiết bị khác phải đăng nhập lại.
   window.NPD: refresh(), logout(), user(), call(action, payload, {keepalive}), apply(kết quả), expired(), menu().
-  Đăng xuất: gửi nốt dữ liệu cá nhân; còn phần chưa lưu được thì hỏi trước khi xóa khỏi máy.
+  Đăng xuất: gửi nốt dữ liệu cá nhân (và tiến độ Học AI); còn phần chưa lưu được thì hỏi trước khi xóa khỏi máy. Khi xóa, GIỮ khóa có cờ `~dirty` (chưa gửi được) và khóa chỉ lưu trên máy (npdAcademy, npdStack) – xem `wipeLocal` trong sheets-auth.js.
 
 - `sheets-bridge.js` – Sheet → S (settingsOf, libraryOf, studyOf); thay saveFile() bằng lưu vào Sheet (TABS: Cài đặt,
   Thư viện; makePlan() so với BASE lúc tải; tab/cột thiếu → máy chủ tự tạo); dữ liệu cá nhân (npdPersonal → "mine").

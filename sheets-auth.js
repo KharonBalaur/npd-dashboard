@@ -275,6 +275,33 @@
     render(Object.assign({ mine: r.mine, practice: r.practice }, data), s.user);
   }
 
+  /* Khi đăng xuất, dữ liệu cá nhân trên máy bị xóa (máy dùng chung). NGOẠI LỆ – không xóa phần chưa có bản nào trên máy chủ, nếu không đăng nhập lại là mất:
+     - khóa có cờ "<khóa>~dirty" (tiến độ Học sử dụng AI chưa gửi được: mất mạng, máy chủ chưa cập nhật Apps Script…): giữ cả khóa lẫn cờ,
+       lần đăng nhập sau công cụ tự gộp và gửi lên;
+     - khóa chỉ lưu trên máy, chưa đồng bộ Sheet (LOCAL_ONLY): tiến độ Academy… giữ lại. */
+  const LOCAL_ONLY = ['npdAcademy', 'npdStack'];
+  function wipeLocal(username) {
+    try {
+      const who = '@' + username, keys = Object.keys(localStorage), mine = k => k.endsWith(who) || k.includes(who + '~');
+      const dirty = new Set(keys.filter(k => k.endsWith(who + '~dirty')).map(k => k.slice(0, -'~dirty'.length)));
+      keys.filter(mine).filter(k => !(dirty.has(k) || (k.endsWith('~dirty') && dirty.has(k.slice(0, -'~dirty'.length))) || LOCAL_ONLY.some(b => k === b + who)))
+        .forEach(k => localStorage.removeItem(k));
+    } catch (e) { /* bỏ qua */ }
+  }
+  // Tiến độ Học sử dụng AI: công cụ đang mở (iframe cùng origin) tự gửi nốt; công cụ đã đóng mà còn cờ chưa gửi thì gửi từ đây. Không gửi được cũng không mất (wipeLocal giữ lại).
+  async function flushAi(s) {
+    try {
+      const fr = [...document.querySelectorAll('iframe')].map(f => { try { return f.contentWindow.npdAiFlush; } catch (e) { return null; } }).find(Boolean);
+      if (fr) { await fr(); return; }
+      const KEY = 'npdAi@' + s.user.username;
+      if (localStorage.getItem(KEY + '~dirty') !== '1') return;
+      const progress = JSON.parse(localStorage.getItem(KEY));
+      if (!progress || typeof progress !== 'object') return;
+      const r = await api('ai_put', { token: s.token, progress, at: +progress.at || Date.now() });
+      if (r && r.ok && !r.stale) localStorage.removeItem(KEY + '~dirty');          // stale: máy chủ có bản mới hơn – giữ cờ, lần sau công cụ sẽ gộp
+    } catch (e) { /* giữ nguyên cờ, bản trên máy không bị xóa */ }
+  }
+
   async function logout(reload = true) {
     const s = getSession();
     if (s && reload && window.npdPersonalFlush) {                       // gửi nốt dữ liệu cá nhân vừa sửa; chưa gửi được thì hỏi trước khi xóa
@@ -282,10 +309,9 @@
       if (!saved && !confirm('Một số dữ liệu cá nhân (tiến độ game, tu luyện, hồ sơ…) chưa lưu lên máy chủ được.\n'
         + 'Đăng xuất bây giờ sẽ xóa bản trên máy này và mất phần chưa lưu.\n\nVẫn đăng xuất?')) return;
     }
+    if (s && reload) await flushAi(s);                                  // gửi nốt tiến độ Học sử dụng AI (trước khi hủy token)
     if (s) api('logout', { token: s.token }).catch(() => {});
-    if (s && s.user && reload) {                                         // máy dùng chung: xóa dữ liệu cá nhân của người này khỏi trình duyệt
-      try { Object.keys(localStorage).filter(k => k.endsWith('@' + s.user.username)).forEach(k => localStorage.removeItem(k)); } catch (e) { /* bỏ qua */ }
-    }
+    if (s && s.user && reload) wipeLocal(s.user.username);              // máy dùng chung: xóa dữ liệu cá nhân của người này khỏi trình duyệt
     store.del(STORE_KEY);
     store.del(DATA_KEY);
     if (reload) location.reload();
