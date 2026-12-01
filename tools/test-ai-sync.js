@@ -120,13 +120,13 @@ const row = () => { const t = G.sheets['AI_Progress']; return t && t.rows[1] ? J
   G.reset([['hocvien', 'MatKhauAi123', 'Học Viên', 'Member', '']]); unsupported = false;
   // 1) đăng xuất NGAY sau khi học, chưa tới 3 giây debounce
   const D = await openTool(browser, 'hocvien', 'MatKhauAi123'); await waitStatus(D.fr, 'Đã lưu ☁️', 8000);
-  await D.page.evaluate(() => { localStorage.setItem('npdCave@hocvien', '{"x":1}'); localStorage.setItem('npdAcademy@hocvien', '{"v":1,"mods":{"m":{}}}'); });
+  await D.page.evaluate(() => { localStorage.setItem('npdCave@hocvien', '{"x":1}'); localStorage.setItem('npdStack@hocvien', '{"v":1}'); });
   await learn(D.fr, 'n1-01'); ok(await status(D.fr) === 'Đang lưu...', 'vừa học xong, chưa gửi (còn "Đang lưu...")');
   await logoutNow(D.page);
   ok(row() && row().passed['n1-01'] === true, 'đăng xuất ngay: tiến độ đã được gửi lên Sheet trước khi xóa dữ liệu trên máy');
   ok((await aiKeys(D.page)).length === 0, 'tiến độ đã gửi xong → xóa khỏi máy như mọi dữ liệu cá nhân (không còn npdAi@, không còn cờ ~dirty)');
   ok(await D.page.evaluate(() => localStorage.getItem('npdCave@hocvien') === null), 'dữ liệu cá nhân khác (npdCave) vẫn bị xóa khi đăng xuất (máy dùng chung)');
-  ok(await D.page.evaluate(() => localStorage.getItem('npdAcademy@hocvien') !== null), 'tiến độ Academy (chỉ lưu trên máy, chưa có bản trên máy chủ) được giữ lại');
+  ok(await D.page.evaluate(() => localStorage.getItem('npdStack@hocvien') !== null), 'khóa chỉ lưu trên máy, chưa có bản trên máy chủ (npdStack) được giữ lại; tiến độ Academy đã đồng bộ nên xóa như dữ liệu cá nhân khác (xem test-academy-sync.js)');
   await relogin(D.page, 'hocvien', 'MatKhauAi123'); let fd = await reopen(D.page); await waitStatus(fd, 'Đã lưu ☁️', 8000);
   ok(await fd.evaluate(() => P.passed['n1-01'] === true), 'đăng nhập lại: vẫn thấy bài 1 đã đạt');
   // 2) máy chủ không với tới lúc đăng xuất: bản trên máy được giữ, đăng nhập lại thì gộp và gửi

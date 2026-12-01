@@ -278,13 +278,14 @@
   /* Khi đăng xuất, dữ liệu cá nhân trên máy bị xóa (máy dùng chung). NGOẠI LỆ – không xóa phần chưa có bản nào trên máy chủ, nếu không đăng nhập lại là mất:
      - khóa có cờ "<khóa>~dirty" (tiến độ Học sử dụng AI chưa gửi được: mất mạng, máy chủ chưa cập nhật Apps Script…): giữ cả khóa lẫn cờ,
        lần đăng nhập sau công cụ tự gộp và gửi lên;
-     - khóa chỉ lưu trên máy, chưa đồng bộ Sheet (LOCAL_ONLY): tiến độ Academy… giữ lại. */
-  const LOCAL_ONLY = ['npdAcademy', 'npdStack'];
+     - khóa chỉ lưu trên máy, chưa đồng bộ Sheet (LOCAL_ONLY: npdStack) hoặc máy chủ chưa hỗ trợ (npdMineUnsupported: Apps Script cũ chưa có khóa npdAcademy…): giữ lại. */
+  const LOCAL_ONLY = ['npdStack'];
   function wipeLocal(username) {
     try {
       const who = '@' + username, keys = Object.keys(localStorage), mine = k => k.endsWith(who) || k.includes(who + '~');
       const dirty = new Set(keys.filter(k => k.endsWith(who + '~dirty')).map(k => k.slice(0, -'~dirty'.length)));
-      keys.filter(mine).filter(k => !(dirty.has(k) || (k.endsWith('~dirty') && dirty.has(k.slice(0, -'~dirty'.length))) || LOCAL_ONLY.some(b => k === b + who)))
+      const off = new Set((window.npdMineUnsupported ? window.npdMineUnsupported() : []).map(b => b + who));   // máy chủ chưa hỗ trợ lưu khóa này: bản trên máy là bản duy nhất
+      keys.filter(mine).filter(k => !(dirty.has(k) || (k.endsWith('~dirty') && dirty.has(k.slice(0, -'~dirty'.length))) || LOCAL_ONLY.some(b => k === b + who) || off.has(k) || [...off].some(o => k === o + '~bak')))
         .forEach(k => localStorage.removeItem(k));
     } catch (e) { /* bỏ qua */ }
   }

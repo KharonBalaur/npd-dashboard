@@ -202,7 +202,11 @@
    *   - cả hai cùng đổi → giữ bản tiến xa hơn (game: nhiều kiếp / ngày sống hơn; tu luyện: nhiều bí kíp đạt hơn), bản kia cất ở
    *     <khóa>~bak@user (không gửi đi; đăng xuất thì xóa như mọi dữ liệu cá nhân). Trạng thái từng khóa: window.npdMineStatus + sự kiện "npd:mine".
    */
-  const MINE = ['npdCave', 'npdLib', 'npdOT', 'npdFairy', 'npdEng', 'npdZh', 'npdFun', 'npdIv'], mineT = {}, mineSt = {};
+  const MINE = ['npdCave', 'npdLib', 'npdOT', 'npdFairy', 'npdEng', 'npdZh', 'npdFun', 'npdIv', 'npdAcademy'], mineT = {}, mineSt = {};
+  // khóa mà Apps Script đang chạy chưa biết (bản cũ chưa có khóa này trong MINE_KEYS): chỉ lưu trên máy, không thử lại, không tính là "chưa lưu"
+  // (đăng xuất không hỏi) và sheets-auth.js KHÔNG xóa khỏi máy khi đăng xuất (window.npdMineUnsupported)
+  const mineOff = {};
+  window.npdMineUnsupported = () => Object.keys(mineOff);
   let mineFor = '';                                                        // tài khoản đã nhận bản từ máy chủ: trước đó chỉ ghi trên máy, không gửi
   const me = () => (window.NPD && NPD.user() || {}).username || '';
   const readLocal = base => { try { return JSON.parse(localStorage.getItem(base + '@' + me())); } catch (e) { return null; } };
@@ -210,7 +214,7 @@
   const hashOf = v => { const s = JSON.stringify(v === undefined ? null : v); let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0; return h.toString(36) + '.' + s.length.toString(36); };
   const syncAll = () => { try { return JSON.parse(localStorage.getItem('npdMineSync@' + me())) || {}; } catch (e) { return {}; } };
   const syncSet = (base, h) => { const o = syncAll(); o[base] = h; try { localStorage.setItem('npdMineSync@' + me(), JSON.stringify(o)); } catch (e) { /* bỏ qua */ } };
-  const unsynced = base => { const v = readLocal(base); return v != null && hashOf(v) !== syncAll()[base]; };
+  const unsynced = base => { if (mineOff[base]) return false; const v = readLocal(base); return v != null && hashOf(v) !== syncAll()[base]; };
   const mineStatus = (base, st, msg) => { mineSt[base] = { st, msg: msg || '', at: Date.now() }; window.npdMineStatus = mineSt;
     document.dispatchEvent(new CustomEvent('npd:mine', { detail: { key: base, st, msg: msg || '' } })); };
   // chốt chặn cho tiến độ game (npdFun): bản "trống" = chưa có đời, kiếp nào, sách nào; "danh tính đời" = tên + ngày sinh + nơi sinh + chủng tộc
@@ -220,6 +224,7 @@
   const progressOf = (base, v) => {
     if (!v || typeof v !== 'object') return 0;
     if (base === 'npdFun') { const g = v.gen || {}, L = g.life || {}; return (+g.lives || 0) * 1e6 + ((g.books || []).length + (g.arch || []).length) * 1e4 + (+L.days || (+L.age || 0) * 365) / 100 + Object.values(v.plays || {}).reduce((a, b) => a + (+b || 0), 0) / 1e3; }
+    if (base === 'npdAcademy') return Object.values(v.mods || {}).reduce((a, m) => a + (m && m.basics ? 1 : 0) + (m && m.adv ? 1 : 0) + (m && m.badge ? 3 : 0) + (+(m || {}).best || 0) / 100, 0) * 1e3 + Object.keys(v.known || {}).length + (v.exam && v.exam.gold ? 1e5 : 0);
     if (base === 'npdLib') return Object.keys(v.done || {}).length * 1e4 + (+v.answered || 0) + (+v.stones || 0) / 1e3;
     if (base === 'npdIv') return Object.values(v.seen || {}).reduce((a, b) => a + (+b || 0), 0) + Object.keys(v.read || {}).length + Object.values(v.sp || {}).reduce((a, b) => a + (+(b || {}).n || 0), 0) + Object.keys(v.notes || {}).length;
     return -1;                                                             // khóa khác: không đoán, giữ bản máy chủ
@@ -227,7 +232,7 @@
   const schedule = (base, ms, tries) => { clearTimeout(mineT[base]); mineT[base] = setTimeout(() => sendMine(base, tries || 0), ms); };
   function sendMine(base, tries = 0, keepalive = false) {                  // gửi bản mới nhất trong trình duyệt lúc gửi
     mineT[base] = 0; const v = readLocal(base);
-    if (v == null) return Promise.resolve(true);
+    if (v == null || mineOff[base]) return Promise.resolve(true);
     const h = hashOf(v);
     if (h === syncAll()[base]) { mineStatus(base, 'ok'); return Promise.resolve(true); }   // đã khớp máy chủ
     if (base === 'npdFun' && funEmpty(v) && syncAll()[base]) { mineStatus(base, 'err', 'Bản trên máy đang trống – không ghi đè tiến độ đã lưu trên máy chủ'); return Promise.resolve(false); }   // không bao giờ ghi bản trống đè bản đã lưu
@@ -239,6 +244,7 @@
         if (NPD.user() && NPD.expired) NPD.expired();
         return false;
       }
+      if (r && r.ok === false && /Khóa không hợp lệ/i.test(String(r.error || '')) && !r.expired) { mineOff[base] = true; mineStatus(base, 'local', 'Máy chủ chưa hỗ trợ lưu mục này (cần cập nhật Apps Script): chỉ lưu trên máy này'); return true; }
       throw new Error((r && r.error) || 'Máy chủ không trả lời');
     }).catch(e => {
       console.warn('Personal data not saved:', base, e.message);
