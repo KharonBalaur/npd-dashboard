@@ -70,4 +70,7 @@ Chuyển từ `CLAUDE.md` nguyên văn (chỉ đổi chỗ, không bỏ thông t
   Mở công cụ: ai_get → gộp với localStorage: bản có `at` mới hơn làm gốc, bản cũ chỉ BỔ SUNG bài đã đạt / điểm cao hơn (trừ khi bản mới hơn Reset sau đó: `rs`). Lưu: `save()` ghi localStorage ngay + đặt `at`,
   gửi Sheet sau 3 giây không sửa; cờ chưa gửi ở localStorage `<khóa>~dirty`; mất mạng / lỗi → thử lại khi `online`, mỗi 30 giây, backoff 5–120 giây, và khi ẩn / đóng trang (keepalive). Server từ chối bản cũ hơn (`stale`, trả bản đang lưu) → trang gộp rồi gửi lại.
   Góc trái dưới: "Đã lưu ☁️" / "Đang lưu..." / "Chỉ lưu trên máy này" (chạy riêng, chưa đăng nhập, mất mạng, hoặc Apps Script chưa cập nhật). Chỉ thêm trường `at`, `rs`; không đổi định dạng cũ.
-  Kiểm thử: `node tools/test-ai-sync.js` (2 trình duyệt cùng tài khoản; cần Playwright) và phần "Tiến độ AI" trong `node tools/test-auth.js`.
+  Đăng xuất (sheets-auth.js `logout`): trước khi hủy token gửi nốt tiến độ AI (công cụ đang mở: `window.npdAiFlush()` = `Sync.flush()`; đã đóng mà còn cờ `~dirty`: web chính gọi `ai_put`); sau đó `wipeLocal` xóa dữ liệu cá nhân trên máy NHƯNG giữ lại
+  (1) khóa có cờ `~dirty` (chưa gửi được: mất mạng, Apps Script chưa cập nhật… – lần đăng nhập sau công cụ tự gộp và gửi) và (2) khóa chỉ lưu trên máy, chưa đồng bộ Sheet (`LOCAL_ONLY`: npdAcademy, npdStack). Trước đây mọi khóa `…@user` bị xóa nên đăng xuất ngay
+  sau khi học (chưa tới 3 giây) hoặc khi máy chủ chưa cập nhật Apps Script là mất sạch tiến độ.
+  Kiểm thử: `node tools/test-ai-sync.js` (2 trình duyệt cùng tài khoản + phần đăng xuất / đăng nhập lại; cần Playwright) và phần "Tiến độ AI" trong `node tools/test-auth.js`.
