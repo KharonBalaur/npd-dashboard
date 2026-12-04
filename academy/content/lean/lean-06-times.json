@@ -1,0 +1,187 @@
+{
+  "id": "lean-06-times",
+  "title": "Takt Time – Cycle Time – Lead Time",
+  "edition": "Lean · Công thức cơ bản",
+  "icon": "⏱️",
+  "flow": [
+    "Nhu cầu",
+    "Takt",
+    "Cycle",
+    "Lead"
+  ],
+  "basics": [
+    {
+      "heading": "Takt Time – nhịp của khách hàng",
+      "body": "**Takt time** là khoảng thời gian tối đa để làm ra một sản phẩm **sao cho đáp ứng nhu cầu khách hàng**:\n**Takt = Thời gian làm việc khả dụng ÷ Nhu cầu khách hàng**.\nThời gian khả dụng đã trừ nghỉ, họp đầu ca, bảo trì theo kế hoạch. Takt là mục tiêu của dây chuyền, không phải tốc độ máy chạy được.",
+      "example": "Ca 480 phút, trừ nghỉ và họp 60 phút → 420 phút = 25.200 giây. Nhu cầu 420 sản phẩm → takt = 25.200 ÷ 420 = **60 giây**."
+    },
+    {
+      "heading": "Cycle Time – thời gian của quá trình",
+      "body": "**Cycle time (C/T)** là thời gian thực tế để một công đoạn hoàn thành một sản phẩm (từ lúc bắt đầu làm sản phẩm này đến lúc bắt đầu sản phẩm kế tiếp). Mỗi công đoạn có C/T riêng.\nNguyên tắc: **C/T của mọi công đoạn nên ≤ takt time**; công đoạn có C/T lớn hơn takt là điểm nghẽn.",
+      "example": "Trạm hàn tab pin có C/T 72 giây trong khi takt là 60 giây: sẽ không bao giờ đáp ứng nhu cầu nếu chỉ có một trạm."
+    },
+    {
+      "heading": "Lead Time – thời gian khách hàng chờ",
+      "body": "**Lead time** là tổng thời gian từ lúc có yêu cầu (hoặc nguyên liệu vào) đến khi sản phẩm hoàn tất giao đi, bao gồm cả **thời gian chờ**. Lead time thường dài hơn tổng cycle time rất nhiều vì sản phẩm phần lớn thời gian nằm chờ trong tồn kho giữa các bước.\n**Process Cycle Efficiency (PCE) = Thời gian giá trị gia tăng ÷ Lead time**.",
+      "example": "Giá trị gia tăng 120 giây, lead time 4 giờ (14.400 giây) → PCE ≈ 0,83%: hơn 99% thời gian sản phẩm không được gia công."
+    },
+    {
+      "heading": "Phân biệt nhanh",
+      "body": "- **Takt** là thứ khách hàng đòi hỏi (nhịp cần có).\n- **Cycle time** là thứ quá trình đang làm được (nhịp thực tế mỗi công đoạn).\n- **Lead time** là tổng thời gian của cả dòng chảy.\nMục tiêu: cycle time các công đoạn gần và ≤ takt; giảm lead time bằng cách giảm chờ đợi và tồn kho.",
+      "example": "Nếu takt = 60 s và C/T = 45 s thì có dư năng lực; nếu C/T = 70 s thì thiếu."
+    },
+    {
+      "heading": "Các lỗi hay gặp",
+      "body": "Dùng thời gian máy lý thuyết thay vì thời gian khả dụng thực tế; quên trừ thời gian nghỉ; lấy cycle time của một lần đo tốt nhất thay vì thời gian thường gặp; nhầm cycle time với lead time; dùng takt cố định khi nhu cầu thay đổi (cần cập nhật định kỳ).",
+      "example": "Nhu cầu tăng từ 420 lên 525 sản phẩm/ngày: takt mới = 25.200 ÷ 525 = 48 giây, phải cân bằng lại chuyền."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Công thức takt time là?",
+      "options": [
+        "Tổng cycle time các công đoạn",
+        "Thời gian làm việc khả dụng ÷ nhu cầu khách hàng",
+        "Thời gian máy chạy ÷ số máy",
+        "Lead time ÷ số ca"
+      ],
+      "answer": 1,
+      "explain": "Takt = available time ÷ customer demand."
+    },
+    {
+      "q": "Ca 25.200 giây khả dụng, nhu cầu 420 sản phẩm. Takt time?",
+      "options": [
+        "50 giây",
+        "70 giây",
+        "60 giây",
+        "120 giây"
+      ],
+      "answer": 2,
+      "explain": "25.200 ÷ 420 = 60."
+    },
+    {
+      "q": "Nhu cầu tăng lên 525 sản phẩm/ngày (cùng 25.200 giây). Takt mới?",
+      "options": [
+        "60 giây",
+        "52 giây",
+        "42 giây",
+        "48 giây"
+      ],
+      "answer": 3,
+      "explain": "25.200 ÷ 525 = 48."
+    },
+    {
+      "q": "Cycle time là gì?",
+      "options": [
+        "Thời gian thực tế một công đoạn làm xong một sản phẩm",
+        "Thời gian khách hàng chờ",
+        "Thời gian nghỉ giữa các ca",
+        "Thời gian bảo trì"
+      ],
+      "answer": 0,
+      "explain": "C/T là nhịp thực tế của công đoạn."
+    },
+    {
+      "q": "Công đoạn có C/T lớn hơn takt time thì?",
+      "options": [
+        "Luôn là công đoạn tốt nhất",
+        "Là điểm nghẽn, không đáp ứng được nhu cầu",
+        "Cần giảm takt time",
+        "Không ảnh hưởng gì"
+      ],
+      "answer": 1,
+      "explain": "Năng lực công đoạn thấp hơn nhu cầu."
+    },
+    {
+      "q": "Lead time khác tổng cycle time ở điểm nào?",
+      "options": [
+        "Lead time luôn nhỏ hơn",
+        "Lead time chỉ tính ở công đoạn cuối",
+        "Lead time gồm cả thời gian chờ giữa các bước",
+        "Hai khái niệm giống nhau"
+      ],
+      "answer": 2,
+      "explain": "Sản phẩm thường nằm chờ phần lớn lead time."
+    },
+    {
+      "q": "Giá trị gia tăng 120 giây, lead time 14.400 giây. PCE xấp xỉ?",
+      "options": [
+        "8,3%",
+        "12%",
+        "83%",
+        "0,83%"
+      ],
+      "answer": 3,
+      "explain": "120 ÷ 14.400 ≈ 0,0083."
+    },
+    {
+      "q": "Điều nào là sai lầm khi tính takt time?",
+      "options": [
+        "Dùng thời gian máy lý thuyết, không trừ nghỉ và bảo trì",
+        "Trừ thời gian họp đầu ca",
+        "Cập nhật khi nhu cầu thay đổi",
+        "Dùng nhu cầu trung bình đã xác nhận"
+      ],
+      "answer": 0,
+      "explain": "Takt phải dựa trên thời gian khả dụng thực tế."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "OEE và takt",
+      "body": "Khi thời gian khả dụng đã gồm cả dừng máy thường gặp, hãy nhân hệ số hiệu suất thiết bị (OEE) để ước tính năng lực thực tế trước khi so với takt."
+    },
+    {
+      "heading": "Pitch và nhịp quản lý",
+      "body": "Pitch = takt × số lượng đóng gói của một thùng; dùng để quản lý nhịp xuất hàng và cập nhật bảng theo dõi theo từng pitch thay vì từng sản phẩm."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Takt time",
+      "vi": "Nhịp khách hàng",
+      "def": "Thời gian khả dụng ÷ nhu cầu khách hàng."
+    },
+    {
+      "en": "Cycle time (C/T)",
+      "vi": "Thời gian chu kỳ",
+      "def": "Thời gian thực tế mỗi công đoạn làm xong một sản phẩm."
+    },
+    {
+      "en": "Lead time",
+      "vi": "Thời gian cung ứng",
+      "def": "Tổng thời gian từ yêu cầu đến giao hàng, gồm cả chờ."
+    },
+    {
+      "en": "Throughput time",
+      "vi": "Thời gian dòng chảy",
+      "def": "Thời gian một sản phẩm đi qua toàn bộ quá trình sản xuất."
+    },
+    {
+      "en": "Value-added time",
+      "vi": "Thời gian giá trị gia tăng",
+      "def": "Thời gian thật sự biến đổi sản phẩm theo ý khách hàng."
+    },
+    {
+      "en": "PCE",
+      "vi": "Hiệu suất chu kỳ quá trình",
+      "def": "Thời gian giá trị gia tăng ÷ lead time."
+    },
+    {
+      "en": "Pitch",
+      "vi": "Nhịp quản lý",
+      "def": "Takt × số lượng một thùng, dùng để theo dõi nhịp."
+    },
+    {
+      "en": "OEE",
+      "vi": "Hiệu suất thiết bị tổng thể",
+      "def": "Tích của khả dụng, hiệu suất và chất lượng."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lean Enterprise Institute – Lean Lexicon",
+      "url": "https://www.lean.org/lexicon-terms/"
+    }
+  ]
+}

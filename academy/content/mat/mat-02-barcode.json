@@ -1,0 +1,198 @@
+{
+  "id": "mat-02-barcode",
+  "title": "Barcode – Mã vạch",
+  "edition": "Truy xuất nguồn gốc · GS1",
+  "icon": "🔳",
+  "flow": [
+    "Dữ liệu",
+    "Tạo mã",
+    "In / khắc",
+    "Đọc",
+    "Truy xuất"
+  ],
+  "basics": [
+    {
+      "heading": "Mã vạch để làm gì?",
+      "body": "Mã vạch giúp **nhận dạng và truy xuất** sản phẩm, vật tư, lô hàng bằng máy đọc, giảm nhập tay và sai sót. Trong nhà máy: mã serial trên nhãn sản phẩm, mã lô vật tư, mã vị trí kho. Liên kết với hệ thống (MES, ERP) giúp truy ngược lô vật tư, thông số máy và kết quả kiểm tra khi có khiếu nại.\nMã vạch có hai nhóm: **1D** (vạch đọc một chiều) và **2D** (ma trận).",
+      "example": "Quét mã serial trên pack pin để thấy lô cell, kết quả test điện và công nhân thao tác."
+    },
+    {
+      "heading": "Mã vạch 1D thường gặp",
+      "body": "- **Code 39**: chữ in hoa, số và vài ký tự đặc biệt; mật độ thấp, dễ in, bền.\n- **Code 128**: mã hóa nhiều ký tự (ASCII), mật độ cao, có ký tự kiểm tra; phổ biến trong logistics.\n- **EAN-13 / UPC-A**: mã hàng hóa bán lẻ (GS1), 13 / 12 chữ số, trong đó có chữ số kiểm tra.\n- **ITF-14**: mã trên thùng carton.\nChọn loại theo dữ liệu cần mã hóa, không gian in và yêu cầu khách hàng.",
+      "example": "Nhãn thùng dùng Code 128 để chứa mã lô chữ-số; sản phẩm bán lẻ dùng EAN-13."
+    },
+    {
+      "heading": "Mã vạch 2D thường gặp",
+      "body": "- **QR Code**: chứa nhiều dữ liệu, đọc nhanh bằng camera, có thể mã hóa URL.\n- **Data Matrix**: rất nhỏ gọn, thường dùng để **khắc trực tiếp lên chi tiết (DPM – Direct Part Marking)** trong ô tô, điện tử.\n- **PDF417**: mã xếp chồng, chứa nhiều dữ liệu.\nMã 2D có khả năng **sửa lỗi**: QR có 4 mức L ≈ 7%, M ≈ 15%, Q ≈ 25%, H ≈ 30% phần dữ liệu có thể bị hỏng mà vẫn đọc được.",
+      "example": "Chi tiết kim loại nhỏ khắc laser Data Matrix 3 × 3 mm; nhãn thùng dùng QR chứa liên kết tới thông tin lô."
+    },
+    {
+      "heading": "Chất lượng mã và nguyên nhân lỗi đọc",
+      "body": "Một mã đọc tốt cần: **vùng trống (quiet zone)** đủ rộng quanh mã, **độ tương phản** cao, **kích thước module (X-dimension)** phù hợp độ phân giải máy đọc, bề mặt không bóng chói, mã không hư hại hay nhòe.\nCác tiêu chuẩn đánh giá chất lượng in (verification) như **ISO/IEC 15416** (mã 1D) và **ISO/IEC 15415** (mã 2D in) cho điểm hạng A–F; chi tiết khắc trực tiếp dùng ISO/IEC TR 29158.",
+      "example": "Mã in mờ do đầu in bẩn nên tỉ lệ đọc lỗi 2%: hạ cấp chất lượng xuống C và được phát hiện bằng verifier."
+    },
+    {
+      "heading": "Quản lý mã vạch trong nhà máy",
+      "body": "- Kiểm soát **định dạng và cấp phát số serial** (không trùng, đúng thứ tự).\n- Kiểm tra mã sau in (đọc thử, verifier định kỳ) và hiệu chuẩn máy đọc.\n- Kiểm soát thay đổi khi đổi định dạng nhãn, tiêu chuẩn của khách.\n- Liên kết mã với dữ liệu quá trình để truy xuất theo yêu cầu.\n- Có kế hoạch xử lý khi nhãn bị hư hoặc không đọc được.",
+      "example": "Hai pack pin trùng serial do lỗi cấp số: khi khiếu nại không phân biệt được pack nào, phải thu hồi cả hai lô."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Loại mã nào thường dùng để khắc trực tiếp lên chi tiết nhỏ (DPM)?",
+      "options": [
+        "EAN-13",
+        "ITF-14",
+        "Data Matrix",
+        "Code 39"
+      ],
+      "answer": 2,
+      "explain": "Data Matrix nhỏ gọn và có sửa lỗi nên phù hợp khắc laser."
+    },
+    {
+      "q": "EAN-13 có bao nhiêu chữ số (gồm chữ số kiểm tra)?",
+      "options": [
+        "8",
+        "12",
+        "14",
+        "13"
+      ],
+      "answer": 3,
+      "explain": "EAN-13 có 13 chữ số, trong đó 1 chữ số kiểm tra."
+    },
+    {
+      "q": "QR Code mức sửa lỗi H có thể chịu hỏng khoảng bao nhiêu dữ liệu?",
+      "options": [
+        "Khoảng 30%",
+        "Khoảng 7%",
+        "Khoảng 15%",
+        "Khoảng 50%"
+      ],
+      "answer": 0,
+      "explain": "L ≈ 7%, M ≈ 15%, Q ≈ 25%, H ≈ 30%."
+    },
+    {
+      "q": "Vùng trống quanh mã (quiet zone) có vai trò gì?",
+      "options": [
+        "Tăng dữ liệu chứa trong mã",
+        "Giúp máy đọc xác định biên mã",
+        "Làm mã đẹp hơn",
+        "Giảm chi phí in"
+      ],
+      "answer": 1,
+      "explain": "Thiếu quiet zone gây lỗi đọc."
+    },
+    {
+      "q": "Mã vạch nào mật độ cao, mã hóa nhiều ký tự ASCII và phổ biến trong logistics?",
+      "options": [
+        "Code 39",
+        "EAN-13",
+        "Code 128",
+        "ITF-14"
+      ],
+      "answer": 2,
+      "explain": "Code 128 hỗ trợ toàn bộ ASCII với mật độ cao."
+    },
+    {
+      "q": "Mục đích của chữ số kiểm tra (check digit)?",
+      "options": [
+        "Tăng kích thước mã",
+        "Giấu dữ liệu",
+        "Đếm số lần quét",
+        "Phát hiện đọc sai hoặc nhập sai"
+      ],
+      "answer": 3,
+      "explain": "Giá trị kiểm tra giúp phát hiện lỗi."
+    },
+    {
+      "q": "Tiêu chuẩn nào dùng đánh giá chất lượng in mã vạch 1D?",
+      "options": [
+        "ISO/IEC 15416",
+        "ISO 9001",
+        "ISO 14001",
+        "ISO 2859-1"
+      ],
+      "answer": 0,
+      "explain": "ISO/IEC 15416 là phương pháp thử chất lượng in mã 1D."
+    },
+    {
+      "q": "Hậu quả khi cấp phát trùng số serial là gì?",
+      "options": [
+        "Mã dễ đọc hơn",
+        "Không truy xuất chính xác được sản phẩm khi có khiếu nại",
+        "Chi phí in giảm",
+        "Không ảnh hưởng gì"
+      ],
+      "answer": 1,
+      "explain": "Serial phải duy nhất để truy xuất đúng."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "Mã GS1 và chuỗi dữ liệu",
+      "body": "GS1 quy định cấu trúc mã hàng hóa (GTIN) và các Application Identifier (AI) để mã hóa lô, hạn dùng, serial trong GS1-128 hoặc GS1 DataMatrix. Dùng khi khách hàng yêu cầu."
+    },
+    {
+      "heading": "Đọc mã trong điều kiện nhà máy",
+      "body": "Ánh sáng, dầu, bụi, bề mặt cong, tốc độ chuyền đều ảnh hưởng. Chọn máy đọc công nghiệp phù hợp, thiết kế vị trí, chiếu sáng và kiểm tra tỉ lệ đọc (read rate) trong quá trình."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Barcode",
+      "vi": "Mã vạch",
+      "def": "Biểu tượng mã hóa dữ liệu để máy đọc."
+    },
+    {
+      "en": "1D / 2D",
+      "vi": "Một chiều / hai chiều",
+      "def": "Hai nhóm mã vạch."
+    },
+    {
+      "en": "Code 128",
+      "vi": "Mã Code 128",
+      "def": "Mã 1D mật độ cao, mã hóa ASCII."
+    },
+    {
+      "en": "Code 39",
+      "vi": "Mã Code 39",
+      "def": "Mã 1D chữ hoa, số và vài ký tự."
+    },
+    {
+      "en": "QR Code",
+      "vi": "Mã QR",
+      "def": "Mã 2D có dữ liệu lớn và sửa lỗi."
+    },
+    {
+      "en": "Data Matrix",
+      "vi": "Mã Data Matrix",
+      "def": "Mã 2D nhỏ gọn, dùng cho DPM."
+    },
+    {
+      "en": "Quiet zone",
+      "vi": "Vùng trống",
+      "def": "Khoảng trắng bắt buộc quanh mã."
+    },
+    {
+      "en": "X-dimension",
+      "vi": "Kích thước module",
+      "def": "Độ rộng của một module (vạch / ô nhỏ nhất)."
+    },
+    {
+      "en": "Verifier",
+      "vi": "Thiết bị kiểm định chất lượng mã",
+      "def": "Thiết bị chấm hạng chất lượng in theo ISO."
+    },
+    {
+      "en": "DPM",
+      "vi": "Khắc trực tiếp lên chi tiết",
+      "def": "Direct Part Marking bằng laser, chấm kim, ..."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GS1 – Barcodes",
+      "url": "https://www.gs1.org/standards/barcodes"
+    }
+  ]
+}

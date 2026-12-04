@@ -1,0 +1,188 @@
+{
+  "id": "lean-09-stdwork",
+  "title": "Standard Work – Công việc tiêu chuẩn",
+  "edition": "Lean · TPS",
+  "icon": "📘",
+  "flow": [
+    "Takt",
+    "Trình tự",
+    "WIP chuẩn",
+    "Chuẩn hóa",
+    "Cải tiến"
+  ],
+  "basics": [
+    {
+      "heading": "Standard Work là gì?",
+      "body": "**Standard Work** là cách làm công việc **hiện tại tốt nhất đã được thống nhất**, ghi lại rõ ràng và được mọi người tuân theo. Nó không phải là bản quy định cứng nhắc: nó là **đường cơ sở để cải tiến** – cải tiến thành công thì cập nhật chuẩn mới.\nLợi ích: chất lượng ổn định, đào tạo nhanh, dễ phát hiện bất thường, an toàn hơn.",
+      "example": "Hai ca cùng lắp một sản phẩm nhưng một ca siết vít trước, một ca lắp gioăng trước: lỗi khác nhau theo ca. Standard Work chốt một thứ tự."
+    },
+    {
+      "heading": "Ba yếu tố",
+      "body": "1) **Takt time** – nhịp yêu cầu.\n2) **Trình tự công việc (work sequence)** – thứ tự thao tác người vận hành thực hiện.\n3) **Standard WIP** – lượng bán thành phẩm tối thiểu cần giữ trong quá trình để vận hành trôi chảy.\nThiếu một trong ba thì chuẩn chưa đầy đủ.",
+      "example": "Standard WIP giữa hai trạm là 2 sản phẩm: nhiều hơn thì dồn tồn, ít hơn thì trạm sau chờ."
+    },
+    {
+      "heading": "Các biểu mẫu thường dùng",
+      "body": "- **Process Capacity Table**: năng lực từng công đoạn và máy.\n- **Standard Work Combination Table**: kết hợp thời gian thao tác của người và máy, cho thấy chờ đợi.\n- **Standard Work Chart**: sơ đồ bố trí, vị trí, trình tự, số lượng chuẩn.\n- **Hướng dẫn công việc (WI / Job Instruction)**: từng bước thao tác kèm điểm chính (an toàn, chất lượng, mẹo).",
+      "example": "WI có ảnh từng bước, ghi rõ lực siết, điểm kiểm tra và hành động khi bất thường."
+    },
+    {
+      "heading": "SDCA và PDCA",
+      "body": "**SDCA** (Standardize – Do – Check – Act) duy trì chuẩn hiện tại; **PDCA** cải tiến chuẩn. Khi quá trình ổn định thì dùng SDCA để giữ; khi cần cải tiến thì dùng PDCA, sau đó chuẩn hóa lại. Hai chu trình xoay vòng như bánh xe cải tiến.",
+      "example": "Siết vít đạt Cpk tốt: dùng SDCA duy trì; khi muốn giảm thời gian thì chạy PDCA để thử cách mới."
+    },
+    {
+      "heading": "Liên hệ với chất lượng ô tô",
+      "body": "Standard Work gắn với **WI** và **Control Plan**: thông số, tần suất kiểm, kế hoạch phản ứng phải khớp. Khi PFMEA thay đổi, cập nhật Standard Work / WI. Để chuẩn có sức sống: đào tạo, xác nhận người vận hành đã hiểu, và đánh giá việc tuân thủ định kỳ (layered process audit).",
+      "example": "Control Plan yêu cầu test rò 100%; WI phải ghi rõ cách thực hiện, tiêu chí đạt và việc làm khi rò."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Standard Work là gì?",
+      "options": [
+        "Danh sách quy định cấm",
+        "Kế hoạch bảo trì",
+        "Bảng lương theo sản phẩm",
+        "Cách làm tốt nhất hiện tại đã thống nhất và ghi lại"
+      ],
+      "answer": 3,
+      "explain": "Chuẩn là đường cơ sở để cải tiến."
+    },
+    {
+      "q": "Ba yếu tố của Standard Work?",
+      "options": [
+        "Takt time, trình tự công việc, standard WIP",
+        "Cycle time, lead time, chi phí",
+        "5S, kanban, andon",
+        "Plan, Do, Check"
+      ],
+      "answer": 0,
+      "explain": "Đây là ba yếu tố cốt lõi theo TPS."
+    },
+    {
+      "q": "Standard WIP là gì?",
+      "options": [
+        "Tổng tồn kho kho thành phẩm",
+        "Lượng bán thành phẩm tối thiểu cần giữ để vận hành trôi chảy",
+        "Số lượng đơn hàng",
+        "Số người trong ca"
+      ],
+      "answer": 1,
+      "explain": "Standard WIP giúp công đoạn không chờ nhưng không dồn tồn."
+    },
+    {
+      "q": "Biểu mẫu nào thể hiện sự kết hợp thời gian giữa người và máy?",
+      "options": [
+        "Pareto chart",
+        "Control chart",
+        "Standard Work Combination Table",
+        "Check sheet"
+      ],
+      "answer": 2,
+      "explain": "Combination table cho thấy chờ đợi và nhịp của người và máy."
+    },
+    {
+      "q": "SDCA dùng để làm gì?",
+      "options": [
+        "Phát minh sản phẩm mới",
+        "Tuyển dụng",
+        "Báo cáo tài chính",
+        "Duy trì chuẩn hiện tại"
+      ],
+      "answer": 3,
+      "explain": "Standardize – Do – Check – Act để giữ ổn định."
+    },
+    {
+      "q": "Sau cải tiến thành công, việc cần làm?",
+      "options": [
+        "Cập nhật Standard Work / WI và đào tạo",
+        "Quay lại cách cũ",
+        "Chỉ ghi vào sổ cá nhân",
+        "Chờ năm sau"
+      ],
+      "answer": 0,
+      "explain": "Chuẩn hóa để giữ kết quả."
+    },
+    {
+      "q": "Standard Work liên hệ với Control Plan thế nào?",
+      "options": [
+        "Hai tài liệu độc lập",
+        "Thông số, tần suất kiểm và hành động phản ứng phải khớp nhau",
+        "Control Plan thay thế Standard Work",
+        "Standard Work thay thế FMEA"
+      ],
+      "answer": 1,
+      "explain": "Ba tài liệu PFMEA, Control Plan, WI cần nhất quán."
+    },
+    {
+      "q": "Standard Work có nghĩa là không được cải tiến. Nhận định này?",
+      "options": [
+        "Đúng, chuẩn là bất biến",
+        "Đúng với công nhân mới",
+        "Sai; chuẩn là nền để cải tiến liên tục",
+        "Đúng khi có kiểm toán"
+      ],
+      "answer": 2,
+      "explain": "Kaizen cải tiến chuẩn; chuẩn mới được cập nhật."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "Job Instruction và điểm chính",
+      "body": "Phương pháp huấn luyện công việc (TWI JI) gồm 4 bước: chuẩn bị người học, trình bày công việc, cho thử, theo dõi. Mỗi bước thao tác nêu \"điểm chính\" và lý do."
+    },
+    {
+      "heading": "Kiểm tra tuân thủ",
+      "body": "Layered process audit hoặc đi gemba định kỳ kiểm tra người vận hành làm đúng chuẩn; chênh lệch có thể là dấu hiệu chuẩn chưa thực tế."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Standard Work",
+      "vi": "Công việc tiêu chuẩn",
+      "def": "Cách làm hiện tại tốt nhất, ghi lại và tuân thủ."
+    },
+    {
+      "en": "Work sequence",
+      "vi": "Trình tự công việc",
+      "def": "Thứ tự thao tác của người vận hành."
+    },
+    {
+      "en": "Standard WIP",
+      "vi": "Bán thành phẩm chuẩn",
+      "def": "Lượng WIP tối thiểu cần để vận hành."
+    },
+    {
+      "en": "Combination table",
+      "vi": "Bảng kết hợp công việc",
+      "def": "Biểu mẫu kết hợp thời gian người và máy."
+    },
+    {
+      "en": "Job Instruction (JI)",
+      "vi": "Hướng dẫn thao tác",
+      "def": "Phương pháp đào tạo công việc theo các bước và điểm chính."
+    },
+    {
+      "en": "SDCA",
+      "vi": "Chuẩn hóa – Thực hiện – Kiểm tra – Hành động",
+      "def": "Chu trình duy trì chuẩn."
+    },
+    {
+      "en": "WI",
+      "vi": "Hướng dẫn công việc",
+      "def": "Tài liệu mô tả chi tiết cách thực hiện một thao tác."
+    },
+    {
+      "en": "Layered process audit",
+      "vi": "Đánh giá quá trình theo lớp",
+      "def": "Kiểm tra ngắn nhiều cấp quản lý tại chuyền."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lean Enterprise Institute – Lean Lexicon",
+      "url": "https://www.lean.org/lexicon-terms/"
+    }
+  ]
+}

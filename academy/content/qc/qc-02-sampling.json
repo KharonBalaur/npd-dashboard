@@ -1,0 +1,191 @@
+{
+  "id": "qc-02-sampling",
+  "title": "Sampling – Lấy mẫu",
+  "edition": "Kiến thức nền tảng",
+  "icon": "🧮",
+  "flow": [
+    "Lô",
+    "Chọn mẫu",
+    "Kiểm",
+    "Quyết định lô"
+  ],
+  "basics": [
+    {
+      "heading": "Vì sao lấy mẫu?",
+      "body": "Kiểm 100% tốn thời gian, không thực tế với kiểm phá hủy (kéo đứt, thử rơi) và vẫn có sai sót. **Lấy mẫu** là kiểm một phần lô rồi ra quyết định cho cả lô.\nVì chỉ nhìn một phần nên luôn có rủi ro: **rủi ro nhà sản xuất (α)** – lô tốt bị loại nhầm; **rủi ro người tiêu dùng (β)** – lô xấu bị nhận nhầm. Kế hoạch lấy mẫu tốt cân bằng hai rủi ro này.",
+      "example": "Thử rơi vỏ bình xịt là kiểm phá hủy, chỉ có thể làm trên mẫu."
+    },
+    {
+      "heading": "Cách chọn mẫu",
+      "body": "- **Ngẫu nhiên đơn giản**: mỗi sản phẩm có cơ hội như nhau.\n- **Phân tầng**: chia lô theo máy / ca / cavity rồi lấy từng tầng để đại diện.\n- **Hệ thống**: cứ mỗi N sản phẩm lấy một.\n- **Cụm**: chọn vài thùng rồi kiểm toàn bộ thùng đó.\nSai lầm phổ biến: chọn mẫu \"dễ lấy\" trên cùng thùng, hoặc chọn mẫu đẹp. Mẫu thiên lệch làm kết luận vô nghĩa.",
+      "example": "Lô 2.000 cái từ 4 cavity: lấy đều mỗi cavity thay vì chỉ lấy sản phẩm nằm trên mặt khay."
+    },
+    {
+      "heading": "Lô và cỡ lô",
+      "body": "Một lô nên **đồng nhất**: cùng máy, ca, lô nguyên liệu, điều kiện. Không trộn lô tốt với lô nghi ngờ rồi lấy chung một mẫu. Cỡ lô cùng mức kiểm quyết định cỡ mẫu (tra bảng, ví dụ ANSI/ASQ Z1.4 hoặc ISO 2859-1).\nLô bị loại cần xử lý theo quy định: kiểm 100% chọn lọc, trả, hoặc xử lý theo thỏa thuận."
+    },
+    {
+      "heading": "Kế hoạch lấy mẫu: đơn, kép, tuần tự",
+      "body": "Kế hoạch **đơn** gồm: cỡ mẫu n, số chấp nhận Ac, số loại Re. Ví dụ n = 80, Ac = 3, Re = 4: có ≤ 3 sản phẩm lỗi thì nhận lô, ≥ 4 thì loại.\nKế hoạch **kép** cho phép lấy mẫu thứ hai khi kết quả mẫu đầu chưa rõ; **tuần tự** quyết định dần theo từng sản phẩm. Kế hoạch **C = 0** (Ac = 0) chỉ nhận lô khi không có lỗi nào trong mẫu, thường dùng cho lỗi nghiêm trọng.",
+      "example": "Test rò theo kế hoạch C = 0: mẫu 50 cái, phát hiện 1 cái rò thì cả lô bị loại hoặc kiểm 100%."
+    },
+    {
+      "heading": "Đường cong OC",
+      "body": "**Đường cong đặc tính vận hành (OC)** cho biết xác suất chấp nhận lô theo tỉ lệ lỗi thật của lô. Mẫu càng lớn, đường cong càng dốc: lô tốt gần như chắc chắn được nhận, lô xấu gần như chắc chắn bị loại.\nCùng AQL nhưng cỡ mẫu nhỏ thì khả năng lọt lô xấu cao hơn, đó là lý do không nên tự giảm cỡ mẫu.",
+      "example": "Giảm mẫu từ 125 xuống 50 để cho nhanh làm tăng xác suất nhận nhầm lô có tỉ lệ lỗi cao."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Rủi ro nhà sản xuất (α) là gì?",
+      "options": [
+        "Lô xấu bị nhận nhầm",
+        "Mẫu không ngẫu nhiên",
+        "Lô tốt bị loại nhầm",
+        "Dụng cụ đo sai"
+      ],
+      "answer": 2,
+      "explain": "α là xác suất loại một lô tốt; β là xác suất nhận một lô xấu."
+    },
+    {
+      "q": "Rủi ro người tiêu dùng (β) là gì?",
+      "options": [
+        "Lô tốt bị loại nhầm",
+        "Khách đổi yêu cầu",
+        "Cỡ lô quá lớn",
+        "Lô xấu bị nhận nhầm"
+      ],
+      "answer": 3,
+      "explain": "β phản ánh nguy cơ khách hàng nhận lô có tỉ lệ lỗi cao."
+    },
+    {
+      "q": "Khi nào buộc phải dùng lấy mẫu thay vì kiểm 100%?",
+      "options": [
+        "Phép thử phá hủy sản phẩm",
+        "Khi lô có ít hơn 5 sản phẩm",
+        "Khi sản phẩm rất đắt tiền và cần an toàn tuyệt đối",
+        "Khi khách yêu cầu kiểm 100% bằng văn bản"
+      ],
+      "answer": 0,
+      "explain": "Kiểm phá hủy không thể làm trên toàn bộ lô vì không còn hàng để bán."
+    },
+    {
+      "q": "Lô 2.000 cái từ 4 cavity, cách chọn mẫu đại diện nhất là?",
+      "options": [
+        "Lấy hết sản phẩm nằm trên mặt khay",
+        "Phân tầng: lấy đều từ mỗi cavity",
+        "Chỉ lấy từ cavity chạy tốt nhất",
+        "Lấy các sản phẩm đẹp nhất"
+      ],
+      "answer": 1,
+      "explain": "Phân tầng bảo đảm mỗi nguồn biến động đều có mặt trong mẫu."
+    },
+    {
+      "q": "Kế hoạch lấy mẫu n = 80, Ac = 3, Re = 4. Mẫu có 3 sản phẩm lỗi thì kết luận?",
+      "options": [
+        "Loại lô",
+        "Lấy thêm 80 mẫu rồi tính lại",
+        "Nhận lô",
+        "Phải kiểm 100% mà không cần hỏi"
+      ],
+      "answer": 2,
+      "explain": "Số lỗi ≤ Ac thì nhận lô; chỉ khi ≥ Re mới loại."
+    },
+    {
+      "q": "Kế hoạch C = 0 nghĩa là gì?",
+      "options": [
+        "Không cần lấy mẫu",
+        "Chấp nhận mọi lỗi",
+        "Chỉ kiểm sản phẩm số 0",
+        "Chỉ cần 1 sản phẩm lỗi trong mẫu là loại lô"
+      ],
+      "answer": 3,
+      "explain": "Ac = 0, thường dùng cho đặc tính nghiêm trọng."
+    },
+    {
+      "q": "Mẫu lớn hơn thì đường cong OC thế nào?",
+      "options": [
+        "Dốc hơn, phân biệt lô tốt / xấu rõ hơn",
+        "Phẳng hơn",
+        "Không đổi",
+        "Luôn thấp hơn"
+      ],
+      "answer": 0,
+      "explain": "Cỡ mẫu lớn giảm cả hai rủi ro."
+    },
+    {
+      "q": "Điều nào làm kết luận lấy mẫu mất giá trị?",
+      "options": [
+        "Dùng bảng lấy mẫu chuẩn",
+        "Chọn mẫu không ngẫu nhiên, thiên lệch",
+        "Ghi chép kết quả đầy đủ",
+        "Hiệu chuẩn dụng cụ đo"
+      ],
+      "answer": 1,
+      "explain": "Mẫu thiên lệch không đại diện cho lô."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "AQL và mức kiểm",
+      "body": "Cỡ mẫu và số chấp nhận thường tra từ bảng AQL (module tiếp theo). Hãy xác định rõ loại lỗi (critical / major / minor) và AQL tương ứng trước khi lấy mẫu."
+    },
+    {
+      "heading": "Lấy mẫu trong SPC",
+      "body": "Khác với lấy mẫu nghiệm thu, SPC lấy nhóm mẫu nhỏ theo thời gian để theo dõi quá trình (nhóm con hợp lý). Xem module SPC trong bộ AIAG."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Lot",
+      "vi": "Lô",
+      "def": "Tập hợp sản phẩm đồng nhất để cùng được kiểm tra / quyết định."
+    },
+    {
+      "en": "Sample size (n)",
+      "vi": "Cỡ mẫu",
+      "def": "Số sản phẩm được lấy ra kiểm."
+    },
+    {
+      "en": "Acceptance number (Ac)",
+      "vi": "Số chấp nhận",
+      "def": "Số lỗi tối đa trong mẫu mà vẫn nhận lô."
+    },
+    {
+      "en": "Rejection number (Re)",
+      "vi": "Số loại",
+      "def": "Số lỗi tối thiểu trong mẫu khiến lô bị loại."
+    },
+    {
+      "en": "Producer's risk (α)",
+      "vi": "Rủi ro nhà sản xuất",
+      "def": "Xác suất loại nhầm lô tốt."
+    },
+    {
+      "en": "Consumer's risk (β)",
+      "vi": "Rủi ro người tiêu dùng",
+      "def": "Xác suất nhận nhầm lô xấu."
+    },
+    {
+      "en": "Stratified sampling",
+      "vi": "Lấy mẫu phân tầng",
+      "def": "Chia lô theo nguồn rồi lấy mẫu từ từng nhóm."
+    },
+    {
+      "en": "OC curve",
+      "vi": "Đường cong đặc tính vận hành",
+      "def": "Xác suất chấp nhận lô theo tỉ lệ lỗi thực."
+    },
+    {
+      "en": "Destructive test",
+      "vi": "Thử nghiệm phá hủy",
+      "def": "Phép thử làm hỏng sản phẩm, chỉ làm được trên mẫu."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ASQ – Quality Resources",
+      "url": "https://asq.org/quality-resources"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "id": "qc-01-qc",
+  "title": "Quality Control (QC) – Kiểm soát chất lượng",
+  "edition": "Kiến thức nền tảng",
+  "icon": "🔎",
+  "flow": [
+    "Phòng ngừa (QA)",
+    "Kiểm tra (QC)",
+    "Xử lý",
+    "Cải tiến"
+  ],
+  "basics": [
+    {
+      "heading": "QC là gì? QA khác QC ở đâu?",
+      "body": "**QC (Quality Control)** là các hoạt động đo, kiểm tra, thử nghiệm để **phát hiện** sản phẩm hoặc quá trình không đạt yêu cầu rồi xử lý. **QA (Quality Assurance)** là các hoạt động **phòng ngừa**: xây dựng quy trình, đào tạo, đánh giá hệ thống để lỗi không xảy ra ngay từ đầu.\nCả hai nằm trong quản lý chất lượng; QC trả lời \"hàng này đạt chưa?\", QA trả lời \"hệ thống của ta có tạo ra hàng đạt một cách ổn định không?\".",
+      "example": "Kỹ thuật viên đo kích thước trục motor và loại sản phẩm ngoài dung sai = QC. Soạn hướng dẫn thao tác, đào tạo, đánh giá chuyền theo lịch = QA."
+    },
+    {
+      "heading": "Các điểm kiểm tra trong nhà máy",
+      "body": "- **IQC** (Incoming QC): kiểm vật tư, linh kiện khi nhập.\n- **IPQC / PQC** (In-Process QC): kiểm trên chuyền, thường theo Control Plan.\n- **FQC** (Final QC): kiểm thành phẩm cuối chuyền.\n- **OQC** (Outgoing QC): kiểm lô trước khi xuất hàng, thường theo mẫu lấy ngẫu nhiên (xem module AQL).\nKiểm càng sớm thì chi phí sửa càng thấp; nhưng mỗi điểm kiểm đều phải có tiêu chuẩn, dụng cụ đo đã hiệu chuẩn và người được đào tạo.",
+      "example": "Cell pin sai điện áp phát hiện ở IQC chỉ tốn một lần trả hàng; nếu phát hiện ở OQC thì cả pack đã lắp xong phải tháo."
+    },
+    {
+      "heading": "Phân loại lỗi: Critical – Major – Minor",
+      "body": "- **Critical**: gây nguy hiểm cho người dùng hoặc vi phạm quy định (ví dụ rò điện, quá nhiệt) – thường **không chấp nhận lỗi nào**.\n- **Major**: làm sản phẩm không dùng được hoặc giảm đáng kể chức năng; khách hàng sẽ không chấp nhận.\n- **Minor**: sai lệch nhẹ, không ảnh hưởng chức năng (xước nhỏ, lệch nhãn nhẹ).\nCông ty và khách hàng thống nhất danh sách lỗi và mẫu giới hạn (limit sample) để mọi người phán định giống nhau.",
+      "example": "Nứt vỏ pin lộ cell = Critical; bơm không ra nước = Major; vết xước 2 mm ở mặt dưới vỏ = Minor (nếu tài liệu cho phép)."
+    },
+    {
+      "heading": "Xử lý sản phẩm không phù hợp (NCR)",
+      "body": "Quy trình điển hình: **nhận diện → cách ly (gắn nhãn, để khu riêng) → đánh giá → xử lý → tìm nguyên nhân → hành động khắc phục**.\nCác cách xử lý (disposition): làm lại (rework), sửa (repair), hủy (scrap), chấp nhận có điều kiện / nhượng bộ (use-as-is, cần khách đồng ý khi liên quan yêu cầu khách), trả nhà cung cấp.\nHàng đã cách ly không được quay lại chuyền khi chưa có quyết định bằng văn bản.",
+      "example": "Lô vỏ nhựa có 3% méo: cách ly, kiểm lại 100%, chọn lọc hàng đạt, hàng méo trả nhà cung cấp kèm báo cáo lỗi."
+    },
+    {
+      "heading": "Chi phí chất lượng (COQ)",
+      "body": "COQ gồm 4 nhóm: **phòng ngừa** (đào tạo, FMEA, bảo trì), **thẩm định** (kiểm tra, hiệu chuẩn), **lỗi nội bộ** (phế phẩm, làm lại, dừng chuyền) và **lỗi bên ngoài** (khiếu nại, bảo hành, thu hồi).\nQuy luật chung: đầu tư vào phòng ngừa thường rẻ hơn rất nhiều so với sửa lỗi sau khi đã đến tay khách hàng. Con số \"1-10-100\" hay được nhắc chỉ là cách nói minh họa, không phải định luật chính xác.",
+      "example": "Mua jig chống sai 20 triệu để tránh lắp ngược gioăng rẻ hơn nhiều so với một đợt thu hồi 5.000 sản phẩm."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Hoạt động nào mang tính PHÒNG NGỪA lỗi (thuộc QA)?",
+      "options": [
+        "Xây dựng hướng dẫn thao tác và đào tạo công nhân",
+        "Đo kiểm sản phẩm cuối chuyền",
+        "Loại bỏ sản phẩm lỗi vào thùng phế phẩm",
+        "Lập báo cáo khiếu nại khách hàng"
+      ],
+      "answer": 0,
+      "explain": "QA tập trung vào phòng ngừa bằng hệ thống; các việc còn lại là phát hiện hoặc xử lý sau khi lỗi đã xảy ra."
+    },
+    {
+      "q": "IQC kiểm tra đối tượng nào?",
+      "options": [
+        "Thành phẩm trước khi xuất",
+        "Vật tư, linh kiện nhập vào nhà máy",
+        "Sản phẩm đang chạy trên chuyền",
+        "Thiết bị đo trong phòng lab"
+      ],
+      "answer": 1,
+      "explain": "IQC = Incoming QC: kiểm hàng đầu vào."
+    },
+    {
+      "q": "OQC thường thực hiện khi nào?",
+      "options": [
+        "Khi nhận vật tư",
+        "Giữa hai công đoạn gia công",
+        "Trước khi xuất hàng cho khách",
+        "Sau khi khách khiếu nại"
+      ],
+      "answer": 2,
+      "explain": "OQC = Outgoing QC, là chốt kiểm cuối cùng của nhà máy."
+    },
+    {
+      "q": "Lỗi làm pack pin quá nhiệt gây nguy hiểm cho người dùng thuộc loại nào?",
+      "options": [
+        "Major",
+        "Minor",
+        "Không phải lỗi",
+        "Critical"
+      ],
+      "answer": 3,
+      "explain": "Lỗi liên quan an toàn là Critical và thường không chấp nhận bất kỳ lỗi nào."
+    },
+    {
+      "q": "Bước ĐẦU TIÊN khi phát hiện sản phẩm không phù hợp là gì?",
+      "options": [
+        "Cách ly và nhận diện để không lẫn vào hàng đạt",
+        "Bỏ qua nếu số lượng ít",
+        "Cho làm lại ngay mà không ghi nhận",
+        "Đưa thẳng lên kho thành phẩm"
+      ],
+      "answer": 0,
+      "explain": "Cách ly bảo vệ khách hàng và là điều kiện để đánh giá, xử lý đúng."
+    },
+    {
+      "q": "Sản phẩm nhượng bộ / dùng nguyên trạng (use-as-is) khi liên quan yêu cầu của khách hàng cần gì?",
+      "options": [
+        "Chỉ cần trưởng chuyền ký",
+        "Được khách hàng chấp thuận",
+        "Không cần ghi nhận",
+        "Chỉ cần QC đồng ý miệng"
+      ],
+      "answer": 1,
+      "explain": "Nếu ảnh hưởng yêu cầu của khách thì phải có chấp thuận của khách trước khi giao."
+    },
+    {
+      "q": "Chi phí khiếu nại và bảo hành thuộc nhóm COQ nào?",
+      "options": [
+        "Phòng ngừa",
+        "Thẩm định",
+        "Lỗi bên ngoài",
+        "Lỗi nội bộ"
+      ],
+      "answer": 2,
+      "explain": "Lỗi bên ngoài là chi phí phát sinh sau khi sản phẩm đã đến khách hàng."
+    },
+    {
+      "q": "Vì sao kiểm tra 100% không thay được việc phòng ngừa?",
+      "options": [
+        "Vì kiểm tra 100% bị cấm",
+        "Vì chỉ kiểm mẫu mới chính xác hơn",
+        "Vì kiểm tra làm sản phẩm hỏng",
+        "Kiểm tra không hoàn hảo, tốn chi phí và không làm quá trình tốt hơn"
+      ],
+      "answer": 3,
+      "explain": "Mỏi mắt, thiên kiến và chi phí khiến 100% inspection vẫn lọt lỗi; phòng ngừa mới giảm tận gốc."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "Hàng \"lọt\" và điểm phát hiện",
+      "body": "Khi có khiếu nại, ngoài nguyên nhân sinh lỗi còn phải trả lời: **vì sao các điểm kiểm tra không phát hiện ra?** (thiếu tiêu chuẩn, dụng cụ đo sai, mẫu quá ít, người kiểm chưa đào tạo). Câu trả lời này đi vào FMEA và Control Plan (xem module AIAG)."
+    },
+    {
+      "heading": "Mẫu giới hạn và đào tạo phán định",
+      "body": "Lỗi ngoại quan hay gây tranh cãi. Dùng mẫu giới hạn (ảnh hoặc vật mẫu được hai bên ký), kiểm tra mức đồng thuận giữa các QC (attribute agreement) và cập nhật khi có thay đổi."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Quality Control (QC)",
+      "vi": "Kiểm soát chất lượng",
+      "def": "Hoạt động đo, kiểm tra để phát hiện và xử lý sản phẩm không đạt."
+    },
+    {
+      "en": "Quality Assurance (QA)",
+      "vi": "Đảm bảo chất lượng",
+      "def": "Hoạt động phòng ngừa, xây dựng hệ thống để lỗi không xảy ra."
+    },
+    {
+      "en": "IQC / IPQC / FQC / OQC",
+      "vi": "Kiểm đầu vào / trên chuyền / cuối chuyền / xuất hàng",
+      "def": "Các điểm kiểm tra dọc theo dòng chảy sản xuất."
+    },
+    {
+      "en": "NCR",
+      "vi": "Báo cáo sản phẩm không phù hợp",
+      "def": "Hồ sơ ghi nhận, cách ly và xử lý hàng lỗi."
+    },
+    {
+      "en": "Disposition",
+      "vi": "Quyết định xử lý",
+      "def": "Rework, repair, scrap, use-as-is hoặc trả nhà cung cấp."
+    },
+    {
+      "en": "Rework",
+      "vi": "Làm lại",
+      "def": "Đưa sản phẩm về đạt yêu cầu ban đầu bằng gia công thêm."
+    },
+    {
+      "en": "Scrap",
+      "vi": "Phế phẩm / hủy",
+      "def": "Loại bỏ sản phẩm không thể sửa."
+    },
+    {
+      "en": "Limit sample",
+      "vi": "Mẫu giới hạn",
+      "def": "Vật mẫu hoặc ảnh xác định ranh giới chấp nhận của lỗi ngoại quan."
+    },
+    {
+      "en": "COQ",
+      "vi": "Chi phí chất lượng",
+      "def": "Tổng chi phí phòng ngừa, thẩm định, lỗi nội bộ và lỗi bên ngoài."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ASQ – Quality Resources",
+      "url": "https://asq.org/quality-resources"
+    }
+  ]
+}

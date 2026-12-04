@@ -1,0 +1,187 @@
+{
+  "id": "lean-05-kaizen",
+  "title": "Kaizen – Cải tiến liên tục",
+  "edition": "Lean · TPS",
+  "icon": "🌱",
+  "flow": [
+    "Nhìn thấy vấn đề",
+    "Đề xuất",
+    "Thử",
+    "Chuẩn hóa"
+  ],
+  "basics": [
+    {
+      "heading": "Kaizen là gì?",
+      "body": "**Kai** = thay đổi, **zen** = tốt hơn: **cải tiến liên tục bằng những bước nhỏ, có sự tham gia của mọi người**. Khác với đổi mới đột phá tốn kém (kaikaku), kaizen tích lũy nhiều cải tiến nhỏ nhưng bền vững.\nTinh thần cốt lõi: không có quy trình nào \"đã hoàn hảo\"; mỗi ngày làm tốt hơn một chút.",
+      "example": "Công nhân đề xuất đổi vị trí hộp vít để giảm 2 giây thao tác: nhỏ nhưng nhân 5.000 lần mỗi ngày."
+    },
+    {
+      "heading": "Nguyên tắc kaizen",
+      "body": "- Bắt đầu từ **gemba**: đến tận nơi, nhìn sự thật.\n- Dùng **dữ liệu**, không đoán.\n- Bước nhỏ, thử nhanh, sửa nhanh.\n- Mọi người tham gia, từ công nhân đến lãnh đạo.\n- **Chuẩn hóa** cải tiến tốt thành tiêu chuẩn mới.\n- Hỏi \"vì sao\" nhiều lần (5 Why) để tìm nguyên nhân gốc.",
+      "example": "Máy dừng nhiều lần: thay vì lau lại, hỏi 5 Why tìm ra bụi do nắp che sai thiết kế."
+    },
+    {
+      "heading": "Các hình thức kaizen",
+      "body": "**Kaizen hằng ngày** do từng cá nhân hoặc tổ thực hiện (hệ thống đề xuất, họp đầu ca). **Kaizen event / blitz** là nhóm liên chức năng làm việc tập trung vài ngày để giải quyết một vấn đề cụ thể. **Kaikaku** là thay đổi lớn, đột phá (đổi layout, mua máy mới). Nhà máy khỏe mạnh có cả ba, nhưng nền tảng là kaizen hằng ngày.",
+      "example": "Kaizen event 3 ngày để đổi layout trạm lắp từ hàng ngang sang hình chữ U."
+    },
+    {
+      "heading": "Kaizen và tiêu chuẩn",
+      "body": "\"Không có tiêu chuẩn thì không có kaizen\": phải có chuẩn hiện tại mới đo được cải tiến. Khi cải tiến thành công thì cập nhật chuẩn (Standard Work, WI, Control Plan) và đào tạo lại. Nếu không chuẩn hóa, lỗi cũ sẽ quay lại.",
+      "example": "Thao tác mới giảm thời gian chu kỳ 8% nhưng không cập nhật WI: ca đêm tiếp tục làm cách cũ."
+    },
+    {
+      "heading": "Vì sao kaizen thất bại?",
+      "body": "Do lãnh đạo không ủng hộ, đề xuất bị phản hồi chậm, chỉ đo số lượng đề xuất mà bỏ qua chất lượng, hoặc cải tiến không được ghi nhận. Cần phản hồi nhanh, ghi nhận công khai và cho nhân viên thời gian thực hiện.",
+      "example": "Hộp đề xuất để trống 6 tháng vì không ai trả lời: nhân viên mất niềm tin."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Kaizen nghĩa là gì?",
+      "options": [
+        "Kiểm tra cuối cùng",
+        "Hệ thống kanban",
+        "Thay đổi để tốt hơn; cải tiến liên tục",
+        "Làm nhanh hơn mọi giá"
+      ],
+      "answer": 2,
+      "explain": "Kai = thay đổi, Zen = tốt hơn."
+    },
+    {
+      "q": "Đặc trưng của kaizen hằng ngày là gì?",
+      "options": [
+        "Chỉ do chuyên gia bên ngoài thực hiện",
+        "Chỉ làm một lần mỗi năm",
+        "Chỉ dự án vốn lớn",
+        "Bước nhỏ, mọi người tham gia"
+      ],
+      "answer": 3,
+      "explain": "Kaizen tích lũy nhiều cải tiến nhỏ từ mọi người."
+    },
+    {
+      "q": "Kaikaku khác kaizen ở điểm nào?",
+      "options": [
+        "Kaikaku là thay đổi lớn, đột phá",
+        "Kaikaku là thay đổi nhỏ",
+        "Kaikaku chỉ dành cho văn phòng",
+        "Kaikaku không cần ngân sách"
+      ],
+      "answer": 0,
+      "explain": "Kaikaku = cải cách / đột phá; kaizen = cải tiến từng bước."
+    },
+    {
+      "q": "Sau khi một cải tiến thành công, cần làm gì để giữ kết quả?",
+      "options": [
+        "Chỉ báo cáo miệng",
+        "Chuẩn hóa vào Standard Work / WI và đào tạo",
+        "Quay về cách làm cũ",
+        "Chờ cải tiến khác"
+      ],
+      "answer": 1,
+      "explain": "Không chuẩn hóa thì kết quả dễ mất."
+    },
+    {
+      "q": "Kaizen event thường kéo dài bao lâu?",
+      "options": [
+        "Vài năm",
+        "Chỉ vài phút",
+        "Vài ngày, do nhóm liên chức năng thực hiện",
+        "Chỉ trong một cuộc họp"
+      ],
+      "answer": 2,
+      "explain": "Kaizen event (blitz) tập trung giải quyết vấn đề cụ thể trong vài ngày."
+    },
+    {
+      "q": "\"Gemba\" trong kaizen nghĩa là?",
+      "options": [
+        "Phòng họp lãnh đạo",
+        "Kho tài liệu",
+        "Phòng thí nghiệm bên ngoài",
+        "Hiện trường nơi công việc diễn ra"
+      ],
+      "answer": 3,
+      "explain": "Nhìn sự thật tại nơi công việc diễn ra."
+    },
+    {
+      "q": "Dấu hiệu kaizen thất bại?",
+      "options": [
+        "Đề xuất không được phản hồi và không ai ghi nhận",
+        "Có nhiều đề xuất nhỏ",
+        "Có bảng ghi nhận công khai",
+        "Có thời gian cho cải tiến"
+      ],
+      "answer": 0,
+      "explain": "Phản hồi chậm làm mất niềm tin của nhân viên."
+    },
+    {
+      "q": "\"Không có tiêu chuẩn thì không có kaizen\" nghĩa là gì?",
+      "options": [
+        "Kaizen không cần tài liệu",
+        "Cần có chuẩn hiện tại để biết cải tiến có hiệu quả không",
+        "Tiêu chuẩn cản trở cải tiến",
+        "Chỉ cải tiến khi có kiểm toán"
+      ],
+      "answer": 1,
+      "explain": "Chuẩn là đường cơ sở để so sánh và là nơi ghi nhận cải tiến."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "A3 và báo cáo kaizen",
+      "body": "Báo cáo A3 gói gọn một vấn đề trên một tờ giấy: bối cảnh, hiện trạng, mục tiêu, phân tích nguyên nhân, đối sách, kế hoạch, theo dõi – chính là PDCA ở dạng văn bản."
+    },
+    {
+      "heading": "Đo hiệu quả kaizen",
+      "body": "Đo trước – sau theo chỉ số cụ thể (thời gian chu kỳ, lỗi, quãng đường đi, an toàn) thay vì chỉ đếm số đề xuất."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Kaizen",
+      "vi": "Cải tiến liên tục",
+      "def": "Cải tiến từng bước nhỏ với sự tham gia của mọi người."
+    },
+    {
+      "en": "Kaikaku",
+      "vi": "Cải cách / đột phá",
+      "def": "Thay đổi lớn, đột phá."
+    },
+    {
+      "en": "Kaizen event / blitz",
+      "vi": "Sự kiện kaizen",
+      "def": "Nhóm liên chức năng tập trung giải quyết một vấn đề trong vài ngày."
+    },
+    {
+      "en": "Gemba",
+      "vi": "Hiện trường",
+      "def": "Nơi tạo ra giá trị, nơi cần đến để thấy sự thật."
+    },
+    {
+      "en": "Standard",
+      "vi": "Tiêu chuẩn",
+      "def": "Cách làm hiện tại tốt nhất, đường cơ sở để cải tiến."
+    },
+    {
+      "en": "5 Why",
+      "vi": "5 câu hỏi vì sao",
+      "def": "Truy tìm nguyên nhân gốc bằng cách hỏi liên tiếp."
+    },
+    {
+      "en": "A3",
+      "vi": "Báo cáo A3",
+      "def": "Báo cáo giải quyết vấn đề trên một tờ khổ A3."
+    },
+    {
+      "en": "Suggestion system",
+      "vi": "Hệ thống đề xuất",
+      "def": "Cách thu thập và xử lý đề xuất cải tiến từ nhân viên."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lean Enterprise Institute – Lean Lexicon",
+      "url": "https://www.lean.org/lexicon-terms/"
+    }
+  ]
+}

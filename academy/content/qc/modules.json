@@ -1,0 +1,34 @@
+{
+  "id": "qc",
+  "title": "QC & Lấy mẫu",
+  "modules": [
+    {
+      "id": "qc-01-qc",
+      "file": "qc-01-qc.json",
+      "title": "Quality Control (QC) – Kiểm soát chất lượng",
+      "icon": "🔎",
+      "summary": "QC khác QA thế nào, các điểm kiểm tra IQC / IPQC / FQC / OQC, phân loại lỗi, xử lý hàng lỗi và chi phí chất lượng."
+    },
+    {
+      "id": "qc-02-sampling",
+      "file": "qc-02-sampling.json",
+      "title": "Sampling – Lấy mẫu",
+      "icon": "🧮",
+      "summary": "Vì sao lấy mẫu, các cách chọn mẫu, rủi ro nhà sản xuất / người tiêu dùng, kế hoạch lấy mẫu và đường cong OC."
+    },
+    {
+      "id": "qc-03-aql",
+      "file": "qc-03-aql.json",
+      "title": "AQL – Giới hạn chất lượng chấp nhận",
+      "icon": "📉",
+      "summary": "AQL là gì, cách tra cỡ mẫu và Ac/Re, mức kiểm, chuyển đổi thường / ngặt / giảm và AQL theo loại lỗi."
+    },
+    {
+      "id": "qc-04-7qc",
+      "file": "qc-04-7qc.json",
+      "title": "7 QC Tools – 7 công cụ chất lượng cơ bản",
+      "icon": "📊",
+      "summary": "Check sheet, Pareto, histogram, fishbone, scatter, control chart, stratification: khi nào dùng cái nào."
+    }
+  ]
+}

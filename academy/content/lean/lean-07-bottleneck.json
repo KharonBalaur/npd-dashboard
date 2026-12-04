@@ -1,0 +1,188 @@
+{
+  "id": "lean-07-bottleneck",
+  "title": "Bottleneck – Nghẽn cổ chai",
+  "edition": "Theory of Constraints (Goldratt)",
+  "icon": "🍼",
+  "flow": [
+    "Xác định",
+    "Khai thác",
+    "Phụ thuộc",
+    "Nâng cấp",
+    "Lặp lại"
+  ],
+  "basics": [
+    {
+      "heading": "Cổ chai là gì?",
+      "body": "**Cổ chai (bottleneck)** là công đoạn có **năng lực thấp nhất** (cycle time dài nhất) trong dòng chảy. Sản lượng của cả chuyền **không thể vượt quá năng lực của cổ chai**. Cải tiến công đoạn không phải cổ chai chỉ tăng tồn kho mà không tăng sản lượng.\nThuật ngữ liên quan: **Theory of Constraints (TOC)** của Eliyahu Goldratt (cuốn \"The Goal\").",
+      "example": "Chuyền có 4 trạm với C/T 40, 55, 50, 45 giây. Cổ chai là trạm 55 giây: sản lượng ≈ 3.600 ÷ 55 ≈ 65 sản phẩm/giờ."
+    },
+    {
+      "heading": "Cách tìm cổ chai",
+      "body": "Dấu hiệu: **tồn kho (hàng chờ) tích lại phía trước**, công đoạn sau thường phải chờ, công đoạn này luôn bận. Cách xác nhận: đo cycle time từng công đoạn, vẽ biểu đồ so sánh (yamazumi), quan sát bán thành phẩm chờ.\nLưu ý: cổ chai có thể thay đổi theo sản phẩm, ca hoặc sự cố.",
+      "example": "Khay bán thành phẩm đầy trước máy test, các trạm sau đứng chờ: máy test là cổ chai."
+    },
+    {
+      "heading": "5 bước tập trung của TOC",
+      "body": "1) **Identify** – xác định ràng buộc. 2) **Exploit** – khai thác tối đa (không để dừng, chờ vật tư, làm lỗi ở cổ chai). 3) **Subordinate** – các công đoạn khác phục vụ nhịp của cổ chai. 4) **Elevate** – nâng năng lực cổ chai (thêm máy, giảm thời gian chu kỳ). 5) **Repeat** – cổ chai mới sẽ xuất hiện, quay lại bước 1.",
+      "example": "Tăng trạm test song song nâng năng lực; sau đó cổ chai chuyển sang trạm hàn 50 giây."
+    },
+    {
+      "heading": "Ví dụ tính sản lượng",
+      "body": "Trạm 40, 55, 50, 45 giây. Sản lượng = 3.600 ÷ 55 ≈ **65 cái/giờ**. Giảm trạm 55 giây xuống 48 giây (sau cải tiến) thì cổ chai chuyển sang trạm 50 giây: sản lượng = 3.600 ÷ 50 = **72 cái/giờ**. Giảm trạm 40 giây xuống 30 giây **không** làm tăng sản lượng.",
+      "example": "Đầu tư vào trạm không phải cổ chai là lãng phí tiền."
+    },
+    {
+      "heading": "Drum-Buffer-Rope và chất lượng",
+      "body": "TOC dùng **Drum** (nhịp của cổ chai), **Buffer** (đệm bảo vệ cổ chai) và **Rope** (giới hạn vật tư đưa vào). Với chất lượng: **không để cổ chai làm ra hoặc nhận hàng lỗi**, vì mỗi giây cổ chai mất là mất cho cả hệ thống.",
+      "example": "Kiểm tra chất lượng linh kiện trước khi vào máy cổ chai để tránh tốn thời gian máy cho sản phẩm lỗi."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Cổ chai là công đoạn nào?",
+      "options": [
+        "Công đoạn đầu tiên",
+        "Công đoạn rẻ nhất",
+        "Công đoạn có năng lực thấp nhất (C/T dài nhất)",
+        "Công đoạn có nhiều người nhất"
+      ],
+      "answer": 2,
+      "explain": "Cổ chai quyết định sản lượng cả chuyền."
+    },
+    {
+      "q": "Trạm 40, 55, 50, 45 giây. Cổ chai?",
+      "options": [
+        "Trạm 40 giây",
+        "Trạm 50 giây",
+        "Trạm 45 giây",
+        "Trạm 55 giây"
+      ],
+      "answer": 3,
+      "explain": "C/T dài nhất."
+    },
+    {
+      "q": "Sản lượng chuyền (3.600 giây/giờ) với cổ chai 55 giây xấp xỉ?",
+      "options": [
+        "65 cái/giờ",
+        "55 cái/giờ",
+        "72 cái/giờ",
+        "90 cái/giờ"
+      ],
+      "answer": 0,
+      "explain": "3.600 ÷ 55 ≈ 65."
+    },
+    {
+      "q": "Tăng tốc trạm không phải cổ chai thì sản lượng chuyền thay đổi thế nào?",
+      "options": [
+        "Tăng tỉ lệ thuận",
+        "Gần như không đổi",
+        "Giảm",
+        "Luôn gấp đôi"
+      ],
+      "answer": 1,
+      "explain": "Sản lượng bị giới hạn bởi cổ chai."
+    },
+    {
+      "q": "Bước nào sau khi nâng năng lực cổ chai (bước 4)?",
+      "options": [
+        "Dừng, mọi việc đã xong",
+        "Giảm năng lực các trạm khác",
+        "Quay lại bước 1: tìm cổ chai mới",
+        "Bỏ qua đo lường"
+      ],
+      "answer": 2,
+      "explain": "TOC là chu trình lặp."
+    },
+    {
+      "q": "\"Exploit\" cổ chai nghĩa là?",
+      "options": [
+        "Thêm máy mới ngay",
+        "Bắt công nhân làm tăng ca",
+        "Giảm số ca",
+        "Tận dụng tối đa năng lực sẵn có, không để dừng hay làm lỗi"
+      ],
+      "answer": 3,
+      "explain": "Khai thác trước khi đầu tư thêm."
+    },
+    {
+      "q": "Tín hiệu thường gặp của cổ chai?",
+      "options": [
+        "Hàng chờ tích lại phía trước",
+        "Công đoạn luôn trống việc",
+        "Không có lỗi",
+        "Cycle time ngắn nhất"
+      ],
+      "answer": 0,
+      "explain": "Tồn kho tích lại trước công đoạn có năng lực thấp."
+    },
+    {
+      "q": "Vì sao không nên để cổ chai nhận hàng lỗi?",
+      "options": [
+        "Vì hàng lỗi nặng hơn",
+        "Mỗi giây cổ chai tiêu tốn cho hàng lỗi là mất năng lực của cả hệ thống",
+        "Vì cổ chai tự sửa",
+        "Vì chỉ cổ chai mới đo được lỗi"
+      ],
+      "answer": 1,
+      "explain": "Năng lực cổ chai quyết định sản lượng cả chuyền."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "Cổ chai không phải lúc nào cũng là máy",
+      "body": "Cổ chai có thể là con người, vật tư, quy trình duyệt hoặc chính nhu cầu thị trường. Hãy kiểm tra cả dòng thông tin."
+    },
+    {
+      "heading": "Liên hệ cân bằng chuyền",
+      "body": "Sau khi biết cổ chai, cân bằng chuyền (module tiếp theo) giúp phân công lại công việc để các công đoạn gần bằng nhau và gần takt time."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Bottleneck",
+      "vi": "Cổ chai",
+      "def": "Công đoạn có năng lực thấp nhất, quyết định sản lượng."
+    },
+    {
+      "en": "Theory of Constraints (TOC)",
+      "vi": "Lý thuyết về ràng buộc",
+      "def": "Phương pháp cải tiến bằng cách tập trung vào ràng buộc."
+    },
+    {
+      "en": "Throughput",
+      "vi": "Sản lượng",
+      "def": "Số sản phẩm hoàn thành trong một đơn vị thời gian."
+    },
+    {
+      "en": "Capacity",
+      "vi": "Năng lực",
+      "def": "Số lượng tối đa công đoạn có thể làm trong một đơn vị thời gian."
+    },
+    {
+      "en": "Buffer",
+      "vi": "Đệm",
+      "def": "Lượng tồn bảo vệ cổ chai khỏi bị thiếu việc."
+    },
+    {
+      "en": "Yamazumi chart",
+      "vi": "Biểu đồ yamazumi",
+      "def": "Biểu đồ cột chồng so sánh thời gian từng công đoạn với takt."
+    },
+    {
+      "en": "Drum-Buffer-Rope",
+      "vi": "Trống – Đệm – Dây",
+      "def": "Phương pháp lập lịch của TOC xoay quanh cổ chai."
+    },
+    {
+      "en": "Constraint",
+      "vi": "Ràng buộc",
+      "def": "Yếu tố giới hạn hiệu suất của hệ thống."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lean Enterprise Institute – Lean Lexicon",
+      "url": "https://www.lean.org/lexicon-terms/"
+    }
+  ]
+}

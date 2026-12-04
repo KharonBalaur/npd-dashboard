@@ -1,0 +1,197 @@
+{
+  "id": "lean-01-lean",
+  "title": "LEAN – Sản xuất tinh gọn",
+  "edition": "Toyota Production System · Lean Thinking",
+  "icon": "🏭",
+  "flow": [
+    "Giá trị",
+    "Dòng giá trị",
+    "Dòng chảy",
+    "Kéo",
+    "Hoàn thiện"
+  ],
+  "basics": [
+    {
+      "heading": "Lean là gì?",
+      "body": "**Lean** là cách quản lý tập trung vào việc **tạo giá trị cho khách hàng với ít lãng phí nhất**. Gốc của nó là Toyota Production System (TPS) do Taiichi Ohno, Shigeo Shingo và đồng nghiệp phát triển; thuật ngữ \"Lean\" được phổ biến bởi Womack và Jones qua các sách \"The Machine That Changed the World\" và \"Lean Thinking\".\nLean không phải là cắt giảm người, mà là loại bỏ những việc không tạo giá trị để mọi người làm việc có ý nghĩa hơn.",
+      "example": "Nhà máy rút thời gian giao hàng từ 10 ngày xuống 4 ngày bằng cách bỏ chờ đợi giữa các công đoạn, không phải bằng cách bắt công nhân làm nhanh hơn."
+    },
+    {
+      "heading": "5 nguyên tắc Lean",
+      "body": "1) **Value** – xác định giá trị theo góc nhìn khách hàng. 2) **Value stream** – vẽ toàn bộ dòng giá trị, tìm bước không tạo giá trị. 3) **Flow** – làm cho các bước chảy liên tục, không dừng chờ. 4) **Pull** – chỉ làm khi khách hàng (công đoạn sau) cần. 5) **Perfection** – liên tục cải tiến, hướng tới không lãng phí.",
+      "example": "Pull: công đoạn lắp ráp chỉ nhận thêm vỏ nhựa khi thùng kanban trống, thay vì kho đẩy dồn cả pallet."
+    },
+    {
+      "heading": "Hai trụ cột: Just-in-Time và Jidoka",
+      "body": "**Just-in-Time**: đúng sản phẩm, đúng số lượng, đúng lúc (takt time, flow, pull, kanban). **Jidoka**: tự động hóa có \"trí tuệ\" – máy hoặc người **dừng chuyền khi phát hiện bất thường** để không tạo thêm lỗi, kèm đèn andon báo hiệu. Nền móng gồm công việc tiêu chuẩn, heijunka (san bằng sản xuất) và kaizen.",
+      "example": "Trạm siết vít phát hiện thiếu vít sẽ dừng và bật đèn đỏ thay vì cho sản phẩm lỗi chạy tiếp."
+    },
+    {
+      "heading": "Ba chữ \"Mu\": Muda, Mura, Muri",
+      "body": "**Muda** – lãng phí (xem module 8 Wastes). **Mura** – không đều (khối lượng công việc lúc nhiều lúc ít). **Muri** – quá tải (con người hoặc máy làm việc vượt sức). Ba thứ này liên quan chặt chẽ: Mura gây Muri và Muda. Lean giải quyết cả ba, không chỉ Muda.",
+      "example": "Đơn hàng dồn cuối tuần (Mura) khiến công nhân tăng ca quá sức (Muri) và sinh lỗi, tồn kho (Muda)."
+    },
+    {
+      "heading": "Lean và chất lượng",
+      "body": "Lỗi là một dạng lãng phí lớn: làm lại, kiểm lại, trả hàng. Lean thúc đẩy **chất lượng tại nguồn** (poka-yoke, dừng chuyền khi lỗi), đi quan sát tại **gemba** (hiện trường) và **tôn trọng con người**. Vì vậy QE là đối tác tự nhiên của các hoạt động Lean.",
+      "example": "Thay vì kiểm 100% cuối chuyền, thêm cảm biến phát hiện thiếu chi tiết ngay tại trạm lắp."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Nguồn gốc của Lean là hệ thống nào?",
+      "options": [
+        "Toyota Production System",
+        "Six Sigma của Motorola",
+        "Mô hình Ford T năm 1913",
+        "ISO 9001"
+      ],
+      "answer": 0,
+      "explain": "Lean xuất phát từ TPS; Womack và Jones đặt tên và phổ biến."
+    },
+    {
+      "q": "Năm nguyên tắc Lean đúng thứ tự là?",
+      "options": [
+        "Plan, Do, Check, Act, Standardize",
+        "Value, Value stream, Flow, Pull, Perfection",
+        "Sort, Set, Shine, Standardize, Sustain",
+        "Define, Measure, Analyze, Improve, Control"
+      ],
+      "answer": 1,
+      "explain": "Đây là 5 nguyên tắc của Lean Thinking."
+    },
+    {
+      "q": "Jidoka có nghĩa là gì?",
+      "options": [
+        "Chạy hết công suất bằng mọi giá",
+        "Tăng tồn kho an toàn",
+        "Dừng chuyền khi phát hiện bất thường để không tạo thêm lỗi",
+        "Tăng số lần kiểm cuối chuyền"
+      ],
+      "answer": 2,
+      "explain": "Jidoka là tự động hóa có trí tuệ, đi cùng andon."
+    },
+    {
+      "q": "Mura là gì?",
+      "options": [
+        "Lãng phí",
+        "Quá tải",
+        "Giá trị gia tăng",
+        "Không đều, biến động khối lượng công việc"
+      ],
+      "answer": 3,
+      "explain": "Muda = lãng phí, Mura = không đều, Muri = quá tải."
+    },
+    {
+      "q": "Trong Lean, \"giá trị\" được xác định bởi ai?",
+      "options": [
+        "Khách hàng",
+        "Quản lý sản xuất",
+        "Bộ phận kế toán",
+        "Nhà cung cấp"
+      ],
+      "answer": 0,
+      "explain": "Giá trị là thứ khách hàng sẵn sàng trả tiền."
+    },
+    {
+      "q": "\"Pull\" nghĩa là gì?",
+      "options": [
+        "Sản xuất dư để dự phòng",
+        "Chỉ sản xuất khi công đoạn sau hoặc khách hàng cần",
+        "Kéo tất cả nguyên vật liệu về một kho",
+        "Kéo dài thời gian chu kỳ"
+      ],
+      "answer": 1,
+      "explain": "Hệ thống kéo giảm tồn kho và sản xuất dư."
+    },
+    {
+      "q": "Hai trụ cột của TPS là?",
+      "options": [
+        "5S và Kaizen",
+        "PDCA và SDCA",
+        "Just-in-Time và Jidoka",
+        "OEE và TPM"
+      ],
+      "answer": 2,
+      "explain": "JIT và Jidoka là hai trụ cột; kaizen, tiêu chuẩn hóa là nền."
+    },
+    {
+      "q": "Lean có nghĩa là cắt giảm nhân sự để giảm chi phí. Nhận định này?",
+      "options": [
+        "Đúng, mục tiêu chính là cắt giảm nhân sự",
+        "Đúng nhưng chỉ ở khâu quản lý",
+        "Sai vì Lean chỉ áp dụng cho kho bãi",
+        "Sai; Lean loại bỏ lãng phí và tôn trọng con người"
+      ],
+      "answer": 3,
+      "explain": "Lean hướng tới giá trị cho khách hàng và phát triển con người, không phải cắt người."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "Lean không phải cuộc chiến tool",
+      "body": "Dụng cụ (5S, VSM, kanban) chỉ hiệu quả khi thay đổi cách nghĩ: nhìn thấy lãng phí, đi gemba, cải tiến mỗi ngày. Áp dụng công cụ mà không có văn hóa đi kèm dễ chỉ là phong trào."
+    },
+    {
+      "heading": "Lean và Six Sigma",
+      "body": "Lean tập trung vào dòng chảy và lãng phí; Six Sigma tập trung giảm biến động bằng thống kê. Nhiều tổ chức kết hợp hai cách tiếp cận (Lean Six Sigma)."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Muda",
+      "vi": "Lãng phí",
+      "def": "Hoạt động tiêu tốn nguồn lực nhưng không tạo giá trị."
+    },
+    {
+      "en": "Mura",
+      "vi": "Không đều",
+      "def": "Sự biến động, mất cân bằng về khối lượng công việc."
+    },
+    {
+      "en": "Muri",
+      "vi": "Quá tải",
+      "def": "Bắt người hoặc máy làm quá khả năng."
+    },
+    {
+      "en": "Just-in-Time (JIT)",
+      "vi": "Đúng lúc",
+      "def": "Cung cấp đúng thứ, đúng số lượng, đúng thời điểm cần."
+    },
+    {
+      "en": "Jidoka",
+      "vi": "Tự động hóa có trí tuệ",
+      "def": "Dừng khi có bất thường để ngăn lỗi lan rộng."
+    },
+    {
+      "en": "Andon",
+      "vi": "Đèn báo bất thường",
+      "def": "Hệ thống tín hiệu báo cần hỗ trợ hoặc dừng chuyền."
+    },
+    {
+      "en": "Gemba",
+      "vi": "Hiện trường",
+      "def": "Nơi giá trị được tạo ra; nơi cần đến để thấy sự thật."
+    },
+    {
+      "en": "Heijunka",
+      "vi": "San bằng sản xuất",
+      "def": "Trải đều khối lượng và chủng loại để giảm Mura."
+    },
+    {
+      "en": "Value stream",
+      "vi": "Dòng giá trị",
+      "def": "Mọi bước từ nguyên liệu đến khách hàng."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lean Enterprise Institute – Lean Lexicon",
+      "url": "https://www.lean.org/lexicon-terms/"
+    },
+    {
+      "title": "ASQ – Lean",
+      "url": "https://asq.org/quality-resources/lean"
+    }
+  ]
+}

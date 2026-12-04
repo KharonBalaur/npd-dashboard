@@ -1,0 +1,191 @@
+{
+  "id": "lean-11-pdca",
+  "title": "PDCA – Plan Do Check Act",
+  "edition": "Vòng tròn Deming / Shewhart",
+  "icon": "🔄",
+  "flow": [
+    "Plan",
+    "Do",
+    "Check",
+    "Act"
+  ],
+  "basics": [
+    {
+      "heading": "PDCA là gì?",
+      "body": "**PDCA** là vòng lặp cải tiến bốn bước: **Plan – Do – Check – Act**, do Walter Shewhart đề xuất và W. Edwards Deming phổ biến (Deming wheel). Mỗi vòng cho một mức hiểu biết và kết quả tốt hơn; sau khi hoàn tất, bắt đầu vòng mới ở mức cao hơn.\nNhiều nơi dùng PDSA (Study thay Check) với ý nghĩa tương tự: nhấn mạnh việc học từ kết quả.",
+      "example": "Giảm lỗi rò: mỗi vòng PDCA thử một đối sách, đo kết quả, giữ cái hiệu quả, rồi vòng tiếp theo nhắm vào nguyên nhân còn lại."
+    },
+    {
+      "heading": "Plan – Lập kế hoạch",
+      "body": "Xác định vấn đề, thu thập dữ liệu hiện trạng, đặt **mục tiêu đo được**, phân tích nguyên nhân (Pareto, fishbone, 5 Why), chọn đối sách và lập kế hoạch ai – làm gì – khi nào – đo thế nào. Phần Plan nên chiếm nhiều công sức nhất.",
+      "example": "Mục tiêu: giảm tỉ lệ rò từ 3% xuống 1% trong 6 tuần; nguyên nhân chính: gioăng bị cắt do jig mòn."
+    },
+    {
+      "heading": "Do – Thực hiện",
+      "body": "Thử đối sách **ở phạm vi nhỏ** (một chuyền, một ca) theo kế hoạch, ghi chép dữ liệu và những điều bất ngờ. Không triển khai toàn nhà máy trước khi biết hiệu quả.",
+      "example": "Thay jig mới trên chuyền 2 trong 1 tuần, ghi tỉ lệ rò theo ca."
+    },
+    {
+      "heading": "Check – Kiểm tra",
+      "body": "So sánh kết quả với mục tiêu và với trước khi thử. Dùng cùng chỉ số, cùng phương pháp đo. Nếu không đạt, tìm hiểu vì sao (đối sách sai? thực hiện sai? nguyên nhân khác?). Kiểm tra cả tác dụng phụ.",
+      "example": "Tỉ lệ rò giảm từ 3% xuống 1,2%; không phát sinh lỗi mới."
+    },
+    {
+      "heading": "Act – Hành động",
+      "body": "Nếu hiệu quả: **chuẩn hóa** (cập nhật Standard Work, WI, Control Plan, đào tạo) và nhân rộng. Nếu chưa: điều chỉnh đối sách và bắt đầu vòng PDCA mới. Ghi lại bài học. Quá trình ổn định thì chuyển sang SDCA để duy trì.",
+      "example": "Đưa jig mới vào WI cho tất cả chuyền, thêm lịch kiểm tra jig định kỳ."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "PDCA viết tắt của?",
+      "options": [
+        "Plan – Do – Check – Act",
+        "Prepare – Deliver – Control – Audit",
+        "Process – Design – Check – Approve",
+        "Plan – Define – Create – Apply"
+      ],
+      "answer": 0,
+      "explain": "Bốn bước của vòng cải tiến."
+    },
+    {
+      "q": "Ai thường được gắn với vòng tròn PDCA?",
+      "options": [
+        "Ohno và Shingo",
+        "Shewhart và Deming",
+        "Goldratt",
+        "Ishikawa"
+      ],
+      "answer": 1,
+      "explain": "Vòng Shewhart/Deming."
+    },
+    {
+      "q": "Bước nào xác định mục tiêu đo được và phân tích nguyên nhân?",
+      "options": [
+        "Do",
+        "Check",
+        "Plan",
+        "Act"
+      ],
+      "answer": 2,
+      "explain": "Plan là bước chuẩn bị, tốn nhiều công sức."
+    },
+    {
+      "q": "Trong bước Do, nên thử đối sách ở phạm vi nào?",
+      "options": [
+        "Toàn nhà máy ngay lập tức",
+        "Chỉ ở văn phòng",
+        "Không thử mà làm luôn",
+        "Phạm vi nhỏ trước"
+      ],
+      "answer": 3,
+      "explain": "Thử nhỏ để học nhanh và giảm rủi ro."
+    },
+    {
+      "q": "Check gồm việc gì?",
+      "options": [
+        "So sánh kết quả với mục tiêu và trước khi thử",
+        "Quyết định phạt",
+        "Đóng gói sản phẩm",
+        "Tuyển người"
+      ],
+      "answer": 0,
+      "explain": "Check đánh giá hiệu quả bằng dữ liệu."
+    },
+    {
+      "q": "Khi đối sách hiệu quả, bước Act làm gì?",
+      "options": [
+        "Quên đi",
+        "Chuẩn hóa và nhân rộng",
+        "Quay lại cách cũ",
+        "Chỉ khen thưởng"
+      ],
+      "answer": 1,
+      "explain": "Chuẩn hóa để giữ kết quả."
+    },
+    {
+      "q": "Khác biệt PDSA so với PDCA?",
+      "options": [
+        "PDSA bỏ bước Plan",
+        "PDSA dành cho tài chính",
+        "Study thay Check, nhấn mạnh việc học",
+        "Hai khái niệm đối lập"
+      ],
+      "answer": 2,
+      "explain": "PDSA là biến thể của PDCA."
+    },
+    {
+      "q": "SDCA khác PDCA như thế nào?",
+      "options": [
+        "SDCA dùng để phát minh sản phẩm",
+        "SDCA không có bước Check",
+        "SDCA thay thế mọi dự án",
+        "SDCA duy trì chuẩn, PDCA cải tiến chuẩn"
+      ],
+      "answer": 3,
+      "explain": "Hai chu trình bổ sung nhau."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "PDCA và 8D / A3",
+      "body": "8D (D0–D8) và A3 đều là cách trình bày PDCA cho giải quyết vấn đề: D1–D2 và Plan, D3 ngăn chặn tạm thời, D4–D6 phân tích và đối sách, D7–D8 chuẩn hóa và nhân rộng."
+    },
+    {
+      "heading": "Vòng lặp nhỏ và nhanh",
+      "body": "Nhiều vòng nhỏ nhanh thường tốt hơn một kế hoạch quá lớn. Mỗi vòng cần mục tiêu, người chịu trách nhiệm và thời hạn rõ ràng."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "PDCA",
+      "vi": "Lập kế hoạch – Làm – Kiểm tra – Hành động",
+      "def": "Vòng cải tiến bốn bước."
+    },
+    {
+      "en": "PDSA",
+      "vi": "Plan – Do – Study – Act",
+      "def": "Biến thể nhấn mạnh việc học."
+    },
+    {
+      "en": "SDCA",
+      "vi": "Standardize – Do – Check – Act",
+      "def": "Vòng duy trì chuẩn."
+    },
+    {
+      "en": "Deming wheel",
+      "vi": "Vòng tròn Deming",
+      "def": "Tên gọi khác của PDCA."
+    },
+    {
+      "en": "Root cause",
+      "vi": "Nguyên nhân gốc",
+      "def": "Nguyên nhân mà loại bỏ nó thì vấn đề không còn."
+    },
+    {
+      "en": "Countermeasure",
+      "vi": "Đối sách",
+      "def": "Hành động giải quyết nguyên nhân."
+    },
+    {
+      "en": "A3 report",
+      "vi": "Báo cáo A3",
+      "def": "Báo cáo giải quyết vấn đề trên một tờ A3."
+    },
+    {
+      "en": "8D",
+      "vi": "8 bước giải quyết vấn đề",
+      "def": "Quy trình giải quyết vấn đề với containment và khắc phục."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lean Enterprise Institute – Lean Lexicon",
+      "url": "https://www.lean.org/lexicon-terms/"
+    },
+    {
+      "title": "ASQ – Quality Resources",
+      "url": "https://asq.org/quality-resources"
+    }
+  ]
+}

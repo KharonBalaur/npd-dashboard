@@ -1,0 +1,186 @@
+{
+  "id": "qc-03-aql",
+  "title": "AQL – Giới hạn chất lượng chấp nhận",
+  "edition": "ANSI/ASQ Z1.4 · ISO 2859-1",
+  "icon": "📉",
+  "flow": [
+    "Cỡ lô",
+    "Mức kiểm",
+    "Chữ mã",
+    "n · Ac · Re"
+  ],
+  "basics": [
+    {
+      "heading": "AQL là gì?",
+      "body": "**AQL (Acceptable Quality Limit)** là tỉ lệ lỗi tối đa (%) mà người mua coi là chấp nhận được khi quá trình cung cấp lô liên tục. Đây là **chỉ số để chọn kế hoạch lấy mẫu**, không phải \"cho phép nhà máy làm ra lỗi\".\nBảng AQL phổ biến là **ANSI/ASQ Z1.4** (thay thế MIL-STD-105E) và **ISO 2859-1**. Công cụ \"Lấy Mẫu OQC\" trong mục Tools của web cũng dựa trên cùng cách tra.",
+      "example": "Hợp đồng ghi: lỗi Major AQL 1.5, lỗi Minor AQL 4.0 – nghĩa là hai kế hoạch lấy mẫu khác nhau cho từng loại lỗi."
+    },
+    {
+      "heading": "Cách tra bảng: 4 bước",
+      "body": "1) Xác định **cỡ lô**. 2) Chọn **mức kiểm**: tổng quát I, II (mặc định), III hoặc đặc biệt S-1…S-4. 3) Từ cỡ lô và mức kiểm lấy **chữ mã cỡ mẫu**. 4) Với chữ mã và AQL, đọc **n, Ac, Re** trong bảng đơn, chế độ thường (normal).\nVới mức tổng quát II, một số mốc: lô 281–500 → mã H (n = 50); 501–1.200 → J (n = 80); 1.201–3.200 → K (n = 125); 3.201–10.000 → L (n = 200).",
+      "example": "Lô 1.500 cái, mức II → mã K → n = 125."
+    },
+    {
+      "heading": "Ví dụ tính đầy đủ",
+      "body": "Lô 1.500 cái, mức II, mã K (n = 125). Với AQL 2.5 bảng cho Ac = 7, Re = 8: lấy 125 cái, có ≤ 7 lỗi thì nhận lô, ≥ 8 thì loại. Với AQL 1.0 ở mã K: Ac = 3, Re = 4.\nVới lô 600 cái (mã J, n = 80) và AQL 1.0: Ac = 2, Re = 3.\nLuôn đối chiếu lại bảng chính thức vì đây chỉ là ví dụ minh họa.",
+      "example": "Lô 600, AQL 1.0: lấy 80 cái; gặp 2 cái lỗi vẫn nhận, gặp 3 cái thì loại."
+    },
+    {
+      "heading": "Chuyển đổi mức kiểm: thường – ngặt – giảm",
+      "body": "Z1.4 có quy tắc chuyển (tóm tắt): từ **thường sang ngặt** khi 2 trong 5 lô liên tiếp bị loại; từ **ngặt về thường** khi 5 lô liên tiếp được nhận; có thể sang **giảm** khi chuỗi lô thường liên tục được nhận (thường 10 lô), sản xuất ổn định và bên có thẩm quyền đồng ý. Quy tắc chi tiết nằm trong tiêu chuẩn.",
+      "example": "Nhà cung cấp có 2 lô bị loại trong 5 lô gần nhất: chuyển sang kiểm ngặt cho tới khi có 5 lô liên tiếp đạt."
+    },
+    {
+      "heading": "AQL theo loại lỗi và lưu ý",
+      "body": "Thông lệ: **Critical** thường AQL 0 hoặc kế hoạch C = 0; **Major** thường 1.0–2.5; **Minor** thường 2.5–4.0. Con số cụ thể do khách hàng và hợp đồng quy định.\nLưu ý: AQL không bảo đảm lô nhận được có đúng tỉ lệ lỗi đó; lô xấu vẫn có thể lọt (xem đường cong OC). Dùng AQL cùng với kiểm soát quá trình, không thay cho nó.",
+      "example": "Khi khiếu nại đến từ lô đã qua OQC đạt, hãy xem lại cỡ mẫu, cách lấy mẫu và loại lỗi thay vì cho rằng AQL \"sai\"."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Chữ mã cỡ mẫu được xác định từ những yếu tố nào?",
+      "options": [
+        "AQL và số lỗi",
+        "Cỡ lô và mức kiểm",
+        "Tên khách hàng",
+        "Số ca sản xuất"
+      ],
+      "answer": 1,
+      "explain": "Cỡ lô + mức kiểm cho chữ mã; chữ mã + AQL cho n, Ac, Re."
+    },
+    {
+      "q": "Lô 1.500 cái, mức kiểm II. Chữ mã và cỡ mẫu là?",
+      "options": [
+        "J, n = 80",
+        "L, n = 200",
+        "K, n = 125",
+        "H, n = 50"
+      ],
+      "answer": 2,
+      "explain": "Lô 1.201–3.200 ở mức II ứng với chữ mã K, n = 125."
+    },
+    {
+      "q": "Lô 600 cái, mức II, AQL 1.0. Kế hoạch là?",
+      "options": [
+        "n = 80, Ac = 5, Re = 6",
+        "n = 125, Ac = 3, Re = 4",
+        "n = 50, Ac = 1, Re = 2",
+        "n = 80, Ac = 2, Re = 3"
+      ],
+      "answer": 3,
+      "explain": "Lô 501–1.200 là mã J (n = 80); AQL 1.0 cho Ac = 2, Re = 3."
+    },
+    {
+      "q": "Lô 1.500 cái (mã K, n = 125), AQL 2.5. Có 7 sản phẩm lỗi. Kết luận?",
+      "options": [
+        "Nhận lô",
+        "Loại lô",
+        "Kiểm lại từ đầu",
+        "Không đủ dữ liệu"
+      ],
+      "answer": 0,
+      "explain": "Ac = 7 nên ≤ 7 lỗi vẫn nhận; từ 8 lỗi trở lên mới loại."
+    },
+    {
+      "q": "Khi nào chuyển từ kiểm thường sang kiểm ngặt (theo Z1.4)?",
+      "options": [
+        "Khi có 1 lô bị loại",
+        "Khi 2 trong 5 lô liên tiếp bị loại",
+        "Khi khách yêu cầu miệng",
+        "Sau mỗi 10 lô"
+      ],
+      "answer": 1,
+      "explain": "Đây là quy tắc chuyển sang kiểm ngặt trong tiêu chuẩn."
+    },
+    {
+      "q": "AQL của lỗi Critical thường là bao nhiêu?",
+      "options": [
+        "2.5",
+        "4.0",
+        "0 (không chấp nhận lỗi / C = 0)",
+        "6.5"
+      ],
+      "answer": 2,
+      "explain": "Lỗi liên quan an toàn thường không chấp nhận lỗi nào trong mẫu."
+    },
+    {
+      "q": "Câu nào ĐÚNG về AQL?",
+      "options": [
+        "Lô nhận được chắc chắn có đúng AQL % lỗi",
+        "AQL cho phép sản xuất ra lỗi",
+        "AQL thay thế kiểm soát quá trình",
+        "AQL là chỉ số chọn kế hoạch lấy mẫu, không phải cam kết tỉ lệ lỗi của lô nhận"
+      ],
+      "answer": 3,
+      "explain": "Lô xấu vẫn có thể lọt (rủi ro β); AQL chỉ là công cụ ra quyết định."
+    },
+    {
+      "q": "Tiêu chuẩn nào được dùng phổ biến cho bảng AQL?",
+      "options": [
+        "ANSI/ASQ Z1.4 và ISO 2859-1",
+        "IATF 16949",
+        "ISO 14001",
+        "ISO 45001"
+      ],
+      "answer": 0,
+      "explain": "Z1.4 / ISO 2859-1 là các tiêu chuẩn lấy mẫu chấp nhận theo AQL."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "Kiểm đơn giản dùng C = 0",
+      "body": "Kế hoạch C = 0 cho cỡ mẫu nhỏ hơn bảng AQL truyền thống nhưng yêu cầu 0 lỗi trong mẫu. Thích hợp cho lỗi nghiêm trọng; cần đọc kỹ tài liệu nội bộ của công ty và khách hàng."
+    },
+    {
+      "heading": "LTPD / RQL",
+      "body": "Ngoài AQL còn có tỉ lệ lỗi giới hạn của lô (LTPD hoặc RQL): mức lỗi mà người mua muốn loại với xác suất cao. Quan trọng khi rủi ro của khách hàng lớn."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "AQL",
+      "vi": "Giới hạn chất lượng chấp nhận",
+      "def": "Tỉ lệ lỗi tối đa % dùng để chọn kế hoạch lấy mẫu."
+    },
+    {
+      "en": "Inspection level",
+      "vi": "Mức kiểm",
+      "def": "I, II, III hoặc S-1…S-4; quyết định cỡ mẫu theo cỡ lô."
+    },
+    {
+      "en": "Sample size code letter",
+      "vi": "Chữ mã cỡ mẫu",
+      "def": "Chữ cái tra từ cỡ lô và mức kiểm."
+    },
+    {
+      "en": "Normal / Tightened / Reduced",
+      "vi": "Kiểm thường / ngặt / giảm",
+      "def": "Ba chế độ kiểm theo lịch sử chất lượng của nhà cung cấp."
+    },
+    {
+      "en": "Critical / Major / Minor",
+      "vi": "Lỗi nghiêm trọng / chính / phụ",
+      "def": "Ba mức phân loại lỗi, mỗi mức có AQL riêng."
+    },
+    {
+      "en": "C = 0 plan",
+      "vi": "Kế hoạch không chấp nhận lỗi",
+      "def": "Ac = 0: chỉ nhận lô khi mẫu không có lỗi nào."
+    },
+    {
+      "en": "LTPD / RQL",
+      "vi": "Tỉ lệ lỗi giới hạn của lô",
+      "def": "Mức lỗi mà người mua muốn loại với xác suất cao."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ASQ – Acceptance sampling",
+      "url": "https://asq.org/quality-resources/sampling"
+    },
+    {
+      "title": "ISO – tìm tiêu chuẩn ISO 2859-1",
+      "url": "https://www.iso.org/standards.html"
+    }
+  ]
+}

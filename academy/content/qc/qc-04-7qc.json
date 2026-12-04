@@ -1,0 +1,192 @@
+{
+  "id": "qc-04-7qc",
+  "title": "7 QC Tools – 7 công cụ chất lượng cơ bản",
+  "edition": "Kiến thức nền tảng",
+  "icon": "📊",
+  "flow": [
+    "Thu thập",
+    "Phân loại",
+    "Phân tích",
+    "Hành động"
+  ],
+  "basics": [
+    {
+      "heading": "Bảy công cụ và khi nào dùng",
+      "body": "Bộ 7 QC tools do Kaoru Ishikawa phổ biến, dùng dữ liệu để giải quyết phần lớn vấn đề chất lượng ở hiện trường: **check sheet, stratification (phân tầng), Pareto, histogram, cause-and-effect (fishbone), scatter diagram, control chart**. Một số tài liệu thay phân tầng bằng lưu đồ (flowchart).\nTrình tự thường dùng: thu thập → phân loại → tìm nguyên nhân → kiểm soát để không tái diễn.",
+      "example": "Lỗi bình xịt tăng: check sheet ghi lỗi → Pareto chọn lỗi lớn nhất → fishbone tìm nguyên nhân → control chart theo dõi sau khi sửa."
+    },
+    {
+      "heading": "Check sheet và stratification",
+      "body": "**Check sheet** là biểu mẫu ghi chép dữ liệu tại chỗ, đơn giản, đủ cột (loại lỗi, ca, máy, ngày). **Stratification** chia dữ liệu theo nguồn (máy, ca, nhà cung cấp, vật liệu) để thấy nguồn nào gây ra phần lớn vấn đề.\nDữ liệu trộn lẫn nhiều nguồn thường che mất quy luật.",
+      "example": "Tổng tỉ lệ lỗi 3% trông bình thường, nhưng phân tầng cho thấy máy 2 có 8% còn máy 1 chỉ 0,5%."
+    },
+    {
+      "heading": "Pareto",
+      "body": "Biểu đồ cột sắp xếp **giảm dần** theo số lỗi (hoặc chi phí) cùng đường tích lũy %. Nguyên lý 80/20: một vài nguyên nhân \"thiểu số quan trọng\" gây ra phần lớn vấn đề. Ưu tiên giải quyết cột cao nhất trước.\nGợi ý: nếu mục \"Khác\" quá lớn, hãy chia nhỏ để thấy chi tiết.",
+      "example": "Lỗi rò (45%), xước (25%), lệch nhãn (12%)… giải quyết rò và xước đã xử lý khoảng 70% lỗi."
+    },
+    {
+      "heading": "Histogram và scatter diagram",
+      "body": "**Histogram** cho thấy hình dạng phân bố dữ liệu liên tục (lệch tâm, nhiều đỉnh, cắt cụt) và so với giới hạn kỹ thuật. **Scatter diagram** vẽ hai biến để xem có tương quan không.\nTương quan **không** chứng minh nhân quả; cần kiểm chứng thêm bằng thí nghiệm hoặc kiến thức kỹ thuật.",
+      "example": "Histogram chiều dài trục có hai đỉnh → có thể hai máy hoặc hai lô vật liệu khác nhau."
+    },
+    {
+      "heading": "Fishbone và Control chart",
+      "body": "**Fishbone (Ishikawa)** liệt kê nguyên nhân có thể theo nhóm 6M: Man, Machine, Material, Method, Measurement, Mother nature (môi trường). Dùng cùng 5 Why và kiểm chứng bằng dữ liệu.\n**Control chart** theo dõi quá trình theo thời gian, phân biệt biến động thông thường và đặc biệt (xem module SPC).",
+      "example": "Fishbone cho lỗi \"rò gioăng\": Method – lực lắp sai; Machine – jig mòn; Material – gioăng lệch kích thước; Measurement – máy test rò sai số."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Công cụ nào sắp xếp nguyên nhân theo mức ảnh hưởng và giúp chọn ưu tiên?",
+      "options": [
+        "Scatter diagram",
+        "Biểu đồ Pareto",
+        "Check sheet",
+        "Fishbone"
+      ],
+      "answer": 1,
+      "explain": "Pareto sắp giảm dần và cho thấy cột ưu tiên."
+    },
+    {
+      "q": "Fishbone thường chia nguyên nhân theo nhóm nào?",
+      "options": [
+        "P, D, C, A",
+        "S, Q, D, C, P",
+        "6M: Man, Machine, Material, Method, Measurement, Environment",
+        "Sort, Set, Shine"
+      ],
+      "answer": 2,
+      "explain": "6M là khung phổ biến của biểu đồ Ishikawa."
+    },
+    {
+      "q": "Mục đích chính của stratification là gì?",
+      "options": [
+        "Vẽ đường tích lũy %",
+        "Tính hệ số tương quan",
+        "Đặt giới hạn kiểm soát",
+        "Chia dữ liệu theo nguồn để thấy nguồn gây vấn đề"
+      ],
+      "answer": 3,
+      "explain": "Phân tầng tách các nguồn biến động bị che khi dữ liệu bị trộn."
+    },
+    {
+      "q": "Scatter diagram cho thấy tương quan mạnh giữa hai biến. Điều gì ĐÚNG?",
+      "options": [
+        "Chưa chứng minh được quan hệ nhân quả",
+        "Chắc chắn biến này gây ra biến kia",
+        "Có thể bỏ qua kiểm chứng",
+        "Hai biến luôn bằng nhau"
+      ],
+      "answer": 0,
+      "explain": "Tương quan chỉ là dấu hiệu; cần kiểm chứng thêm."
+    },
+    {
+      "q": "Histogram hai đỉnh thường gợi ý điều gì?",
+      "options": [
+        "Quá trình hoàn hảo",
+        "Dữ liệu có thể đến từ hai nguồn khác nhau",
+        "Cỡ mẫu quá lớn",
+        "Dụng cụ đo sai chắc chắn"
+      ],
+      "answer": 1,
+      "explain": "Hai đỉnh thường là dấu hiệu trộn dữ liệu của hai máy, ca hoặc lô."
+    },
+    {
+      "q": "Check sheet dùng để làm gì?",
+      "options": [
+        "Tìm nguyên nhân gốc",
+        "Vẽ đường cong OC",
+        "Ghi chép dữ liệu đơn giản, đủ cột tại hiện trường",
+        "Tính Cpk"
+      ],
+      "answer": 2,
+      "explain": "Check sheet giúp thu thập dữ liệu nhất quán, là bước đầu của giải quyết vấn đề."
+    },
+    {
+      "q": "Control chart khác các công cụ còn lại ở điểm nào?",
+      "options": [
+        "Chỉ dùng cho dữ liệu đếm",
+        "Chỉ vẽ một lần",
+        "Không cần dữ liệu",
+        "Theo dõi quá trình theo thời gian để phân biệt biến động thông thường và đặc biệt"
+      ],
+      "answer": 3,
+      "explain": "Control chart là công cụ theo dõi liên tục, nền tảng của SPC."
+    },
+    {
+      "q": "Pareto cho thấy 2 nguyên nhân gây 70% lỗi. Việc hợp lý nhất?",
+      "options": [
+        "Ưu tiên giải quyết 2 nguyên nhân đó trước",
+        "Chia đều công sức cho mọi nguyên nhân",
+        "Bỏ qua và chờ khiếu nại",
+        "Chỉ giải quyết nguyên nhân nhỏ nhất"
+      ],
+      "answer": 0,
+      "explain": "Nguyên lý 80/20: tập trung vào vài nguyên nhân chính."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "Dùng dữ liệu, đừng đoán",
+      "body": "Mỗi công cụ cần dữ liệu đủ tin cậy: hệ đo đã qua MSA, mẫu ngẫu nhiên, ghi chép thống nhất. Nếu dữ liệu sai, biểu đồ đẹp vẫn dẫn đến kết luận sai."
+    },
+    {
+      "heading": "Từ 7 QC tools đến cải tiến",
+      "body": "Kết quả của 7 QC tools nên đi vào kế hoạch hành động theo PDCA (xem module PDCA) và cập nhật FMEA / Control Plan nếu có thay đổi quá trình."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Check sheet",
+      "vi": "Phiếu kiểm / thu thập dữ liệu",
+      "def": "Biểu mẫu ghi chép dữ liệu tại chỗ."
+    },
+    {
+      "en": "Stratification",
+      "vi": "Phân tầng",
+      "def": "Chia dữ liệu theo nguồn (máy, ca, vật liệu…)."
+    },
+    {
+      "en": "Pareto chart",
+      "vi": "Biểu đồ Pareto",
+      "def": "Cột giảm dần cùng đường tích lũy %, nguyên lý 80/20."
+    },
+    {
+      "en": "Histogram",
+      "vi": "Biểu đồ tần suất",
+      "def": "Hình dạng phân bố của dữ liệu liên tục."
+    },
+    {
+      "en": "Fishbone / Ishikawa",
+      "vi": "Biểu đồ xương cá",
+      "def": "Liệt kê nguyên nhân theo nhóm 6M."
+    },
+    {
+      "en": "Scatter diagram",
+      "vi": "Biểu đồ phân tán",
+      "def": "Hai biến trên hai trục để xem tương quan."
+    },
+    {
+      "en": "Control chart",
+      "vi": "Biểu đồ kiểm soát",
+      "def": "Theo dõi quá trình theo thời gian."
+    },
+    {
+      "en": "6M",
+      "vi": "6 nhóm nguyên nhân",
+      "def": "Man, Machine, Material, Method, Measurement, Mother nature."
+    },
+    {
+      "en": "5 Why",
+      "vi": "5 câu hỏi vì sao",
+      "def": "Hỏi liên tiếp để đi từ hiện tượng đến nguyên nhân gốc."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ASQ – Quality Resources",
+      "url": "https://asq.org/quality-resources"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "mat",
+  "title": "Cơ khí & Vật tư",
+  "modules": [
+    {
+      "id": "mat-01-gear",
+      "file": "mat-01-gear.json",
+      "title": "Gear – Bánh răng",
+      "icon": "⚙️",
+      "summary": "Các loại bánh răng, thông số hệ module, tỉ số truyền (kể cả hành tinh), lỗi thường gặp và cách kiểm tra chất lượng."
+    },
+    {
+      "id": "mat-02-barcode",
+      "file": "mat-02-barcode.json",
+      "title": "Barcode – Mã vạch",
+      "icon": "🔳",
+      "summary": "Mã vạch 1D và 2D, các loại phổ biến (Code 39, Code 128, EAN, QR, Data Matrix), chất lượng mã và truy xuất trong nhà máy."
+    },
+    {
+      "id": "mat-03-loctite",
+      "file": "mat-03-loctite.json",
+      "title": "Loctite – Keo dán và khóa ren",
+      "icon": "🧪",
+      "summary": "Các nhóm sản phẩm Loctite, màu khóa ren, cơ chế đóng rắn kỵ khí, cách dùng đúng và quản lý vật tư trong nhà máy."
+    }
+  ]
+}

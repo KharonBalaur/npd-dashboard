@@ -1,0 +1,33 @@
+{
+  "title": "Knowledge",
+  "collections": [
+    {
+      "id": "aiag",
+      "title": "AIAG Core Tools",
+      "icon": "🎓",
+      "dir": "aiag/",
+      "desc": "APQP, FMEA, Control Plan, MSA, SPC, PPAP và liên kết IATF 16949."
+    },
+    {
+      "id": "qc",
+      "title": "QC & Lấy mẫu",
+      "icon": "🔎",
+      "dir": "qc/",
+      "desc": "Quality Control, Sampling, AQL, 7 QC Tools."
+    },
+    {
+      "id": "lean",
+      "title": "Lean & Cải tiến",
+      "icon": "♻️",
+      "dir": "lean/",
+      "desc": "Lean, 8 Wastes, 5S, Kaizen, Takt/Cycle/Lead time, Bottleneck, Line Balancing, Standard Work, VSM, PDCA."
+    },
+    {
+      "id": "mat",
+      "title": "Cơ khí & Vật tư",
+      "icon": "⚙️",
+      "dir": "mat/",
+      "desc": "Gear – bánh răng, Barcode – mã vạch, Loctite – keo dán."
+    }
+  ]
+}
