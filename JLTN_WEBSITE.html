@@ -10,7 +10,7 @@
 <meta name="format-detection" content="telephone=no">
 <title>JLTN Web</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&amp;family=Patrick+Hand&amp;family=Inter:wght@300;400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&amp;family=Patrick+Hand&amp;family=Inter:wght@300;400;500;600;700;800&amp;family=Outfit:wght@500;600;700;800&amp;display=swap">
 <style>
 :root{
   --navy:#14213d; --navy2:#1f2f52; --lime:#c8d400; --ink:#1b2333; --muted:#6b7385; --line:#dde2ea;
@@ -1708,11 +1708,12 @@ body.ai-full #tool .tl-app,body.ai-full #tool .tl-main{display:block;height:100%
 body.ai-full #tool .tl-run{height:100%;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
 body.ai-full #tool .tl-fr{display:block;width:100vw;height:100vh!important;height:100dvh!important;border:0}
 </style>
+<link rel="stylesheet" href="aurora.css?v=20261204e">
 </head>
 <body>
 
 <header id="bar">
-  <a class="brand" data-go="home" href="#" title="Trang chủ"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#14213d" stroke="#d9ad55" stroke-width="2"/><path d="M16 5c3 4 3 7 0 11s-3 7 0 11c-6-1-10-6-10-11S10 6 16 5Z" fill="#d9ad55"/><circle cx="16" cy="10.5" r="2" fill="#14213d"/><circle cx="16" cy="21.5" r="2" fill="#d9ad55"/></svg><span><b>Thiên Công Tông</b><small>QE Workspace</small></span></a>
+  <a class="brand" data-go="home" href="#" title="Trang chủ"><span class="mark" aria-hidden="true">J</span><span class="bn"><b>JLTN</b><small>Thiên Công Tông · QE</small></span></a>
   <nav id="nav" aria-label="Menu">
     <button data-tab="home" title="Trang chủ"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></button>
     <button data-tab="lib" title="Tàng Kinh Các · lộ trình tu luyện và thư viện kiến thức"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5Z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5Z"/></svg><span>Training</span></button>
@@ -1820,28 +1821,60 @@ function homeStats() {
 }
 // Home: the bamboo-grove picture fills the page, Ngọc Nhi stands on the right (her picture + name tag, see fairyStart);
 // the sect plaque sits small in the top-left corner and the six halls are a compact dock of tiles in the bottom-left corner.
+const AU_SPRITE = `<svg id="au-sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="gBub" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#e3f4ff" stop-opacity=".78"/><stop offset=".65" stop-color="#c7b6ff" stop-opacity=".6"/><stop offset="1" stop-color="#ff9fd0" stop-opacity=".62"/></radialGradient><linearGradient id="gRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd8ff"/><stop offset=".5" stop-color="#ff9fd0"/><stop offset="1" stop-color="#a58bff"/></linearGradient><linearGradient id="gF1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb4ff"/><stop offset="1" stop-color="#d7a8ff"/></linearGradient><linearGradient id="gF2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3d9"/><stop offset=".6" stop-color="#b9b0ff"/><stop offset="1" stop-color="#8fd8ff"/></linearGradient><linearGradient id="gF3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe6ff"/></linearGradient><radialGradient id="gJ" cx=".4" cy=".25" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffd3ee"/><stop offset=".75" stop-color="#b79bff"/><stop offset="1" stop-color="#77aaff"/></radialGradient><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9ffd9"/><stop offset=".5" stop-color="#ffd0f0"/><stop offset="1" stop-color="#c3a2ff"/></linearGradient><linearGradient id="gS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8f3ff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#d7e4ff"/></linearGradient><linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9fd0"/><stop offset=".5" stop-color="#b79bff"/><stop offset="1" stop-color="#52d9e6"/></linearGradient><linearGradient id="gT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b8ff"/><stop offset="1" stop-color="#7fb4ff" stop-opacity=".1"/></linearGradient><radialGradient id="gGround" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b9a4ff" stop-opacity=".55"/><stop offset="1" stop-color="#b9a4ff" stop-opacity="0"/></radialGradient><symbol id="ob-bubble" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="url(#gBub)" stroke="url(#gRim)" stroke-width="1.4"/><ellipse cx="35" cy="29" rx="15" ry="8" fill="#fff" opacity=".85" transform="rotate(-32 35 29)"/><circle cx="68" cy="70" r="4" fill="#fff" opacity=".6"/></symbol><symbol id="ob-cube" viewBox="0 0 100 100"><polygon points="50,6 92,28 50,50 8,28" fill="url(#gF3)" stroke="#fff" stroke-opacity=".8"/><polygon points="8,28 50,50 50,94 8,72" fill="url(#gF1)" stroke="#fff" stroke-opacity=".6"/><polygon points="92,28 50,50 50,94 92,72" fill="url(#gF2)" stroke="#fff" stroke-opacity=".6"/><polygon points="14,33 44,49 44,64 14,48" fill="#fff" opacity=".28"/></symbol><symbol id="ob-pyr" viewBox="0 0 100 100"><polygon points="50,6 6,70 50,94" fill="url(#gF1)" stroke="#fff" stroke-opacity=".7"/><polygon points="50,6 94,70 50,94" fill="url(#gF2)" stroke="#fff" stroke-opacity=".7"/><polygon points="50,6 6,70 50,60" fill="#fff" opacity=".35"/><polygon points="6,70 50,94 94,70 50,60" fill="url(#gF3)" opacity=".7"/></symbol><symbol id="ob-jelly" viewBox="0 0 100 100"><g fill="none" stroke="url(#gW)" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M30 54q-7 14 0 26t0 16"/><path d="M42 56q-5 14 1 26t-1 14"/><path d="M56 56q6 14 0 26t2 14"/><path d="M69 54q7 14 1 26t0 16"/></g><path d="M12 54C12 12 88 12 88 54Z" fill="url(#gJ)" stroke="url(#gRim)" stroke-width="1.2"/><ellipse cx="38" cy="30" rx="14" ry="7" fill="#fff" opacity=".6" transform="rotate(-18 38 30)"/></symbol><symbol id="ob-mush" viewBox="0 0 100 100"><rect x="40" y="46" width="20" height="46" rx="10" fill="url(#gS)" stroke="#fff"/><path d="M8 54C8 10 92 10 92 54Z" fill="url(#gM)" stroke="url(#gRim)" stroke-width="1.2"/><circle cx="50" cy="36" r="12" fill="#fff"/><circle cx="50" cy="36" r="7.5" fill="url(#gF1)"/><circle cx="50" cy="36" r="3.6" fill="#2b2f6b"/><circle cx="53" cy="33" r="1.4" fill="#fff"/></symbol><symbol id="ob-fly" viewBox="0 0 100 100"><path d="M50 50C30 14 6 18 10 44c3 18 22 22 40 6Z" fill="url(#gW)" opacity=".9" stroke="#fff"/><path d="M50 50C70 14 94 18 90 44c-3 18-22 22-40 6Z" fill="url(#gF2)" opacity=".9" stroke="#fff"/><path d="M50 52C32 60 22 84 38 88c12 2 12-22 12-36Z" fill="url(#gF1)" opacity=".85" stroke="#fff"/><path d="M50 52c18 8 28 32 12 36-12 2-12-22-12-36Z" fill="url(#gM)" opacity=".85" stroke="#fff"/><rect x="48" y="30" width="4" height="46" rx="2" fill="#fff" opacity=".9"/></symbol><symbol id="ob-gem" viewBox="0 0 100 100"><polygon points="50,94 6,40 24,12 76,12 94,40" fill="url(#gF1)" stroke="#fff" stroke-opacity=".8"/><polygon points="6,40 94,40 50,94" fill="url(#gF2)" opacity=".85"/><polygon points="24,12 36,40 50,12" fill="#fff" opacity=".5"/><polygon points="76,12 64,40 50,12" fill="#fff" opacity=".3"/></symbol><symbol id="ob-star" viewBox="0 0 24 24"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11Z" fill="#fff"/></symbol></defs></svg>`;
+const objIc = (id, cls = "") => `<svg class="ob ${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#ob-${id}"/></svg>`;
+const HALL_OBJ = { lib:"bubble", eng:"cube", zh:"pyr", tool:"jelly", cave:"mush", fun:"fly" };
+// Home: landing page in the "Aurora" look – hero with iridescent glass objects, six halls as a strip of glass cards,
+// carousel of knowledge collections, call-to-action banner, personal stats and footer. Ngọc Nhi floats bottom-right (fairyStart).
 function renderHome() {
-  const now = new Date(), el = $("#home"), I = homeImg();
-  const u = sheetUser(), stat = homeStats();
-  const hall = (h, i) => { const [k] = HALL_ART[h.go] || HALL_PICS[i % HALL_PICS.length];
-    return `<div class="hall" data-go="${h.go}" tabindex="0" role="button" aria-label="${esc(h.name)} – ${esc(h.en)}" title="${esc(h.desc)}">
-      <div class="ph">${I[k] ? `<img src="${imgUrl(k)}" alt="">` : ""}<span class="glint"></span><span class="hic">${h.ic}</span></div>
-      <div class="bn"><b>${esc(h.name)}</b><small>${esc(h.en)}</small>${stat[h.go] ? `<em>${esc(stat[h.go])}</em>` : ""}</div></div>`; };
+  const now = new Date(), el = $("#home"), u = sheetUser(), stat = homeStats();
+  if (!document.getElementById("au-sprite")) document.body.insertAdjacentHTML("afterbegin", AU_SPRITE);
   const hr = now.getHours(), hi = hr < 11 ? "Chào buổi sáng" : hr < 14 ? "Chào buổi trưa" : hr < 18 ? "Chào buổi chiều" : "Chào buổi tối";
   const quote = SLOGANS[Math.floor(dnum(todayISO())) % SLOGANS.length];
-  const hero = u ? `<div class="hm-hero"><div class="k">${hi},</div><h1>${esc(String((cave().profile.name || u.name)).trim().split(/\s+/).pop())} <span>👋</span></h1>
-    <p class="q">“${esc(quote)}”</p>
-    <div class="go"><button data-go="lib">📘 Tu luyện tiếp</button><button data-go="eng">🇬🇧 Bài English hôm nay</button><button data-go="zh">🇨🇳 Bài 中文 hôm nay</button></div></div>` : "";
-  const qi = Array.from({ length:16 }, () => { const z = 2 + Math.random() * 3.5;
-    return `<i style="left:${(Math.random() * 100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;animation-duration:${(9 + Math.random() * 10).toFixed(1)}s;animation-delay:-${(Math.random() * 18).toFixed(1)}s"></i>`; }).join("");
-  el.innerHTML = `<div class="bgimg" style="background-image:url('${I.bg || ""}')"></div><div class="shade"></div><div class="mist m1"></div><div class="mist m2"></div>
-  <div class="qi">${qi}</div>
-  <div class="hm-title"><div class="sect"><span>Thiên Công Tông</span></div>
-    <p><b>QE Workspace</b> · ${esc(S.address)} · ${now.toLocaleDateString("en-US", { weekday:"long" })}, ${fmt(todayISO())}</p></div>
-  ${hero}<nav class="halls" aria-label="Các điện">${HALLS.map(hall).join("")}</nav>
-  <div class="credit">Ngọc Nhi &amp; tranh điện: artwork nội bộ · Ảnh nền: do chủ dự án cung cấp</div>
-`;
+  const nm = u ? String((cave().profile.name || u.name)).trim() : "", first = nm.split(/\s+/).pop(), ini = nm.split(/\s+/).slice(-2).map(w => w[0]).join("").toUpperCase();
+  const feat = HALLS.map(h => `<button class="hf" data-go="${h.go}" title="${esc(h.desc)}">${objIc(HALL_OBJ[h.go] || "bubble")}<b>${esc(h.name)}</b><small>${esc(h.desc)}</small>${stat[h.go] ? `<em>${esc(stat[h.go])}</em>` : ""}<span class="arr">→</span></button>`).join("");
+  const COLS = [
+    { t:"AIAG Core Tools", s:"APQP · FMEA · MSA · SPC · PPAP", n:"8 module", o:"pyr", h:262, tool:"acad" },
+    { t:"QC & Lấy mẫu", s:"QC · Sampling · AQL · 7 QC Tools", n:"4 module", o:"bubble", h:205, tool:"acad" },
+    { t:"Lean & Cải tiến", s:"5S · Kaizen · VSM · PDCA…", n:"11 module", o:"jelly", h:312, tool:"acad" },
+    { t:"Cơ khí & Vật tư", s:"Bánh răng · Mã vạch · Loctite", n:"3 module", o:"cube", h:182, tool:"acad" },
+    { t:"Học Sử Dụng AI", s:"Lộ trình 3 cấp + trình tạo prompt", n:"AI literacy", o:"gem", h:340, tool:"ai" },
+    { t:"Training · Tàng Kinh Các", s:"Lộ trình tu luyện và thư viện", n:"Training", o:"mush", h:150, go:"lib" } ];
+  const cols = COLS.map(c => `<button class="hc" style="--h:${c.h}" ${c.tool ? `data-tool="${c.tool}"` : `data-go="${c.go}"`}><span class="hc-bg"></span>${objIc(c.o)}<span class="hc-t"><b>${esc(c.t)}</b><small>${esc(c.n)} · ${esc(c.s)}</small></span></button>`).join("");
+  const st4 = [["lib", "Training", stat.lib || "—", "bubble"], ["eng", "English", stat.eng || "—", "cube"], ["zh", "中文", stat.zh || "—", "gem"], ["cave", "Động Phủ", stat.cave || "—", "mush"]]
+    .map(([g, l, v, o]) => `<button class="hs" data-go="${g}">${objIc(o)}<span><b>${esc(v)}</b><small>${esc(l)}</small></span></button>`).join("");
+  const scene = `<svg class="hm-scn" viewBox="0 0 640 470" role="img" aria-label="Hình minh họa">
+    <ellipse cx="330" cy="418" rx="290" ry="34" fill="url(#gGround)"/>
+    <g class="fl f2"><use href="#ob-mush" x="402" y="92" width="190" height="190"/></g>
+    <g class="fl f1"><use href="#ob-bubble" x="228" y="6" width="176" height="176"/></g>
+    <g class="fl f3"><use href="#ob-cube" x="10" y="206" width="200" height="200"/></g>
+    <g class="fl f4"><use href="#ob-pyr" x="170" y="190" width="260" height="260"/></g>
+    <g class="fl f5"><use href="#ob-jelly" x="474" y="282" width="140" height="140"/></g>
+    <g class="fl f1"><use href="#ob-fly" x="14" y="52" width="92" height="92"/></g>
+    <g class="tw"><use href="#ob-star" x="150" y="110" width="22" height="22"/><use href="#ob-star" x="560" y="40" width="26" height="26"/><use href="#ob-star" x="440" y="236" width="16" height="16"/><use href="#ob-star" x="46" y="176" width="14" height="14"/></g></svg>`;
+  el.innerHTML = `<div class="hm">
+    <section class="hm-top"><div class="hm-copy">
+      <span class="hm-chip">✦ QE Workspace · ${esc(S.address)}</span>
+      <h1><span>Không gian học</span><em>của Team QE</em></h1>
+      <p>Training, English, 中文, công cụ chất lượng và kho kiến thức QE – học từng bước, tiến độ lưu theo tài khoản của bạn.</p>
+      <div class="hm-cta"><button class="pri" data-go="lib">Tiếp tục học <span>→</span></button><button class="gh" data-tool="acad">▷ Khám phá Knowledge</button></div>
+      ${u ? `<div class="hm-who"><i>${esc(ini)}</i><div><b>${hi}, ${esc(first)} 👋</b><small>“${esc(quote)}”</small></div></div>` : ""}
+    </div><div class="hm-art">${scene}</div></section>
+    <section class="hm-feats" aria-label="Các điện">${feat}</section>
+    <section class="hm-sec"><div class="hm-sh"><h2>Bộ sưu tập nổi bật</h2><div><button class="hm-link" data-tool="acad">Xem tất cả kiến thức →</button><button class="rarr" data-hrail="-1" aria-label="Cuộn trái">‹</button><button class="rarr" data-hrail="1" aria-label="Cuộn phải">›</button></div></div>
+      <div class="hm-rail" id="hmRail">${cols}</div></section>
+    <section class="hm-ban"><div><h2>Học mỗi ngày,<br>tiến bộ mỗi tuần</h2><p>Mỗi module có trang giải phẫu trực quan, quiz giải thích, glossary Anh – Việt và thi tổng để nhận huy hiệu.</p><button class="pri" data-tool="acad">Bắt đầu miễn phí</button></div><div class="hm-ban-art">${objIc("gem", "b1")}${objIc("fly", "b2")}${objIc("bubble", "b3")}</div></section>
+    <section class="hm-stats" aria-label="Tóm tắt của bạn">${st4}</section>
+    <footer class="hm-ft"><div class="hm-ft-b"><span class="mark">J</span><div><b>JLTN · Thiên Công Tông</b><p>Nền tảng học tập và công cụ cho team QE nhà máy TTI VN. Dữ liệu lưu trên Google Sheet của nhóm.</p></div></div>
+      <div><h4>Học tập</h4><a href="#" data-go="lib">Training</a><a href="#" data-go="eng">English</a><a href="#" data-go="zh">中文</a></div>
+      <div><h4>Công cụ</h4><a href="#" data-go="tool">Tools</a><a href="#" data-tool="acad">Knowledge</a><a href="#" data-tool="ai">Học Sử Dụng AI</a></div>
+      <div><h4>Cá nhân</h4><a href="#" data-go="cave">Động Phủ</a><a href="#" data-go="fun">Relax</a></div>
+      <div class="hm-ft-c">© ${now.getFullYear()} JLTN Web · ${now.toLocaleDateString("vi-VN")}</div></footer></div>`;
   el.onkeydown = e => { const g = e.target.closest("[data-go]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showTab(g.dataset.go); } };
+  el.onclick = e => {
+    const t = e.target.closest("[data-tool]"); if (t) { e.preventDefault(); toolSel = t.dataset.tool; showTab("tool"); return; }
+    const r = e.target.closest("[data-hrail]"); if (r) { const rl = $("#hmRail"); if (rl) rl.scrollBy({ left:(+r.dataset.hrail) * Math.max(260, rl.clientWidth * .8), behavior:"smooth" }); }
+  };
   fairyStart();
 }
 
@@ -4366,7 +4399,7 @@ function fairyStop() {
 // a flick of the wand: a burst of light from her, then a quality saying drifts out toward the middle of the screen and fades
 let FY_LAST_Q = -1;
 function fairyCast(st) {
-  const home = $("#home"), W = home.clientWidth, tipX = st.x + 18, tipY = st.y + st.h * 0.3, dir = tipX < W * .55 ? 1 : -1;
+  const home = $("#home"), W = innerWidth, tipX = st.x + 18, tipY = st.y + st.h * 0.3, dir = tipX < W * .55 ? 1 : -1;
   for (let i = 0; i < 14; i++) {
     const a = Math.PI * 2 * i / 14 + Math.random() * .3, r = 26 + Math.random() * 34, s = document.createElement("i"); s.className = "fy-burst";
     s.style.cssText = `--x:${tipX.toFixed(0)}px;--y:${tipY.toFixed(0)}px;--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px;--s:${(3 + Math.random() * 4).toFixed(1)}px`;
@@ -4380,14 +4413,14 @@ function fairyCast(st) {
 // where she stands: her picture on the right of Home (above the hall dock on phones), sized to the screen;
 // the name tag sits under her feet and the speech bubble opens on the side with room
 function fairyPlace(st) {
-  const home = $("#home"), W = home.clientWidth, H = home.clientHeight, narrow = W < 640;
-  const h = Math.round(Math.max(190, Math.min(narrow ? H * 0.36 : H * 0.56, 480)));
-  const x = narrow ? W - h * 0.31 - 6 : Math.min(W - h * 0.34 - 28, W * 0.76), y = Math.max(narrow ? 150 : 90, H - (narrow ? 150 : 76) - h - 30);
+  const W = innerWidth, H = innerHeight, narrow = W < 640;                // Aurora: she floats bottom-right of the window (position:fixed)
+  const h = Math.round(Math.max(150, Math.min(narrow ? H * 0.2 : H * 0.3, 260)));
+  const x = W - h * 0.36 - (narrow ? 8 : 26), y = H - h - (narrow ? 44 : 52);
   st.x = x; st.y = y; st.h = h;
   st.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; st.el.style.setProperty("--h", h + "px");
-  st.el.classList.toggle("left", x > W * .55);
-  st.el.classList.toggle("down", y < 360);                              // little room above her: the bubble opens downwards
-  const bb = st.el.firstElementChild;                                   // phone: the bubble spans the screen under the plaque
+  st.el.classList.toggle("left", true);
+  st.el.classList.toggle("down", y < 360);
+  const bb = st.el.firstElementChild;
   bb.style.cssText = narrow ? `left:${(8 - x).toFixed(0)}px;right:auto;top:${(62 - y).toFixed(0)}px;bottom:auto;width:${W - 16}px` : "";
 }
 function fairyStart() {

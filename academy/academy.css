@@ -1,5 +1,5 @@
 /* AIAG Core Tools Academy – cùng tông navy / lime với web chính. Sáng / tối qua html[data-theme]. */
-:root{--navy:#14213d;--navy2:#22335a;--lime:#c8d400;--ink:#1b2333;--ink2:#3d4555;--muted:#5f6a80;--line:#dde2ea;--bg:#eef1f5;--card:#fff;--soft:#f6f7f9;
+:root{--navy:#2b2a63;--navy2:#4a3fa8;--lime:#a78bfa;--ink:#1b2333;--ink2:#3d4555;--muted:#5f6a80;--line:#dde2ea;--bg:#eeeaff;--card:#fff;--soft:#f5f3ff;
   --ok:#126a33;--ok-bg:#e3f5ea;--bad:#b3261e;--bad-bg:#fde8e7;--info:#2552b0;--info-bg:#e6eefc;--ex-bg:#e7f6ec;--ex-bd:#16a34a;--gold-bg:#fff6d6;--gold-bd:#e8cd62;--gold-ink:#7a5b00;
   --shadow:0 1px 3px rgba(20,33,61,.08);--r:14px;color-scheme:light}
 html[data-theme=dark]{--ink:#e6eaf2;--ink2:#c3cadb;--muted:#9aa5bd;--line:#2c3a5a;--bg:#0e1730;--card:#16223f;--soft:#1b2a4b;
@@ -94,9 +94,9 @@ html[data-theme=dark] .chip.on{background:var(--lime);color:var(--navy);border-c
 optgroup{font-style:normal}
 
 /* ===================== Giao diện trực quan (poster · trang "mổ xẻ") ===================== */
-:root{--paper:#f4f0e8;--paper2:#ebe6db;--red:#e0483e;--ff:Outfit,Inter,"Segoe UI",system-ui,sans-serif;--sh1:0 1px 2px rgba(40,30,10,.06),0 8px 24px rgba(40,30,10,.07);--sh2:0 2px 4px rgba(40,30,10,.08),0 18px 40px rgba(40,30,10,.14)}
+:root{--paper:#eeeaff;--paper2:#e4e8ff;--red:#e0483e;--ff:Outfit,Inter,"Segoe UI",system-ui,sans-serif;--sh1:0 1px 2px rgba(40,30,10,.06),0 8px 24px rgba(40,30,10,.07);--sh2:0 2px 4px rgba(40,30,10,.08),0 18px 40px rgba(40,30,10,.14)}
 html[data-theme=dark]{--paper:#0d1529;--paper2:#131d36;--sh1:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);--sh2:0 2px 4px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.5)}
-body{background:var(--paper)}
+body{background:radial-gradient(900px 600px at 10% -5%,#ffd9ec,transparent 60%),radial-gradient(900px 700px at 95% 5%,#cfe0ff,transparent 60%),var(--paper) fixed}
 h1,h2,h3,.fact b,.fmx,.score{font-family:var(--ff)}
 .top{background:transparent;color:var(--ink);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
 .logo{color:var(--ink);font-family:var(--ff);font-size:17px}
@@ -238,3 +238,4 @@ html[data-theme=dark] .fm{background:#0a1226;border:1px solid var(--line);color:
 .tile b,.tile span,.cmpc li,.fmv li{overflow-wrap:anywhere}
 .tile b{font-size:12.5px}
 @media(max-width:700px){.tile b{font-size:12px}.tiles{gap:6px}}
+html[data-theme=dark] body{background:var(--paper)}
