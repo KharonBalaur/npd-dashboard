@@ -69,9 +69,10 @@ function vt(fn, artEl) {
   if (!document.startViewTransition || reduce) { fn(); return; }
   if (artEl) artEl.style.viewTransitionName = "kart";
   try {
-    document.startViewTransition(function () {
+    var tr = document.startViewTransition(function () {
       fn(); var t = main.querySelector(cur ? ".hero-art" : '.poster[data-m="' + lastId + '"] .pa'); if (t) t.style.viewTransitionName = "kart";
     });
+    ["ready", "finished", "updateCallbackDone"].forEach(function (k) { if (tr && tr[k] && tr[k].catch) tr[k].catch(function () { /* bấm nhanh: chuyển cảnh cũ bị bỏ qua, nội dung vẫn cập nhật */ }); });
   } catch (e) { fn(); }
 }
 function poster(m, i) {
