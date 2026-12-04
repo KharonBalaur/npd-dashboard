@@ -74,3 +74,11 @@ Chuyển từ `CLAUDE.md` nguyên văn (chỉ đổi chỗ, không bỏ thông t
   (1) khóa có cờ `~dirty` (chưa gửi được: mất mạng, Apps Script chưa cập nhật… – lần đăng nhập sau công cụ tự gộp và gửi) và (2) khóa chỉ lưu trên máy, chưa đồng bộ Sheet (`LOCAL_ONLY`: npdStack) hoặc máy chủ chưa hỗ trợ (`npdMineUnsupported`, vd. Apps Script cũ chưa có khóa npdAcademy). Trước đây mọi khóa `…@user` bị xóa nên đăng xuất ngay
   sau khi học (chưa tới 3 giây) hoặc khi máy chủ chưa cập nhật Apps Script là mất sạch tiến độ.
   Kiểm thử: `node tools/test-ai-sync.js` (2 trình duyệt cùng tài khoản + phần đăng xuất / đăng nhập lại; cần Playwright) và phần "Tiến độ AI" trong `node tools/test-auth.js`.
+
+## Knowledge – Kho kiến thức QE (key `acad`, nhóm "l" Học tập, thư mục `academy/`; trước đây "AIAG Core Tools Academy")
+- Gộp mọi bộ kiến thức thành một công cụ. `academy/content/index.json` liệt kê các bộ {id, title, icon, dir, desc}; mỗi bộ có `modules.json` {modules:[{id,file,title,icon,summary,core?}]} và mỗi module một file JSON
+  (schema ở mục AIAG phía trên). Bộ hiện có: `aiag` (8 module), `qc` (QC, Sampling, AQL, 7 QC Tools), `lean` (Lean, 8 Wastes, 5S, Visual Management, Kaizen, Takt/Cycle/Lead Time, Bottleneck, Line Balancing, Standard Work, VSM, PDCA), `mat` (Gear, Barcode, Loctite).
+- Thêm module = thêm file JSON + một dòng trong modules.json của bộ; thêm bộ = thư mục mới + một dòng trong index.json. id module phải duy nhất trên toàn Knowledge (tiến độ lưu theo id); không đổi id đã phát hành.
+- Giao diện: tab "Kiến thức" có chip lọc theo bộ; Glossary và Flashcard lọc theo bộ / module; "Thi tổng" chọn bộ: tối đa 30 câu ngẫu nhiên từ các module của bộ, huy hiệu vàng khi >= 80% và các module `core` của bộ (không có cờ core: mọi module) đã có huy hiệu bạc.
+- Tiến độ npdAcademy@user (không đổi khóa): thêm trường `exams:{idBộ:{best,gold}}`; huy hiệu vàng AIAG vẫn ở `exam` như cũ. Chỉ thêm trường.
+- Nội dung diễn đạt lại để học (kiến thức nền, ví dụ tính toán, bảng AQL chỉ là ví dụ): luôn đối chiếu tiêu chuẩn / TDS / quy định công ty khi áp dụng.

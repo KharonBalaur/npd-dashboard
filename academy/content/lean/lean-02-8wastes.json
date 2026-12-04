@@ -1,0 +1,196 @@
+{
+  "id": "lean-02-8wastes",
+  "title": "8 Wastes – 8 loại lãng phí",
+  "edition": "Lean · TPS",
+  "icon": "🗑️",
+  "flow": [
+    "Defects",
+    "Overproduction",
+    "Waiting",
+    "Talent",
+    "Transport",
+    "Inventory",
+    "Motion",
+    "Extra-processing"
+  ],
+  "basics": [
+    {
+      "heading": "Lãng phí (Muda) là gì?",
+      "body": "Lãng phí là mọi hoạt động tiêu tốn thời gian, tiền hoặc sức lực **mà khách hàng không sẵn sàng trả tiền**. Có hai loại: lãng phí **cần thiết tạm thời** (ví dụ kiểm tra theo quy định) và lãng phí **thuần túy** (loại bỏ ngay). Bảy lãng phí gốc của Toyota được bổ sung loại thứ tám: **tài năng không được sử dụng**, tạo thành 8 Wastes, hay được nhớ bằng từ **DOWNTIME**.",
+      "example": "Công nhân đi lấy linh kiện cách 10 m mỗi chu kỳ: đó là chuyển động thừa chứ không phải giá trị."
+    },
+    {
+      "heading": "DOWNTIME (1): Defects, Overproduction, Waiting, Non-utilized talent",
+      "body": "- **Defects** (lỗi): làm lại, phế phẩm, khiếu nại.\n- **Overproduction** (sản xuất dư): làm nhiều hơn hoặc sớm hơn nhu cầu.\n- **Waiting** (chờ đợi): chờ vật tư, máy, duyệt, người.\n- **Non-utilized talent** (không dùng hết năng lực): không lắng nghe ý kiến, phân công sai khả năng.",
+      "example": "Chờ kỹ thuật viên 30 phút để duyệt đầu chuyền (Waiting) và bỏ qua gợi ý cải tiến của công nhân (Talent)."
+    },
+    {
+      "heading": "DOWNTIME (2): Transportation, Inventory, Motion, Extra-processing",
+      "body": "- **Transportation** (vận chuyển): di chuyển vật tư không cần thiết.\n- **Inventory** (tồn kho): thành phẩm, bán thành phẩm, vật tư dư; che giấu vấn đề.\n- **Motion** (chuyển động): người đi, cúi, với tay thừa.\n- **Extra-processing** (xử lý thừa): làm nhiều hơn yêu cầu (đánh bóng thừa, kiểm trùng, in nhiều báo cáo không ai dùng).",
+      "example": "Hai công đoạn kiểm cùng một đặc tính ở hai trạm liền nhau = xử lý thừa."
+    },
+    {
+      "heading": "Vì sao sản xuất dư là lãng phí tệ nhất?",
+      "body": "Overproduction thường được coi là \"mẹ\" của các lãng phí khác: làm dư → cần kho → cần vận chuyển → che giấu lỗi (hàng lỗi nằm lẫn trong tồn kho) → cần thêm người kiểm. Chiến lược \"làm nhiều cho an toàn\" gần như luôn phản tác dụng khi đo cả chi phí tồn kho và lỗi lọt.",
+      "example": "Chạy dư 2.000 cái \"cho yên tâm\": 3 tuần sau phát hiện lỗi mối hàn, phải kiểm lại cả 2.000 cái."
+    },
+    {
+      "heading": "Cách nhìn ra lãng phí",
+      "body": "Đi **gemba** và quan sát; ghi thời gian từng bước (time study); vẽ sơ đồ spaghetti theo đường đi; dùng VSM để thấy chỗ chờ đợi và tồn kho. Hỏi từng bước: \"Khách hàng có sẵn sàng trả tiền cho bước này không?\". Nếu không, nó là lãng phí hoặc là lãng phí cần thiết tạm thời cần giảm.",
+      "example": "Sơ đồ spaghetti cho thấy công nhân đi 60 m mỗi sản phẩm vì kho linh kiện đặt xa chuyền."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "DOWNTIME là chữ viết tắt của gì?",
+      "options": [
+        "8 bước giải quyết vấn đề",
+        "8 nguyên tắc lãnh đạo",
+        "8 chỉ số hiệu suất",
+        "8 loại lãng phí"
+      ],
+      "answer": 3,
+      "explain": "D-O-W-N-T-I-M-E: Defects, Overproduction, Waiting, Non-utilized talent, Transportation, Inventory, Motion, Extra-processing."
+    },
+    {
+      "q": "Công nhân chờ vật tư 20 phút. Đây là lãng phí nào?",
+      "options": [
+        "Waiting",
+        "Motion",
+        "Overproduction",
+        "Inventory"
+      ],
+      "answer": 0,
+      "explain": "Thời gian dừng chờ là Waiting."
+    },
+    {
+      "q": "Công nhân đi lại nhiều vì dụng cụ để xa. Lãng phí nào?",
+      "options": [
+        "Transportation",
+        "Motion",
+        "Waiting",
+        "Defects"
+      ],
+      "answer": 1,
+      "explain": "Motion là chuyển động thừa của người; Transportation là vận chuyển vật tư."
+    },
+    {
+      "q": "Chuyển pallet đi lại giữa hai kho không cần thiết là?",
+      "options": [
+        "Motion",
+        "Inventory",
+        "Transportation",
+        "Extra-processing"
+      ],
+      "answer": 2,
+      "explain": "Di chuyển vật tư không tạo giá trị là Transportation."
+    },
+    {
+      "q": "Lãng phí nào thường được coi là \"mẹ\" của các lãng phí khác?",
+      "options": [
+        "Defects",
+        "Motion",
+        "Waiting",
+        "Overproduction"
+      ],
+      "answer": 3,
+      "explain": "Sản xuất dư kéo theo tồn kho, vận chuyển và che giấu lỗi."
+    },
+    {
+      "q": "Lãng phí thứ tám được thêm vào 7 lãng phí gốc là?",
+      "options": [
+        "Tài năng không được sử dụng",
+        "Bảo trì",
+        "Chi phí điện",
+        "Chờ khách hàng"
+      ],
+      "answer": 0,
+      "explain": "Non-utilized talent: không khai thác năng lực và ý kiến của con người."
+    },
+    {
+      "q": "Hai trạm liền nhau cùng kiểm một đặc tính. Lãng phí nào?",
+      "options": [
+        "Inventory",
+        "Extra-processing",
+        "Waiting",
+        "Overproduction"
+      ],
+      "answer": 1,
+      "explain": "Làm nhiều hơn mức khách hàng yêu cầu là xử lý thừa."
+    },
+    {
+      "q": "Câu hỏi nào giúp xác định lãng phí?",
+      "options": [
+        "Bước này có tốn nhiều người không?",
+        "Bước này có lâu đời không?",
+        "Khách hàng có sẵn sàng trả tiền cho bước này không?",
+        "Bước này có khó không?"
+      ],
+      "answer": 2,
+      "explain": "Giá trị được xác định bởi khách hàng."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "Lãng phí cần thiết tạm thời",
+      "body": "Một số hoạt động không tạo giá trị trực tiếp nhưng cần thiết trong điều kiện hiện tại (kiểm tra theo yêu cầu khách, bảo trì). Mục tiêu là giảm dần bằng cải tiến chứ không bỏ ngay."
+    },
+    {
+      "heading": "Đo lường lãng phí",
+      "body": "Dùng tỉ lệ thời gian giá trị gia tăng so với lead time (xem module Takt – Cycle – Lead Time), tỉ lệ lỗi, tồn kho theo ngày và quãng đường di chuyển."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Defects",
+      "vi": "Lỗi",
+      "def": "Sản phẩm hoặc dịch vụ không đạt yêu cầu, gây làm lại hoặc phế phẩm."
+    },
+    {
+      "en": "Overproduction",
+      "vi": "Sản xuất dư",
+      "def": "Làm nhiều hơn hoặc sớm hơn nhu cầu."
+    },
+    {
+      "en": "Waiting",
+      "vi": "Chờ đợi",
+      "def": "Thời gian dừng chờ vật tư, máy hoặc phê duyệt."
+    },
+    {
+      "en": "Non-utilized talent",
+      "vi": "Năng lực không dùng hết",
+      "def": "Không khai thác kiến thức và ý kiến của con người."
+    },
+    {
+      "en": "Transportation",
+      "vi": "Vận chuyển thừa",
+      "def": "Di chuyển vật tư không cần thiết."
+    },
+    {
+      "en": "Inventory",
+      "vi": "Tồn kho",
+      "def": "Vật tư, bán thành phẩm, thành phẩm vượt nhu cầu."
+    },
+    {
+      "en": "Motion",
+      "vi": "Chuyển động thừa",
+      "def": "Đi lại, với, cúi không tạo giá trị."
+    },
+    {
+      "en": "Extra-processing",
+      "vi": "Xử lý thừa",
+      "def": "Làm nhiều hơn mức khách hàng yêu cầu."
+    },
+    {
+      "en": "Spaghetti diagram",
+      "vi": "Sơ đồ spaghetti",
+      "def": "Sơ đồ đường đi của người hoặc vật liệu để thấy di chuyển thừa."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lean Enterprise Institute – Lean Lexicon",
+      "url": "https://www.lean.org/lexicon-terms/"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "id": "lean-10-vsm",
+  "title": "Value Stream Mapping – Sơ đồ chuỗi giá trị",
+  "edition": "Lean · Learning to See",
+  "icon": "🗺️",
+  "flow": [
+    "Chọn họ SP",
+    "Sơ đồ hiện trạng",
+    "Phân tích",
+    "Sơ đồ tương lai",
+    "Kế hoạch"
+  ],
+  "basics": [
+    {
+      "heading": "VSM là gì?",
+      "body": "**Value Stream Mapping** là công cụ vẽ **toàn bộ dòng chảy vật liệu và thông tin** từ nhà cung cấp tới khách hàng cho một họ sản phẩm, kèm các số liệu như cycle time, tồn kho, thời gian chờ. Phương pháp được phổ biến bởi Rother và Shook trong sách \"Learning to See\".\nVSM giúp thấy **lãng phí toàn cục** thay vì tối ưu từng công đoạn rời rạc.",
+      "example": "VSM cho thấy bán thành phẩm nằm chờ giữa hai công đoạn 3 ngày trong khi thời gian gia công chỉ 2 phút."
+    },
+    {
+      "heading": "Các bước thực hiện",
+      "body": "1) **Chọn họ sản phẩm** (nhóm sản phẩm đi qua cùng công đoạn). 2) **Vẽ hiện trạng**: đi gemba, vẽ từ khách hàng ngược về nhà cung cấp, tự đo dữ liệu. 3) **Phân tích**: tìm chờ đợi, tồn kho, cổ chai. 4) **Vẽ tương lai**: thiết kế dòng chảy tốt hơn (flow, pull, san bằng). 5) **Kế hoạch triển khai** với mốc thời gian và người chịu trách nhiệm.",
+      "example": "Họ sản phẩm: các model bình xịt dùng cùng quy trình lắp motor và test rò."
+    },
+    {
+      "heading": "Ký hiệu và hộp dữ liệu",
+      "body": "Mỗi công đoạn là một **hộp quá trình**, bên dưới có **hộp dữ liệu**: C/T (cycle time), C/O (thời gian đổi mẫu), tỉ lệ vận hành, số người, yield, ca làm việc. Giữa các hộp là **tam giác tồn kho** (số lượng hoặc số ngày), mũi tên **đẩy (push)** hoặc **kéo (pull / supermarket)**. Luồng thông tin (kế hoạch, đơn hàng) vẽ riêng ở phía trên.",
+      "example": "Tam giác tồn kho ghi 1.500 cái = 3 ngày giữa trạm hàn và trạm lắp."
+    },
+    {
+      "heading": "Timeline và chỉ số",
+      "body": "Dưới cùng là **đường thời gian**: các bậc cao là thời gian chờ (tồn kho), bậc thấp là thời gian gia công. **Lead time** = tổng các bậc; **tổng thời gian giá trị gia tăng** = tổng cycle time thực sự tạo giá trị. **PCE = VA ÷ Lead time**. Thông thường PCE của sản xuất chưa tối ưu chỉ vài phần trăm.",
+      "example": "VA 6 phút, lead time 12 ngày: gần như toàn bộ thời gian sản phẩm nằm chờ."
+    },
+    {
+      "heading": "Sơ đồ tương lai và câu hỏi gợi ý",
+      "body": "Một số câu hỏi: takt time là bao nhiêu? Có thể sản xuất liên tục (flow) ở đâu? Chỗ nào cần supermarket (kéo)? Điểm nào đặt nhịp (pacemaker)? Làm sao san bằng khối lượng và chủng loại? Cải tiến gì ở công đoạn cổ chai? Sơ đồ tương lai là bản kế hoạch, thực hiện qua nhiều đợt kaizen.",
+      "example": "Tương lai: thay đẩy hàng loạt bằng kanban từ supermarket giữa hàn và lắp, giảm tồn kho từ 3 ngày xuống 1 ngày."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "VSM thể hiện điều gì?",
+      "options": [
+        "Chỉ sơ đồ tổ chức",
+        "Chỉ bố trí máy",
+        "Chỉ ngân sách",
+        "Dòng chảy vật liệu và thông tin từ nhà cung cấp đến khách hàng"
+      ],
+      "answer": 3,
+      "explain": "VSM nhìn toàn bộ chuỗi giá trị."
+    },
+    {
+      "q": "Bước đầu tiên khi thực hiện VSM là?",
+      "options": [
+        "Chọn họ sản phẩm",
+        "Vẽ sơ đồ tương lai",
+        "Mua phần mềm",
+        "Mua thêm máy"
+      ],
+      "answer": 0,
+      "explain": "Họ sản phẩm xác định phạm vi sơ đồ."
+    },
+    {
+      "q": "Khi vẽ sơ đồ hiện trạng, nên làm gì?",
+      "options": [
+        "Chỉ dùng dữ liệu ERP",
+        "Đi gemba và tự đo dữ liệu thực tế",
+        "Chỉ hỏi quản lý",
+        "Vẽ từ trí nhớ"
+      ],
+      "answer": 1,
+      "explain": "Dữ liệu thực tế mới phản ánh đúng hiện trạng."
+    },
+    {
+      "q": "Tam giác trong VSM biểu thị điều gì?",
+      "options": [
+        "Công đoạn gia công",
+        "Khách hàng",
+        "Tồn kho giữa các công đoạn",
+        "Nhà cung cấp"
+      ],
+      "answer": 2,
+      "explain": "Tam giác tồn kho thường ghi số lượng hoặc số ngày."
+    },
+    {
+      "q": "PCE được tính bằng công thức nào?",
+      "options": [
+        "Lead time ÷ takt",
+        "Cycle time × số trạm",
+        "Tồn kho ÷ nhu cầu",
+        "Thời gian giá trị gia tăng ÷ lead time"
+      ],
+      "answer": 3,
+      "explain": "PCE = VA time ÷ lead time."
+    },
+    {
+      "q": "Giá trị gia tăng 6 phút, lead time 12 ngày làm việc (mỗi ngày 480 phút). PCE xấp xỉ?",
+      "options": [
+        "0,10%",
+        "1%",
+        "10%",
+        "50%"
+      ],
+      "answer": 0,
+      "explain": "6 ÷ 5.760 ≈ 0,00104 ≈ 0,1%."
+    },
+    {
+      "q": "Mũi tên đẩy (push) khác kéo (pull) thế nào?",
+      "options": [
+        "Push luôn tốt hơn",
+        "Push sản xuất theo kế hoạch bất kể nhu cầu; pull theo tín hiệu từ công đoạn sau",
+        "Pull chỉ dùng cho văn phòng",
+        "Hai loại giống nhau"
+      ],
+      "answer": 1,
+      "explain": "Hệ thống kéo giảm tồn kho và sản xuất dư."
+    },
+    {
+      "q": "Sơ đồ tương lai được dùng để làm gì?",
+      "options": [
+        "Chỉ để trang trí tường",
+        "Thay thế hợp đồng",
+        "Thiết kế dòng chảy tốt hơn và lập kế hoạch cải tiến",
+        "Báo cáo tài chính"
+      ],
+      "answer": 2,
+      "explain": "Sơ đồ tương lai là kế hoạch triển khai cải tiến."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "Mức chi tiết",
+      "body": "Đừng vẽ quá chi tiết từng thao tác; VSM ở mức quá trình. Dùng sơ đồ chi tiết (spaghetti, yamazumi) khi cần đào sâu vào một công đoạn."
+    },
+    {
+      "heading": "VSM cho quy trình văn phòng",
+      "body": "VSM cũng áp dụng cho quy trình phê duyệt, mua hàng, kỹ thuật: tìm chờ đợi và lặp lại. Thay tồn kho bằng số hồ sơ chờ xử lý."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Value stream map",
+      "vi": "Sơ đồ chuỗi giá trị",
+      "def": "Sơ đồ dòng vật liệu và thông tin của một họ sản phẩm."
+    },
+    {
+      "en": "Product family",
+      "vi": "Họ sản phẩm",
+      "def": "Nhóm sản phẩm đi qua các công đoạn tương tự."
+    },
+    {
+      "en": "C/T, C/O",
+      "vi": "Chu kỳ, đổi mẫu",
+      "def": "Hai dữ liệu cơ bản trong hộp dữ liệu."
+    },
+    {
+      "en": "Supermarket",
+      "vi": "Siêu thị (kho kéo)",
+      "def": "Điểm trữ bán thành phẩm có kiểm soát để công đoạn sau kéo."
+    },
+    {
+      "en": "Pacemaker process",
+      "vi": "Công đoạn đặt nhịp",
+      "def": "Công đoạn quyết định nhịp cho cả dòng chảy."
+    },
+    {
+      "en": "Push / Pull",
+      "vi": "Đẩy / Kéo",
+      "def": "Cách điều khiển dòng chảy theo kế hoạch hoặc theo nhu cầu."
+    },
+    {
+      "en": "Lead time ladder",
+      "vi": "Thang thời gian",
+      "def": "Đường thời gian dưới sơ đồ thể hiện chờ và gia công."
+    },
+    {
+      "en": "PCE",
+      "vi": "Hiệu suất chu kỳ quá trình",
+      "def": "VA ÷ lead time."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lean Enterprise Institute – Lean Lexicon",
+      "url": "https://www.lean.org/lexicon-terms/"
+    }
+  ]
+}

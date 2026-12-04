@@ -1,0 +1,188 @@
+{
+  "id": "mat-01-gear",
+  "title": "Gear – Bánh răng",
+  "edition": "Cơ khí · Truyền động",
+  "icon": "⚙️",
+  "flow": [
+    "Thiết kế",
+    "Gia công",
+    "Nhiệt luyện",
+    "Kiểm tra",
+    "Lắp ráp"
+  ],
+  "basics": [
+    {
+      "heading": "Bánh răng dùng để làm gì và có những loại nào?",
+      "body": "Bánh răng truyền **chuyển động và mô-men** giữa các trục, đồng thời đổi **tốc độ, chiều quay** hoặc hướng trục. Một số loại: **thẳng (spur)**, **nghiêng (helical)** êm hơn, **côn (bevel)** truyền giữa trục cắt nhau, **trục vít – bánh vít (worm)** tỉ số lớn, **thanh răng**, và **hành tinh (planetary)** gọn, truyền được mô-men lớn.\nDụng cụ cầm tay dùng pin thường có **hộp số hành tinh** sau motor.",
+      "example": "Máy khoan pin: motor quay rất nhanh, hộp số hành tinh giảm tốc để có mô-men đủ khoan và siết."
+    },
+    {
+      "heading": "Thông số cơ bản (hệ module)",
+      "body": "- **Module m** (mm) = đường kính vòng chia d ÷ số răng z, nên **d = m × z**.\n- **Bước răng p = π × m**.\n- Đường kính đỉnh răng (bánh răng thẳng tiêu chuẩn) **da = m × (z + 2)**.\n- **Khoảng cách trục** của hai bánh ăn khớp ngoài: **a = m × (z1 + z2) ÷ 2**.\n- **Góc áp lực** phổ biến 20°.\nHai bánh ăn khớp được phải cùng module và góc áp lực.",
+      "example": "m = 1,5; z1 = 20; z2 = 40 → a = 1,5 × 60 ÷ 2 = 45 mm."
+    },
+    {
+      "heading": "Tỉ số truyền",
+      "body": "**i = z2 ÷ z1** (bánh bị dẫn ÷ bánh dẫn). Tốc độ trục ra = tốc độ vào ÷ i; mô-men ra ≈ mô-men vào × i × hiệu suất. Với hộp số hành tinh (vành răng cố định, trục ra là giá hành tinh): **i = 1 + Zvành ÷ Zmặt trời**.",
+      "example": "z1 = 12, z2 = 48 → i = 4; motor 20.000 vòng/phút → trục ra 5.000 vòng/phút. Hành tinh: vành 48, mặt trời 12 → i = 1 + 48 ÷ 12 = 5."
+    },
+    {
+      "heading": "Vật liệu, nhiệt luyện và hỏng hóc",
+      "body": "Thép hợp kim (thấm cacbon, tôi) cho tải lớn; **nhựa kỹ thuật** (POM, PA) êm, nhẹ, tải nhỏ; kim loại bột cho hình dạng phức tạp. Cần bôi trơn đúng loại (mỡ hoặc dầu).\nDạng hỏng thường gặp: **mòn**, **rỗ bề mặt (pitting)**, **gãy răng** (quá tải hoặc mỏi), **dính (scuffing)** do thiếu bôi trơn, **ồn** do sai bước, độ đảo, hoặc lắp sai khoảng cách trục.",
+      "example": "Hộp số nóng và ồn sau vài giờ: nguyên nhân gồm mỡ sai chủng loại, thiếu mỡ hoặc khoảng cách trục sai."
+    },
+    {
+      "heading": "Kiểm tra chất lượng bánh răng",
+      "body": "Các đặc tính hay kiểm: **số răng, đường kính, độ đảo hướng kính (runout), sai số bước, profile, lead, kích thước qua con lăn (over-pin / M-value), backlash, độ cứng (HRC), độ sâu lớp thấm, bavia và ngoại quan**. Công cụ: dụng cụ đo thông thường, máy đo bánh răng, CMM; kiểm ồn (NVH) trên bộ truyền hoàn chỉnh. Cấp chính xác theo ISO 1328 hoặc AGMA.\nVới Control Plan: xác định đặc tính đặc biệt, hệ đo qua MSA và SPC cho đặc tính quan trọng.",
+      "example": "Độ đảo vòng chia vượt dung sai làm bộ truyền kêu và mòn nhanh; kiểm 100% trên máy đo chuyên dụng hoặc kiểm mẫu theo Control Plan."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Bánh răng thẳng module 2, z = 30. Đường kính vòng chia d?",
+      "options": [
+        "32 mm",
+        "62 mm",
+        "15 mm",
+        "60 mm"
+      ],
+      "answer": 3,
+      "explain": "d = m × z = 2 × 30 = 60 mm."
+    },
+    {
+      "q": "Hai bánh m = 1,5; z1 = 20; z2 = 40 ăn khớp ngoài. Khoảng cách trục?",
+      "options": [
+        "45 mm",
+        "60 mm",
+        "30 mm",
+        "90 mm"
+      ],
+      "answer": 0,
+      "explain": "a = m × (z1 + z2) ÷ 2 = 1,5 × 60 ÷ 2 = 45."
+    },
+    {
+      "q": "Bánh dẫn 12 răng, bánh bị dẫn 48 răng. Tỉ số truyền?",
+      "options": [
+        "0,25",
+        "4",
+        "36",
+        "60"
+      ],
+      "answer": 1,
+      "explain": "i = z2 ÷ z1 = 48 ÷ 12 = 4."
+    },
+    {
+      "q": "Motor 20.000 vòng/phút qua tỉ số 4. Tốc độ trục ra?",
+      "options": [
+        "80.000 vòng/phút",
+        "20.000 vòng/phút",
+        "5.000 vòng/phút",
+        "4.000 vòng/phút"
+      ],
+      "answer": 2,
+      "explain": "Tốc độ ra = vào ÷ i."
+    },
+    {
+      "q": "Hộp số hành tinh với vành răng cố định, vành 48 răng, mặt trời 12 răng, ra ở giá hành tinh. Tỉ số?",
+      "options": [
+        "4",
+        "6",
+        "0,2",
+        "5"
+      ],
+      "answer": 3,
+      "explain": "i = 1 + Zvành ÷ Zmặt trời = 1 + 48 ÷ 12 = 5."
+    },
+    {
+      "q": "Hai bánh răng muốn ăn khớp tốt phải thỏa điều gì?",
+      "options": [
+        "Cùng module và cùng góc áp lực",
+        "Cùng số răng",
+        "Cùng màu vật liệu",
+        "Cùng độ cứng"
+      ],
+      "answer": 0,
+      "explain": "Điều kiện ăn khớp cơ bản."
+    },
+    {
+      "q": "Dạng hỏng nào do thiếu bôi trơn hoặc quá nhiệt gây dính bề mặt răng?",
+      "options": [
+        "Pitting",
+        "Scuffing (dính)",
+        "Backlash",
+        "Module"
+      ],
+      "answer": 1,
+      "explain": "Scuffing xảy ra khi màng dầu bị phá vỡ."
+    },
+    {
+      "q": "Đặc tính nào dùng đánh giá chênh lệch giữa các răng theo hướng kính?",
+      "options": [
+        "Màu sơn",
+        "Trọng lượng bao bì",
+        "Độ đảo hướng kính (runout)",
+        "Số lượng lô"
+      ],
+      "answer": 2,
+      "explain": "Runout ảnh hưởng ồn và mòn."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "Backlash",
+      "body": "Backlash là khe hở giữa các răng ăn khớp; quá nhỏ gây kẹt và nóng, quá lớn gây rung và ồn. Cần kiểm soát bằng dung sai khoảng cách trục và kích thước răng."
+    },
+    {
+      "heading": "Hiệu suất và tổn thất",
+      "body": "Mỗi cặp bánh răng thẳng có hiệu suất khoảng 97–99%; bánh vít thấp hơn. Hộp số nhiều cấp nhân hiệu suất, nên tổng tổn thất tăng theo số cấp."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Module (m)",
+      "vi": "Module",
+      "def": "Đường kính vòng chia ÷ số răng, đơn vị mm."
+    },
+    {
+      "en": "Pitch diameter",
+      "vi": "Đường kính vòng chia",
+      "def": "Đường kính tính toán của bánh răng, d = m × z."
+    },
+    {
+      "en": "Pressure angle",
+      "vi": "Góc áp lực",
+      "def": "Góc giữa phương lực tiếp xúc và phương tiếp tuyến, thường 20°."
+    },
+    {
+      "en": "Gear ratio (i)",
+      "vi": "Tỉ số truyền",
+      "def": "z2 ÷ z1."
+    },
+    {
+      "en": "Planetary gear",
+      "vi": "Bánh răng hành tinh",
+      "def": "Bộ truyền gồm mặt trời, bánh hành tinh, vành răng và giá."
+    },
+    {
+      "en": "Backlash",
+      "vi": "Khe hở răng",
+      "def": "Khe hở giữa các răng ăn khớp."
+    },
+    {
+      "en": "Runout",
+      "vi": "Độ đảo",
+      "def": "Sai lệch hướng kính của vòng chia khi quay."
+    },
+    {
+      "en": "Over-pin measurement",
+      "vi": "Đo qua con lăn",
+      "def": "Đo kích thước qua hai con lăn đặt vào rãnh răng."
+    }
+  ],
+  "sources": [
+    {
+      "title": "AGMA – American Gear Manufacturers Association",
+      "url": "https://www.agma.org/"
+    }
+  ]
+}

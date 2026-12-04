@@ -1,0 +1,187 @@
+{
+  "id": "lean-08-linebalance",
+  "title": "Line Balancing – Cân bằng chuyền",
+  "edition": "Lean · Industrial Engineering",
+  "icon": "⚖️",
+  "flow": [
+    "Takt",
+    "Chia việc",
+    "Đo cân bằng",
+    "Cải tiến"
+  ],
+  "basics": [
+    {
+      "heading": "Cân bằng chuyền để làm gì?",
+      "body": "Cân bằng chuyền là **chia tổng khối lượng công việc cho các trạm sao cho thời gian của các trạm gần bằng nhau và không vượt takt time**. Chuyền mất cân bằng thì có trạm nghẽn (cổ chai), có trạm chờ (lãng phí), sản phẩm dồn đống giữa các trạm và lead time tăng.",
+      "example": "Trạm A làm 58 giây, trạm B làm 30 giây: B chờ gần một nửa thời gian."
+    },
+    {
+      "heading": "Số trạm tối thiểu",
+      "body": "**Số trạm tối thiểu = Tổng thời gian công việc ÷ Takt time** (làm tròn lên).\nVí dụ: tổng công việc 240 giây, takt 60 giây → tối thiểu 240 ÷ 60 = **4 trạm**. Thực tế thường cần nhiều hơn vì thứ tự công việc bị ràng buộc (precedence) và không thể chia nhỏ tùy ý.",
+      "example": "Tổng 265 giây, takt 60 giây → 265 ÷ 60 = 4,4 → tối thiểu 5 trạm."
+    },
+    {
+      "heading": "Hiệu suất cân bằng",
+      "body": "**Hiệu suất cân bằng = Tổng thời gian công việc ÷ (số trạm × thời gian trạm lớn nhất) × 100%**. Phần còn lại là **tổn thất cân bằng**.\nVí dụ: 5 trạm với 50, 58, 45, 60, 52 giây; tổng 265, trạm lớn nhất 60. Hiệu suất = 265 ÷ (5 × 60) = 265 ÷ 300 ≈ **88,3%**; tổn thất ≈ 11,7%.",
+      "example": "Muốn nâng hiệu suất: chuyển bớt việc từ trạm 60 giây sang trạm 45 giây."
+    },
+    {
+      "heading": "Các bước thực hiện",
+      "body": "1) Xác định takt. 2) Liệt kê công việc và thời gian từng việc (đo thực tế). 3) Vẽ sơ đồ thứ tự ràng buộc. 4) Gán việc vào trạm không vượt takt, tuân thủ thứ tự. 5) Tính hiệu suất, kiểm tra thực tế, lặp lại. Dùng biểu đồ **yamazumi** để thấy trạm nào cao hơn hoặc thấp hơn takt.",
+      "example": "Biểu đồ yamazumi cho thấy 2 trạm vượt takt 60 giây và 1 trạm chỉ 35 giây: có thể chuyển việc."
+    },
+    {
+      "heading": "Lưu ý chất lượng và an toàn",
+      "body": "Khi dồn việc vào một trạm, đừng làm công nhân quá tải (Muri) hoặc bỏ qua yêu cầu chất lượng (thao tác kiểm tra tại chỗ). Sau thay đổi phải cập nhật Standard Work, WI, đào tạo lại và kiểm tra thao tác chất lượng (đặc tính đặc biệt, kiểm tra tự chủ).",
+      "example": "Chuyển thao tác siết vít sang trạm kiểm tra nhưng quên cập nhật hướng dẫn: lỗi thiếu vít tăng."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Mục tiêu của cân bằng chuyền là gì?",
+      "options": [
+        "Tăng số trạm tối đa",
+        "Giảm số sản phẩm",
+        "Làm mọi trạm dừng",
+        "Thời gian các trạm gần bằng nhau và không vượt takt"
+      ],
+      "answer": 3,
+      "explain": "Chuyền cân bằng giảm chờ đợi và điểm nghẽn."
+    },
+    {
+      "q": "Tổng công việc 240 giây, takt 60 giây. Số trạm tối thiểu?",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "answer": 0,
+      "explain": "240 ÷ 60 = 4."
+    },
+    {
+      "q": "Tổng công việc 265 giây, takt 60 giây. Số trạm tối thiểu?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "3"
+      ],
+      "answer": 1,
+      "explain": "265 ÷ 60 = 4,4 → làm tròn lên 5."
+    },
+    {
+      "q": "5 trạm 50, 58, 45, 60, 52 giây. Hiệu suất cân bằng xấp xỉ?",
+      "options": [
+        "95%",
+        "70%",
+        "88,3%",
+        "100%"
+      ],
+      "answer": 2,
+      "explain": "Tổng 265 ÷ (5 × 60) = 88,3%."
+    },
+    {
+      "q": "Trạm có thời gian lớn nhất quyết định điều gì?",
+      "options": [
+        "Số công nhân cần tuyển",
+        "Số ca làm việc",
+        "Màu sắc bảng quản lý",
+        "Nhịp thực tế của cả chuyền"
+      ],
+      "answer": 3,
+      "explain": "Nó là cổ chai của chuyền."
+    },
+    {
+      "q": "Biểu đồ yamazumi dùng để?",
+      "options": [
+        "So sánh thời gian từng trạm với takt time",
+        "Vẽ đường tích lũy lỗi",
+        "Tính Cpk",
+        "Lập lịch bảo trì"
+      ],
+      "answer": 0,
+      "explain": "Yamazumi là biểu đồ cột chồng phục vụ cân bằng chuyền."
+    },
+    {
+      "q": "Điều gì cần làm sau khi chuyển việc giữa các trạm?",
+      "options": [
+        "Không cần làm gì",
+        "Cập nhật Standard Work / WI và đào tạo",
+        "Chỉ báo miệng",
+        "Chỉ cập nhật khi khách hàng yêu cầu"
+      ],
+      "answer": 1,
+      "explain": "Thay đổi thao tác phải được chuẩn hóa."
+    },
+    {
+      "q": "Vì sao số trạm thực tế thường lớn hơn số trạm tối thiểu?",
+      "options": [
+        "Do công nhân chậm hơn mọi khi",
+        "Do takt thay đổi mỗi giờ",
+        "Do ràng buộc thứ tự công việc và không thể chia nhỏ tùy ý",
+        "Do công thức sai"
+      ],
+      "answer": 2,
+      "explain": "Ràng buộc và độ chia nhỏ khiến khó đạt mức lý thuyết."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "Cân bằng theo nhiều mẫu",
+      "body": "Chuyền chạy nhiều model: dùng thời gian trung bình theo tỉ lệ sản lượng hoặc mixed-model line balancing; cần heijunka để sản xuất trộn đều."
+    },
+    {
+      "heading": "Cân bằng và nhân lực linh hoạt",
+      "body": "Nhân viên đa kỹ năng giúp thay đổi phân công theo takt khi nhu cầu thay đổi."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Line balancing",
+      "vi": "Cân bằng chuyền",
+      "def": "Phân công việc cho các trạm để thời gian gần bằng nhau."
+    },
+    {
+      "en": "Balance efficiency",
+      "vi": "Hiệu suất cân bằng",
+      "def": "Tổng thời gian công việc ÷ (số trạm × thời gian trạm lớn nhất)."
+    },
+    {
+      "en": "Balance loss",
+      "vi": "Tổn thất cân bằng",
+      "def": "100% − hiệu suất cân bằng."
+    },
+    {
+      "en": "Precedence diagram",
+      "vi": "Sơ đồ thứ tự",
+      "def": "Sơ đồ thể hiện công việc nào phải làm trước."
+    },
+    {
+      "en": "Yamazumi",
+      "vi": "Biểu đồ yamazumi",
+      "def": "Biểu đồ cột chồng so sánh các trạm với takt."
+    },
+    {
+      "en": "Multi-skilled operator",
+      "vi": "Công nhân đa kỹ năng",
+      "def": "Người có thể làm nhiều trạm."
+    },
+    {
+      "en": "Mixed-model line",
+      "vi": "Chuyền đa mẫu",
+      "def": "Chuyền chạy nhiều model xen kẽ."
+    },
+    {
+      "en": "Heijunka",
+      "vi": "San bằng sản xuất",
+      "def": "Trải đều khối lượng và chủng loại."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lean Enterprise Institute – Lean Lexicon",
+      "url": "https://www.lean.org/lexicon-terms/"
+    }
+  ]
+}

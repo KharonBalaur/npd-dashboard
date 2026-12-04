@@ -1,0 +1,188 @@
+{
+  "id": "lean-03-5s",
+  "title": "5S – Phương pháp 5S",
+  "edition": "Seiri · Seiton · Seiso · Seiketsu · Shitsuke",
+  "icon": "🧹",
+  "flow": [
+    "Sort",
+    "Set in order",
+    "Shine",
+    "Standardize",
+    "Sustain"
+  ],
+  "basics": [
+    {
+      "heading": "5S là gì và để làm gì?",
+      "body": "5S là phương pháp tổ chức nơi làm việc xuất phát từ Nhật Bản gồm 5 bước: **Seiri (Sort – sàng lọc), Seiton (Set in order – sắp xếp), Seiso (Shine – làm sạch), Seiketsu (Standardize – tiêu chuẩn hóa), Shitsuke (Sustain – duy trì kỷ luật)**.\nMục tiêu: nơi làm việc an toàn, gọn gàng, dễ thấy bất thường, giảm thời gian tìm kiếm và lỗi; đây là nền tảng cho quản lý trực quan và Lean.",
+      "example": "Trước 5S: tìm tuốc nơ vít mất 2 phút mỗi lần. Sau 5S: bảng bóng (shadow board) cho thấy ngay dụng cụ nào thiếu."
+    },
+    {
+      "heading": "S1 Sort và S2 Set in order",
+      "body": "**Sort**: phân loại cần / không cần; vật không cần thì loại bỏ hoặc chuyển đi. Dùng **thẻ đỏ (red tag)** gắn lên vật nghi ngờ, quyết định trong thời hạn quy định.\n**Set in order**: \"một chỗ cho mọi thứ và mọi thứ ở đúng chỗ\". Quy ước 3 yếu tố: **vị trí – tên gọi – số lượng**. Đồ dùng nhiều đặt gần, đồ ít dùng đặt xa; có nhãn, vạch kẻ, bảng bóng.",
+      "example": "Kẻ vạch vị trí xe đẩy, dán nhãn hộc linh kiện kèm số lượng tối thiểu / tối đa."
+    },
+    {
+      "heading": "S3 Shine",
+      "body": "**Shine** không chỉ là lau chùi: vệ sinh còn là **kiểm tra**. Khi lau máy, bạn phát hiện rò dầu, ốc lỏng, vết nứt. Tìm và xử lý **nguồn gây bẩn** thay vì chỉ lau lại mỗi ngày.\nPhân công vùng trách nhiệm rõ ràng, có tiêu chuẩn và thời gian vệ sinh cuối ca.",
+      "example": "Dầu rỉ dưới máy ép: lau hằng ngày chưa đủ, phải sửa gioăng làm rỉ dầu."
+    },
+    {
+      "heading": "S4 Standardize và S5 Sustain",
+      "body": "**Standardize**: biến ba S đầu thành tiêu chuẩn nhìn thấy được (quy định, ảnh chuẩn, checklist, màu sắc thống nhất). **Sustain**: duy trì bằng kỷ luật, đào tạo, đánh giá định kỳ (audit 5S có điểm số), khen thưởng và sự quan tâm của lãnh đạo. Nếu không duy trì, 5S nhanh chóng quay về như cũ.",
+      "example": "Audit 5S hàng tuần bằng checklist, ảnh \"chuẩn\" dán tại khu vực, kết quả công bố trên bảng."
+    },
+    {
+      "heading": "Triển khai và những sai lầm thường gặp",
+      "body": "Bắt đầu từ khu vực nhỏ làm mẫu rồi nhân rộng. Chụp ảnh trước / sau; dùng nhân viên khu vực để tự làm chứ không giao hết cho bộ phận khác.\nSai lầm: dọn dẹp rầm rộ trước ngày audit; chỉ mua kệ đẹp mà không loại bỏ đồ thừa; không có người chịu trách nhiệm; bỏ qua yếu tố an toàn.",
+      "example": "Khu vực 5S đẹp lúc nghiệm thu nhưng sau 1 tháng đồ lại chất đống: thiếu S4 và S5."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "5S gồm những bước nào theo thứ tự?",
+      "options": [
+        "Plan, Do, Check, Act, Standardize",
+        "Sort, Shine, Set, Sustain, Standardize",
+        "Sort, Set in order, Shine, Standardize, Sustain",
+        "Seiri, Seiton, Seiso, Seiketsu, Seishin"
+      ],
+      "answer": 2,
+      "explain": "Seiri, Seiton, Seiso, Seiketsu, Shitsuke."
+    },
+    {
+      "q": "Thẻ đỏ (red tag) dùng ở bước nào?",
+      "options": [
+        "Shine",
+        "Sustain",
+        "Standardize",
+        "Sort"
+      ],
+      "answer": 3,
+      "explain": "Thẻ đỏ gắn lên vật nghi ngờ không cần thiết trong bước sàng lọc."
+    },
+    {
+      "q": "Seiton nhấn mạnh điều gì?",
+      "options": [
+        "Mọi thứ có vị trí, tên gọi và số lượng rõ ràng",
+        "Lau chùi hằng ngày",
+        "Phạt người không giữ gìn",
+        "Loại bỏ mọi đồ cũ"
+      ],
+      "answer": 0,
+      "explain": "Set in order: vị trí – tên – số lượng, dễ lấy và dễ trả."
+    },
+    {
+      "q": "Ý nghĩa quan trọng của Shine ngoài việc làm sạch là gì?",
+      "options": [
+        "Tăng thời gian chạy máy",
+        "Phát hiện bất thường như rò rỉ, lỏng, nứt khi vệ sinh",
+        "Giảm số người",
+        "Thay thế bảo trì"
+      ],
+      "answer": 1,
+      "explain": "Vệ sinh là kiểm tra; tìm và xử lý nguồn gây bẩn."
+    },
+    {
+      "q": "Standardize nhằm mục đích gì?",
+      "options": [
+        "Mua thêm dụng cụ",
+        "Thay máy mới",
+        "Biến kết quả 3S đầu thành tiêu chuẩn nhìn thấy được",
+        "Đào thải công nhân"
+      ],
+      "answer": 2,
+      "explain": "Tiêu chuẩn hóa giúp mọi người cùng làm theo một chuẩn."
+    },
+    {
+      "q": "Điều gì khiến 5S dễ quay về như cũ?",
+      "options": [
+        "Làm trong khu vực nhỏ",
+        "Dùng ảnh chuẩn",
+        "Chụp ảnh trước và sau",
+        "Thiếu kỷ luật, audit và sự quan tâm của lãnh đạo"
+      ],
+      "answer": 3,
+      "explain": "Sustain cần cơ chế duy trì; không có nó thì 5S chỉ là phong trào."
+    },
+    {
+      "q": "Dụng cụ có hình bóng vẽ trên bảng giúp điều gì?",
+      "options": [
+        "Thấy ngay dụng cụ nào thiếu",
+        "Giảm bụi",
+        "Tăng ánh sáng",
+        "Tính giờ làm việc"
+      ],
+      "answer": 0,
+      "explain": "Shadow board là công cụ quản lý trực quan của Seiton."
+    },
+    {
+      "q": "Phương án nào thể hiện đúng tinh thần 5S?",
+      "options": [
+        "Thuê đội ngoài dọn trước ngày đánh giá",
+        "Nhân viên khu vực tự thực hiện và duy trì",
+        "Chỉ dọn khi có audit",
+        "Chỉ lãnh đạo tham gia"
+      ],
+      "answer": 1,
+      "explain": "5S bền vững khi người làm việc tại chỗ làm chủ."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "5S an toàn: S thứ sáu",
+      "body": "Nhiều nhà máy thêm \"Safety\" thành 6S. Vạch lối đi, nhãn hóa chất, khu vực tránh va chạm là phần của 5S khi tổ chức khu vực."
+    },
+    {
+      "heading": "5S và Kaizen",
+      "body": "5S tạo nền để thấy bất thường; Kaizen (module riêng) cải tiến từ những bất thường đó. Audit 5S nên kết thúc bằng danh sách hành động cải tiến."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Seiri (Sort)",
+      "vi": "Sàng lọc",
+      "def": "Phân loại cần / không cần; loại bỏ vật không cần."
+    },
+    {
+      "en": "Seiton (Set in order)",
+      "vi": "Sắp xếp",
+      "def": "Mỗi vật có vị trí, tên gọi, số lượng rõ ràng."
+    },
+    {
+      "en": "Seiso (Shine)",
+      "vi": "Làm sạch",
+      "def": "Vệ sinh và kiểm tra, tìm nguồn gây bẩn."
+    },
+    {
+      "en": "Seiketsu (Standardize)",
+      "vi": "Tiêu chuẩn hóa",
+      "def": "Biến cách làm tốt thành chuẩn nhìn thấy được."
+    },
+    {
+      "en": "Shitsuke (Sustain)",
+      "vi": "Duy trì",
+      "def": "Kỷ luật, đào tạo, audit để giữ 5S lâu dài."
+    },
+    {
+      "en": "Red tag",
+      "vi": "Thẻ đỏ",
+      "def": "Thẻ gắn lên vật nghi ngờ không cần thiết."
+    },
+    {
+      "en": "Shadow board",
+      "vi": "Bảng bóng dụng cụ",
+      "def": "Bảng có hình bóng dụng cụ để thấy ngay thiếu gì."
+    },
+    {
+      "en": "5S audit",
+      "vi": "Đánh giá 5S",
+      "def": "Kiểm tra định kỳ bằng checklist và điểm số."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ASQ – Lean",
+      "url": "https://asq.org/quality-resources/lean"
+    }
+  ]
+}

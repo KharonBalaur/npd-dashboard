@@ -1,0 +1,83 @@
+{
+  "id": "lean",
+  "title": "Lean & Cải tiến",
+  "modules": [
+    {
+      "id": "lean-01-lean",
+      "file": "lean-01-lean.json",
+      "title": "LEAN – Sản xuất tinh gọn",
+      "icon": "🏭",
+      "summary": "Nguồn gốc Lean, 5 nguyên tắc, hai trụ cột JIT và Jidoka, ba loại Mu (Muda – Mura – Muri)."
+    },
+    {
+      "id": "lean-02-8wastes",
+      "file": "lean-02-8wastes.json",
+      "title": "8 Wastes – 8 loại lãng phí",
+      "icon": "🗑️",
+      "summary": "Tám loại lãng phí DOWNTIME, cách nhận biết ở hiện trường và vì sao sản xuất dư là lãng phí tệ nhất."
+    },
+    {
+      "id": "lean-03-5s",
+      "file": "lean-03-5s.json",
+      "title": "5S – Phương pháp 5S",
+      "icon": "🧹",
+      "summary": "Sàng lọc, sắp xếp, sạch sẽ, săn sóc, sẵn sàng: cách triển khai và duy trì 5S tại hiện trường."
+    },
+    {
+      "id": "lean-04-visual",
+      "file": "lean-04-visual.json",
+      "title": "Visual Management – Quản lý trực quan",
+      "icon": "👁️",
+      "summary": "Nguyên tắc “nhìn một lần biết bình thường hay bất thường”, các công cụ trực quan phổ biến và cách thiết kế bảng."
+    },
+    {
+      "id": "lean-05-kaizen",
+      "file": "lean-05-kaizen.json",
+      "title": "Kaizen – Cải tiến liên tục",
+      "icon": "🌱",
+      "summary": "Tư duy cải tiến từng bước, kaizen hằng ngày và kaizen event, quan hệ với tiêu chuẩn và PDCA."
+    },
+    {
+      "id": "lean-06-times",
+      "file": "lean-06-times.json",
+      "title": "Takt Time – Cycle Time – Lead Time",
+      "icon": "⏱️",
+      "summary": "Ba loại thời gian dễ nhầm lẫn: định nghĩa, công thức, ví dụ tính và hiệu suất dòng chảy."
+    },
+    {
+      "id": "lean-07-bottleneck",
+      "file": "lean-07-bottleneck.json",
+      "title": "Bottleneck – Nghẽn cổ chai",
+      "icon": "🍼",
+      "summary": "Cổ chai là gì, cách tìm, năm bước tập trung của TOC và ví dụ tính sản lượng."
+    },
+    {
+      "id": "lean-08-linebalance",
+      "file": "lean-08-linebalance.json",
+      "title": "Line Balancing – Cân bằng chuyền",
+      "icon": "⚖️",
+      "summary": "Mục tiêu cân bằng chuyền, công thức hiệu suất, số trạm tối thiểu và cách phân công lại công việc."
+    },
+    {
+      "id": "lean-09-stdwork",
+      "file": "lean-09-stdwork.json",
+      "title": "Standard Work – Công việc tiêu chuẩn",
+      "icon": "📘",
+      "summary": "Ba yếu tố của công việc tiêu chuẩn, các biểu mẫu chính, SDCA/PDCA và liên hệ với WI, Control Plan."
+    },
+    {
+      "id": "lean-10-vsm",
+      "file": "lean-10-vsm.json",
+      "title": "Value Stream Mapping – Sơ đồ chuỗi giá trị",
+      "icon": "🗺️",
+      "summary": "Cách vẽ sơ đồ hiện trạng và tương lai, các chỉ số chính, và cách dùng VSM để tìm lãng phí."
+    },
+    {
+      "id": "lean-11-pdca",
+      "file": "lean-11-pdca.json",
+      "title": "PDCA – Plan Do Check Act",
+      "icon": "🔄",
+      "summary": "Bốn bước PDCA, cách áp dụng cho cải tiến và giải quyết vấn đề, liên hệ với 8D, A3 và SDCA."
+    }
+  ]
+}

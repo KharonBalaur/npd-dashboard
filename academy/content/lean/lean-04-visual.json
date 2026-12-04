@@ -1,0 +1,187 @@
+{
+  "id": "lean-04-visual",
+  "title": "Visual Management – Quản lý trực quan",
+  "edition": "Lean · TPS",
+  "icon": "👁️",
+  "flow": [
+    "Chuẩn",
+    "Hiển thị",
+    "Bất thường",
+    "Phản ứng"
+  ],
+  "basics": [
+    {
+      "heading": "Quản lý trực quan là gì?",
+      "body": "Là cách bố trí thông tin và tình trạng công việc sao cho **bất kỳ ai nhìn một lần (khoảng vài giây) cũng biết đang bình thường hay bất thường** và cần làm gì. Không cần hỏi, không cần mở file.\nNguyên tắc: **chuẩn trước, hiển thị sau** – phải có chuẩn (số lượng, giới hạn, vị trí) thì mới biết thế nào là lệch chuẩn.",
+      "example": "Hộp linh kiện có vạch đỏ tối thiểu: thấy mức xuống dưới vạch đỏ là biết phải đặt thêm."
+    },
+    {
+      "heading": "Các công cụ phổ biến",
+      "body": "- **Vạch sàn, màu sắc, nhãn** cho vị trí, lối đi, khu vực lỗi.\n- **Shadow board** cho dụng cụ.\n- **Kanban** báo nhu cầu cung cấp.\n- **Andon** báo bất thường và gọi hỗ trợ.\n- **Bảng hiệu suất** hiển thị chỉ số theo ca.\n- **Ảnh chuẩn / mẫu giới hạn** tại trạm kiểm.\n- **Đồng hồ có vùng xanh – vàng – đỏ** cho thiết bị.",
+      "example": "Áp suất khí nén có vùng xanh; kim chạm vạch đỏ thì dừng và gọi bảo trì."
+    },
+    {
+      "heading": "Bảng SQDCP",
+      "body": "Nhiều nhà máy dùng bảng quản lý hằng ngày theo **S**afety, **Q**uality, **D**elivery, **C**ost, **P**eople (hoặc SQDC). Mỗi chỉ số có mục tiêu, thực tế theo giờ / ca, và hành động khi lệch. Họp ngắn đứng tại bảng (daily stand-up) để xử lý.",
+      "example": "Bảng Quality hiển thị số lỗi mỗi giờ; giờ nào vượt mục tiêu được khoanh đỏ cùng hành động."
+    },
+    {
+      "heading": "Nguyên tắc thiết kế tốt",
+      "body": "Đơn giản, đủ lớn để đọc từ xa; dùng màu có ý nghĩa nhất quán (xanh – bình thường, đỏ – bất thường); đặt đúng nơi dùng; **cập nhật bởi người làm việc**; mỗi bất thường dẫn tới một hành động và một người chịu trách nhiệm.\nTránh bảng quá nhiều số, dữ liệu cũ, hoặc chỉ để trang trí cho khách đến thăm.",
+      "example": "Bảng không được cập nhật 2 ngày liền là dấu hiệu quản lý trực quan đang thất bại."
+    },
+    {
+      "heading": "Quản lý trực quan và chất lượng",
+      "body": "Quản lý trực quan hỗ trợ **poka-yoke** và phản ứng nhanh: mẫu giới hạn tại trạm kiểm, màu hộp lỗi, bảng theo dõi Pareto lỗi hằng ngày. Nó cũng là tiền đề cho việc đưa ra tiêu chuẩn và kiểm soát trong Control Plan.",
+      "example": "Khu cách ly hàng lỗi có vạch đỏ, nhãn \"NG\" lớn và danh sách chờ xử lý dán ngay tại chỗ."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Mục tiêu của quản lý trực quan là gì?",
+      "options": [
+        "Trang trí nhà máy",
+        "Giảm tài liệu giấy",
+        "Nhìn một lần biết bình thường hay bất thường",
+        "Tăng số lượng bảng"
+      ],
+      "answer": 2,
+      "explain": "Quản lý trực quan giúp phát hiện bất thường tức thì."
+    },
+    {
+      "q": "Điều kiện đầu tiên để quản lý trực quan hoạt động là gì?",
+      "options": [
+        "Có nhiều màn hình",
+        "Có nhiều màu sắc",
+        "Có người giám sát liên tục",
+        "Có chuẩn rõ ràng"
+      ],
+      "answer": 3,
+      "explain": "Không có chuẩn thì không biết thế nào là lệch chuẩn."
+    },
+    {
+      "q": "Andon dùng để làm gì?",
+      "options": [
+        "Báo bất thường và gọi hỗ trợ",
+        "Đếm sản lượng",
+        "Đo nhiệt độ",
+        "Hiển thị lịch nghỉ"
+      ],
+      "answer": 0,
+      "explain": "Andon là tín hiệu báo hiệu bất thường trên chuyền."
+    },
+    {
+      "q": "SQDCP viết tắt cho các yếu tố nào?",
+      "options": [
+        "Sort, Quality, Design, Cost, Plan",
+        "Safety, Quality, Delivery, Cost, People",
+        "Speed, Quantity, Demand, Cycle, Process",
+        "Safety, Quantity, Design, Control, Production"
+      ],
+      "answer": 1,
+      "explain": "Đây là 5 chỉ số thường thấy trên bảng quản lý hằng ngày."
+    },
+    {
+      "q": "Màu đỏ trên bảng hiệu suất thường biểu thị gì?",
+      "options": [
+        "Tốt vượt mục tiêu",
+        "Chưa cập nhật",
+        "Bất thường cần hành động",
+        "Chỉ để trang trí"
+      ],
+      "answer": 2,
+      "explain": "Màu cần nhất quán: đỏ = bất thường."
+    },
+    {
+      "q": "Dấu hiệu bảng trực quan đang thất bại?",
+      "options": [
+        "Bảng đặt gần chuyền",
+        "Có người chịu trách nhiệm",
+        "Có hành động rõ ràng",
+        "Dữ liệu cũ không được cập nhật"
+      ],
+      "answer": 3,
+      "explain": "Bảng phải sống: cập nhật bởi người làm việc."
+    },
+    {
+      "q": "Shadow board là một dạng của?",
+      "options": [
+        "Quản lý trực quan (và 5S)",
+        "Kiểm tra cuối chuyền",
+        "Hệ thống ERP",
+        "Kế hoạch bảo trì"
+      ],
+      "answer": 0,
+      "explain": "Shadow board giúp thấy ngay dụng cụ thiếu."
+    },
+    {
+      "q": "Bảng quản lý trực quan nên do ai cập nhật?",
+      "options": [
+        "Chỉ giám đốc nhà máy",
+        "Người làm việc tại khu vực",
+        "Chỉ bộ phận IT",
+        "Chỉ khi có khách đến thăm"
+      ],
+      "answer": 1,
+      "explain": "Người làm việc tại chỗ sở hữu bảng để phản ứng nhanh."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "Thông tin đủ, không thừa",
+      "body": "Mỗi chỉ số trên bảng cần: định nghĩa, mục tiêu, cách đo, người cập nhật, hành động khi lệch. Nếu không ai dùng chỉ số đó để ra quyết định thì bỏ."
+    },
+    {
+      "heading": "Digital hay giấy?",
+      "body": "Màn hình điện tử cập nhật tự động rất tiện, nhưng bảng giấy vẫn hiệu quả ở tổ nhóm vì dễ sửa. Chọn theo mức độ thay đổi và người dùng."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Visual management",
+      "vi": "Quản lý trực quan",
+      "def": "Hiển thị trạng thái công việc để bất thường tự lộ ra."
+    },
+    {
+      "en": "Andon",
+      "vi": "Đèn báo bất thường",
+      "def": "Tín hiệu gọi hỗ trợ hoặc dừng chuyền."
+    },
+    {
+      "en": "Kanban",
+      "vi": "Thẻ kéo",
+      "def": "Tín hiệu cho biết cần bổ sung vật tư."
+    },
+    {
+      "en": "Shadow board",
+      "vi": "Bảng bóng",
+      "def": "Bảng vẽ hình dụng cụ để kiểm tra thiếu thừa."
+    },
+    {
+      "en": "SQDCP",
+      "vi": "An toàn – Chất lượng – Giao hàng – Chi phí – Con người",
+      "def": "Bộ chỉ số trên bảng quản lý hằng ngày."
+    },
+    {
+      "en": "Daily stand-up",
+      "vi": "Họp đứng đầu ca",
+      "def": "Họp ngắn tại bảng để xử lý bất thường."
+    },
+    {
+      "en": "Poka-yoke",
+      "vi": "Chống sai",
+      "def": "Thiết kế để lỗi không xảy ra hoặc bị phát hiện ngay."
+    },
+    {
+      "en": "Limit sample",
+      "vi": "Mẫu giới hạn",
+      "def": "Mẫu chuẩn thể hiện ranh giới chấp nhận."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lean Enterprise Institute – Lean Lexicon",
+      "url": "https://www.lean.org/lexicon-terms/"
+    }
+  ]
+}

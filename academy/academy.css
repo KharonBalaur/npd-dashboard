@@ -85,3 +85,10 @@ ul.src{padding-left:18px}
 .wi,.wk{padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:110px;font-weight:400}.wk{width:auto}
 @media(max-width:340px){.nav button{padding:6px 6px;font-size:12px}}
 .wfix{margin:0 0 8px;padding:6px 10px;border-radius:6px;background:var(--gold-bg);border:1px solid var(--gold-bd);color:var(--gold-ink);font-size:12.5px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:600;font-size:13px}
+.chip small{color:var(--muted);font-weight:600}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}.chip.on small{color:#cfd7e8}
+html[data-theme=dark] .chip.on{background:var(--lime);color:var(--navy);border-color:var(--lime)}html[data-theme=dark] .chip.on small{color:var(--navy)}
+.cl{display:block;color:var(--muted);font-weight:600;font-size:12px}.cdesc{margin:-4px 0 12px;font-size:13.5px}
+optgroup{font-style:normal}

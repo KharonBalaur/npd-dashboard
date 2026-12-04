@@ -1,8 +1,9 @@
-/* AIAG Core Tools Academy – engine dùng chung (JS thuần). Đọc content/aiag/modules.json, mỗi module một file JSON (xem docs/tools.md).
-   Thêm module mới = thêm file JSON + một dòng trong modules.json. Tiến độ: localStorage theo khóa k (bọc try/catch). */
+/* Knowledge – engine dùng chung (JS thuần). Đọc content/index.json (danh sách bộ kiến thức), mỗi bộ có modules.json, mỗi module một file JSON (docs/tools.md).
+   Thêm module = thêm file JSON + một dòng trong modules.json của bộ; thêm bộ = thêm thư mục + một dòng trong index.json.
+   Tiến độ: localStorage theo khóa k (bọc try/catch); id module là duy nhất trên toàn bộ Knowledge (không đổi id đã phát hành). */
 (function () {
 "use strict";
-var BASE = "content/aiag/";
+var CB = "content/", BASE = CB + "aiag/";      /* BASE: nơi để ap-table.csv của widget AP */
 var Q = new URLSearchParams(location.search);
 var EMBED = Q.get("embed") === "1" && parent !== window;
 var KEY = (Q.get("k") || "npdAcademy").replace(/[^\w@.\-]/g, "").slice(0, 120) || "npdAcademy";
@@ -14,23 +15,28 @@ var rich = function (s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").r
 var norm = function (s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").toLowerCase(); };
 var safeUrl = function (u) { return /^https?:\/\//i.test(u) ? u : "#"; };
 
-/* ---------- Tiến độ: {v:1, mods:{id:{basics:bool, adv:bool, best:%, badge:bool}}, theme, known:{key:true}} ---------- */
+/* ---------- Tiến độ: {v:1, mods:{id:{basics:bool, adv:bool, best:%, badge:bool}}, exam:{best,gold} (bộ AIAG), exams:{idBộ:{best,gold}}, theme, known:{key:true}} ---------- */
 var storeOk = true, P = load();
-function clean(o) { o = o && typeof o === "object" ? o : {}; if (!o.mods || typeof o.mods !== "object") o.mods = {}; if (!o.known || typeof o.known !== "object") o.known = {}; o.v = 1; return o; }
+function clean(o) { o = o && typeof o === "object" ? o : {}; if (!o.mods || typeof o.mods !== "object") o.mods = {}; if (!o.known || typeof o.known !== "object") o.known = {}; if (!o.exams || typeof o.exams !== "object") o.exams = {}; o.v = 1; return o; }
 function load() { try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { storeOk = false; return clean(null); } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { storeOk = false; } try { if (EMBED && parent.npdPersonal) parent.npdPersonal(KEY); } catch (e) { /* chạy riêng: chỉ lưu trên máy */ } }   /* web chính (sheets-bridge.js) gửi lên tab Cá nhân của Sheet sau ~1,2 giây */
 function pm(id) { return P.mods[id] || (P.mods[id] = {}); }
 
 /* ---------- Dữ liệu ---------- */
-var LIST = [], DATA = {}, view = "modules", cur = null, tab = "basics", qz = null, fcState = { mod: "", i: 0, flip: false, deck: [] };
+var COL = [], colSel = "", gcSel = "", exCol = "", LIST = [], DATA = {}, view = "modules", cur = null, tab = "basics", qz = null, fcState = { mod: "", i: 0, flip: false, deck: [] };
 
 function getJSON(url) { return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
-function loadMod(m) { if (DATA[m.id]) return Promise.resolve(DATA[m.id]); return getJSON(BASE + m.file).then(function (d) { d.id = d.id || m.id; DATA[m.id] = d; return d; }); }
+function loadMod(m) { if (DATA[m.id]) return Promise.resolve(DATA[m.id]); return getJSON(CB + (m.dir || "aiag/") + m.file).then(function (d) { d.id = d.id || m.id; DATA[m.id] = d; return d; }); }
 function loadAll() { return Promise.all(LIST.map(loadMod)); }
 
 function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
 /* xáo thứ tự đáp án khi hiển thị (đáp án đúng đi theo nội dung, không theo vị trí) */
 function prep(q, mod) { var idx = shuf(q.options.map(function (_, i) { return i; })); return { q: q.q, explain: q.explain, mod: mod, options: idx.map(function (i) { return q.options[i]; }), answer: idx.indexOf(q.answer) }; }
+function colOf(id) { for (var i = 0; i < COL.length; i++) if (COL[i].id === id) return COL[i]; return null; }
+function modsOf(c) { return LIST.filter(function (m) { return !c || m.col === c; }); }
+function colPct(c) { var L = modsOf(c); if (!L.length) return 0; var s = 0; L.forEach(function (m) { s += steps(m.id); }); return Math.round(s / (L.length * 3) * 100); }
+function getEx(c) { return c === "aiag" ? (P.exam || {}) : (P.exams[c] || {}); }
+function ensureEx(c) { return c === "aiag" ? (P.exam || (P.exam = {})) : (P.exams[c] || (P.exams[c] = {})); }
 function steps(id) { var p = P.mods[id] || {}; return (p.basics ? 1 : 0) + (p.badge ? 1 : 0) + (p.adv ? 1 : 0); }
 function pct(id) { return Math.round(steps(id) / 3 * 100); }
 function totalPct() { if (!LIST.length) return 0; var s = 0; LIST.forEach(function (m) { s += steps(m.id); }); return Math.round(s / (LIST.length * 3) * 100); }
@@ -53,10 +59,14 @@ function render() {
 function note() { return storeOk ? "" : '<p class="muted">⚠ Trình duyệt chặn lưu nên tiến độ sẽ mất khi đóng trang.</p>'; }
 
 function renderList() {
-  main.innerHTML = '<h1>AIAG Core Tools Academy</h1><p class="lead">Học từng bước các công cụ chất lượng của ngành ô tô – diễn đạt lại bằng tiếng Việt, kèm ví dụ thực tế và quiz. Đạt từ 80% ở quiz để nhận huy hiệu bạc 🥈 của module. Tiến độ tổng: <b>' + totalPct() + '%</b>.' + (P.exam && P.exam.gold ? ' <span class="badge">🥇 Huy hiệu vàng</span>' : '') + '</p>' + note() +
-    '<div class="mods">' + LIST.map(function (m) {
-      var p = P.mods[m.id] || {};
-      return '<button class="card mod" data-m="' + esc(m.id) + '"><span class="ic">' + esc(m.icon || "📘") + '</span><h3>' + esc(m.title) + '</h3><p>' + esc(m.summary || "") + '</p>' +
+  var chips = '<div class="chips" role="tablist" aria-label="Bộ kiến thức"><button class="chip' + (colSel ? "" : " on") + '" data-c="">Tất cả <small>' + LIST.length + '</small></button>' +
+    COL.map(function (c) { return '<button class="chip' + (colSel === c.id ? " on" : "") + '" data-c="' + esc(c.id) + '">' + esc(c.icon || "") + " " + esc(c.title) + " <small>" + colPct(c.id) + "%" + (getEx(c.id).gold ? " 🥇" : "") + "</small></button>"; }).join("") + "</div>";
+  var cc = colOf(colSel), L = modsOf(colSel);
+  main.innerHTML = '<h1>Knowledge · Kho kiến thức QE</h1><p class="lead">Học từng bước, diễn đạt lại bằng tiếng Việt, có ví dụ thực tế, quiz giải thích, glossary Anh – Việt và flashcard. Đạt từ 80% ở quiz để nhận huy hiệu bạc 🥈 của module; thi tổng để nhận huy hiệu vàng 🥇 của từng bộ. Tiến độ tổng: <b>' + totalPct() + '%</b>.</p>' + note() + chips +
+    (cc && cc.desc ? '<p class="muted cdesc">' + esc(cc.desc) + "</p>" : "") +
+    '<div class="mods">' + L.map(function (m) {
+      var p = P.mods[m.id] || {}, c = colOf(m.col);
+      return '<button class="card mod" data-m="' + esc(m.id) + '"><span class="ic">' + esc(m.icon || "📘") + '</span>' + (!colSel && c ? '<small class="cl">' + esc(c.title) + "</small>" : "") + '<h3>' + esc(m.title) + '</h3><p>' + esc(m.summary || "") + '</p>' +
         '<div class="bar"><i style="width:' + pct(m.id) + '%"></i></div><div class="meta"><span>' + pct(m.id) + '% hoàn thành</span><span>' + (p.badge ? '<span class="badge">🥈 Huy hiệu bạc</span>' : (p.best != null ? "Quiz tốt nhất " + p.best + "%" : "Chưa làm quiz")) + '</span></div></button>';
     }).join("") + "</div>";
 }
@@ -64,7 +74,7 @@ function renderList() {
 function renderModule() {
   var d = DATA[cur], p = pm(cur);
   var tabs = [["basics", "Nền tảng"], ["quiz", "Quiz"], ["adv", "Nâng cao"]];
-  var h = '<button class="back" data-a="list">← Tất cả module</button><h1>' + esc(d.icon || "") + " " + esc(d.title) + '</h1><div class="meta" style="margin:0 0 8px"><span>' + esc(d.edition || "") + '</span><span>' + pct(cur) + '% · ' + (p.badge ? '<span class="badge">🥈 Huy hiệu bạc</span>' : "chưa có huy hiệu") + '</span></div><div class="bar"><i style="width:' + pct(cur) + '%"></i></div>' +
+  var h = '<button class="back" data-a="list">← Tất cả module</button><small class="cl">' + esc((colOf((LIST.filter(function (m) { return m.id === cur; })[0] || {}).col) || {}).title || "") + '</small><h1>' + esc(d.icon || "") + " " + esc(d.title) + '</h1><div class="meta" style="margin:0 0 8px"><span>' + esc(d.edition || "") + '</span><span>' + pct(cur) + '% · ' + (p.badge ? '<span class="badge">🥈 Huy hiệu bạc</span>' : "chưa có huy hiệu") + '</span></div><div class="bar"><i style="width:' + pct(cur) + '%"></i></div>' +
     '<div class="tabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" data-t="' + t[0] + '" class="' + (tab === t[0] ? "on" : "") + '" aria-selected="' + (tab === t[0]) + '">' + t[1] + "</button>"; }).join("") + "</div>";
   if (tab === "basics") h += basicsHtml(d, p);
   else if (tab === "quiz") h += quizHtml(d, p);
@@ -167,7 +177,7 @@ function advHtml(d, p) {
 }
 function sourcesHtml(d) {
   if (!d.sources || !d.sources.length) return "";
-  return '<section class="card"><h3>Nguồn tham khảo</h3><ul class="src">' + d.sources.map(function (s) { return '<li><a href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + "</a></li>"; }).join("") + '</ul><p class="muted" style="margin:0;font-size:13px">Nội dung được diễn đạt lại để học; hãy đọc manual AIAG bản chính thức khi áp dụng.</p></section>';
+  return '<section class="card"><h3>Nguồn tham khảo</h3><ul class="src">' + d.sources.map(function (s) { return '<li><a href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + "</a></li>"; }).join("") + '</ul><p class="muted" style="margin:0;font-size:13px">Nội dung được diễn đạt lại để học; hãy đối chiếu tài liệu / tiêu chuẩn chính thức (ví dụ manual AIAG, ISO) và quy định của công ty khi áp dụng.</p></section>';
 }
 
 /* ---------- Quiz ---------- */
@@ -208,27 +218,28 @@ function nextQ() {
 }
 
 /* ---------- Glossary ---------- */
-function allTerms() { var t = []; LIST.forEach(function (m) { var d = DATA[m.id]; if (d) (d.glossary || []).forEach(function (g) { t.push({ en: g.en, vi: g.vi, def: g.def, mod: m.id, modTitle: m.title }); }); }); return t.sort(function (a, b) { return a.en.localeCompare(b.en); }); }
+function allTerms() { var t = []; LIST.forEach(function (m) { var d = DATA[m.id]; if (d) (d.glossary || []).forEach(function (g) { t.push({ en: g.en, vi: g.vi, def: g.def, mod: m.id, modTitle: m.title, col: m.col }); }); }); return t.sort(function (a, b) { return a.en.localeCompare(b.en); }); }
 var gq = "";
 function renderGlossary() {
-  main.innerHTML = '<h1>Glossary Anh – Việt</h1><p class="lead">Gõ tiếng Anh hoặc tiếng Việt (có dấu hay không dấu đều được).</p><input class="s" id="gs" type="search" placeholder="Tìm thuật ngữ…" value="' + esc(gq) + '" aria-label="Tìm thuật ngữ"><div id="gl"></div>';
+  main.innerHTML = '<h1>Glossary Anh – Việt</h1><p class="lead">Gõ tiếng Anh hoặc tiếng Việt (có dấu hay không dấu đều được).</p><div class="row" style="margin:0 0 10px"><select id="gc" aria-label="Chọn bộ kiến thức"><option value="">Tất cả bộ</option>' + COL.map(function (c) { return '<option value="' + esc(c.id) + '"' + (gcSel === c.id ? " selected" : "") + ">" + esc(c.title) + "</option>"; }).join("") + '</select></div><input class="s" id="gs" type="search" placeholder="Tìm thuật ngữ…" value="' + esc(gq) + '" aria-label="Tìm thuật ngữ"><div id="gl"></div>';
   $("gs").addEventListener("input", function (e) { gq = e.target.value; fillGlossary(); });
+  $("gc").addEventListener("change", function (e) { gcSel = e.target.value; fillGlossary(); });
   fillGlossary();
 }
 function fillGlossary() {
-  var q = norm(gq), L = allTerms().filter(function (g) { return !q || norm(g.en + " " + g.vi + " " + g.def).indexOf(q) >= 0; });
+  var q = norm(gq), L = allTerms().filter(function (g) { return (!gcSel || g.col === gcSel) && (!q || norm(g.en + " " + g.vi + " " + g.def).indexOf(q) >= 0); });
   $("gl").innerHTML = L.length ? '<dl class="g">' + L.map(function (g) { return "<dt>" + esc(g.en) + " <small>→ " + esc(g.vi) + "</small></dt><dd>" + esc(g.def) + ' <small class="muted">· ' + esc(g.modTitle) + "</small></dd>"; }).join("") + "</dl>" : '<p class="muted">Không có thuật ngữ nào khớp.</p>';
 }
 
 /* ---------- Flashcard ---------- */
 function buildDeck() {
-  var T = allTerms().filter(function (t) { return !fcState.mod || t.mod === fcState.mod; });
+  var f = fcState.mod, T = allTerms().filter(function (t) { return !f || (f.indexOf("c:") === 0 ? t.col === f.slice(2) : t.mod === f); });
   for (var i = T.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = T[i]; T[i] = T[j]; T[j] = x; }
   fcState.deck = T; fcState.i = 0; fcState.flip = false;
 }
 function renderCards() {
   if (!fcState.deck.length) buildDeck();
-  var D = fcState.deck, opts = '<option value="">Tất cả module</option>' + LIST.map(function (m) { return '<option value="' + esc(m.id) + '"' + (fcState.mod === m.id ? " selected" : "") + ">" + esc(m.title) + "</option>"; }).join("");
+  var D = fcState.deck, opts = '<option value="">Tất cả</option>' + COL.map(function (c) { return '<optgroup label="' + esc(c.title) + '"><option value="c:' + esc(c.id) + '"' + (fcState.mod === "c:" + c.id ? " selected" : "") + ">Cả bộ " + esc(c.title) + "</option>" + modsOf(c.id).map(function (m) { return '<option value="' + esc(m.id) + '"' + (fcState.mod === m.id ? " selected" : "") + ">" + esc(m.title) + "</option>"; }).join("") + "</optgroup>"; }).join("");
   var h = '<h1>Flashcard</h1><p class="lead">Chạm vào thẻ để lật. Tự đánh giá để lần sau ưu tiên ôn thẻ chưa thuộc.</p><div class="row" style="margin:0 0 12px"><select id="fm" aria-label="Chọn module">' + opts + '</select><button class="btn ghost" data-a="shuffle">🔀 Xáo thẻ</button></div>';
   if (!D.length) { main.innerHTML = h + '<p class="muted">Chưa có thuật ngữ.</p>'; $("fm").addEventListener("change", fmChange); return; }
   var t = D[fcState.i], k = t.mod + "|" + t.en;
@@ -240,31 +251,35 @@ function renderCards() {
 function fmChange(e) { fcState.mod = e.target.value; buildDeck(); renderCards(); }
 function cardGo(n) { var L = fcState.deck.length; if (!L) return; fcState.i = (fcState.i + n + L) % L; fcState.flip = false; renderCards(); }
 
-/* ---------- Thi tổng: 30 câu ngẫu nhiên từ mọi module (chia đều); huy hiệu vàng khi >= 80% và cả các module Core Tools đã đạt huy hiệu bạc ---------- */
+/* ---------- Thi tổng theo từng bộ: tối đa 30 câu ngẫu nhiên từ các module của bộ (chia đều); huy hiệu vàng khi >= 80% và các module "core" của bộ (không có cờ core: mọi module) đã đạt huy hiệu bạc ---------- */
 var EXN = 30, ex = null;
-function coreIds() { return LIST.filter(function (m) { return m.core; }).map(function (m) { return m.id; }); }
+function coreIds(c) { var L = modsOf(c), k = L.filter(function (m) { return m.core; }); return (k.length ? k : L).map(function (m) { return m.id; }); }
+function missBadge(c) { return coreIds(c).filter(function (id) { return !(P.mods[id] && P.mods[id].badge); }); }
+function titleOf(id) { return DATA[id] ? DATA[id].title : id; }
 function startExam() {
-  var pools = LIST.map(function (m) { return shuf((DATA[m.id] && DATA[m.id].quiz || []).map(function (q) { return prep(q, m.id); })); }), items = [], k = 0;
+  var pools = modsOf(exCol).map(function (m) { return shuf((DATA[m.id] && DATA[m.id].quiz || []).map(function (q) { return prep(q, m.id); })); }), items = [], k = 0;
   while (items.length < EXN && pools.some(function (p) { return p.length; })) { var p = pools[k++ % pools.length]; if (p.length) items.push(p.pop()); }
-  ex = { items: shuf(items), i: 0, picked: null, ok: 0, per: {}, end: false };
+  ex = { col: exCol, items: shuf(items), i: 0, picked: null, ok: 0, per: {}, end: false };
 }
 function renderExam() {
-  var core = coreIds(), miss = core.filter(function (id) { return !(P.mods[id] && P.mods[id].badge); }), g = P.exam || {};
+  var c = ex ? ex.col : exCol, cc = colOf(c) || {}, core = coreIds(c), miss = missBadge(c), g = getEx(c);
   if (!ex) {
-    main.innerHTML = '<h1>Thi tổng</h1><p class="lead">' + EXN + ' câu chọn ngẫu nhiên từ mọi module (chia đều). Đạt từ 80% <b>và</b> đã có huy hiệu bạc ở cả ' + core.length + ' module Core Tools để nhận <b>huy hiệu vàng 🥇</b>.</p>' + note() +
-      '<div class="card">' + (g.gold ? '<span class="badge">🥇 Bạn đã có huy hiệu vàng</span>' : "Chưa có huy hiệu vàng") + (g.best != null ? '<p class="muted">Điểm thi tổng tốt nhất: ' + g.best + "%</p>" : "") +
-      (miss.length ? '<p>Còn thiếu huy hiệu bạc: ' + miss.map(function (id) { return esc(DATA[id] ? DATA[id].title : id); }).join("; ") + ".</p>" : "<p class=\"done\">✓ Đủ huy hiệu bạc ở các Core Tools.</p>") + '<div class="row"><button class="btn" data-a="exstart">Bắt đầu thi</button></div></div>';
+    main.innerHTML = '<h1>Thi tổng</h1><p class="lead">Chọn bộ kiến thức rồi làm tối đa ' + EXN + ' câu ngẫu nhiên từ các module của bộ (chia đều). Đạt từ 80% <b>và</b> đã có huy hiệu bạc ở ' + core.length + ' module cần thiết để nhận <b>huy hiệu vàng 🥇</b> của bộ.</p>' + note() +
+      '<div class="row" style="margin:0 0 10px"><select id="xc" aria-label="Chọn bộ kiến thức">' + COL.map(function (x) { return '<option value="' + esc(x.id) + '"' + (c === x.id ? " selected" : "") + ">" + esc(x.title) + (getEx(x.id).gold ? " 🥇" : "") + "</option>"; }).join("") + "</select></div>" +
+      '<div class="card">' + (g.gold ? '<span class="badge">🥇 Bạn đã có huy hiệu vàng của bộ này</span>' : "Chưa có huy hiệu vàng của bộ này") + (g.best != null ? '<p class="muted">Điểm thi tổng tốt nhất: ' + g.best + "%</p>" : "") +
+      (miss.length ? '<p>Còn thiếu huy hiệu bạc: ' + miss.map(function (id) { return esc(titleOf(id)); }).join("; ") + ".</p>" : '<p class="done">✓ Đủ huy hiệu bạc ở các module cần thiết.</p>') + '<div class="row"><button class="btn" data-a="exstart">Bắt đầu thi</button></div></div>';
+    $("xc").addEventListener("change", function (e) { exCol = e.target.value; renderExam(); });
     return;
   }
   var N = ex.items.length;
   if (ex.end) {
-    var pc = Math.round(ex.ok / N * 100), rows = LIST.filter(function (m) { return ex.per[m.id]; }).map(function (m) { var r = ex.per[m.id]; return "<li>" + esc(m.title) + ": " + r[0] + "/" + r[1] + "</li>"; }).join("");
+    var pc = N ? Math.round(ex.ok / N * 100) : 0, rows = LIST.filter(function (m) { return ex.per[m.id]; }).map(function (m) { var r = ex.per[m.id]; return "<li>" + esc(m.title) + ": " + r[0] + "/" + r[1] + "</li>"; }).join("");
     var gold = pc >= 80 && !miss.length;
-    main.innerHTML = '<div class="card"><div class="score">' + pc + "%</div><p>" + ex.ok + "/" + N + " câu đúng. " + (gold ? "🥇 Chúc mừng! Bạn nhận huy hiệu vàng." : pc >= 80 ? "Điểm đạt, nhưng còn thiếu huy hiệu bạc ở: " + miss.map(function (id) { return esc(DATA[id] ? DATA[id].title : id); }).join("; ") + "." : "Cần từ 80% để nhận huy hiệu vàng. Ôn lại các module bị sai rồi thi lại.") + "</p><ul>" + rows + '</ul><div class="row"><button class="btn" data-a="exstart">Thi lại</button><button class="btn ghost" data-a="exquit">Thoát</button></div></div>';
+    main.innerHTML = '<div class="card"><div class="score">' + pc + "%</div><p>" + ex.ok + "/" + N + " câu đúng (" + esc(cc.title || "") + "). " + (gold ? "🥇 Chúc mừng! Bạn nhận huy hiệu vàng của bộ này." : pc >= 80 ? "Điểm đạt, nhưng còn thiếu huy hiệu bạc ở: " + miss.map(function (id) { return esc(titleOf(id)); }).join("; ") + "." : "Cần từ 80% để nhận huy hiệu vàng. Ôn lại các module bị sai rồi thi lại.") + "</p><ul>" + rows + '</ul><div class="row"><button class="btn" data-a="exstart">Thi lại</button><button class="btn ghost" data-a="exquit">Thoát</button></div></div>';
     return;
   }
   var q = ex.items[ex.i], ans = ex.picked != null;
-  var h = '<div class="meta" style="margin:0 0 6px"><span>Thi tổng · Câu ' + (ex.i + 1) + "/" + N + "</span><span>Đúng: " + ex.ok + '</span></div><div class="card"><p class="q">' + esc(q.q) + "</p>";
+  var h = '<div class="meta" style="margin:0 0 6px"><span>Thi tổng · ' + esc(cc.title || "") + " · Câu " + (ex.i + 1) + "/" + N + "</span><span>Đúng: " + ex.ok + '</span></div><div class="card"><p class="q">' + esc(q.q) + "</p>";
   q.options.forEach(function (o, i) { h += '<button class="opt' + (ans ? (i === q.answer ? " right" : i === ex.picked ? " wrong" : "") : "") + '" data-eo="' + i + '"' + (ans ? " disabled" : "") + ">" + esc(o) + "</button>"; });
   if (ans) h += '<div class="exp"><b>' + (ex.picked === q.answer ? "✓ Chính xác. " : "✗ Chưa đúng. ") + "</b>" + rich(q.explain) + '</div><div class="row"><button class="btn" data-a="exnext">' + (ex.i + 1 < N ? "Câu tiếp theo →" : "Xem kết quả") + "</button></div>";
   main.innerHTML = h + "</div>";
@@ -276,9 +291,9 @@ function exAnswer(i) {
 function exNext() {
   if (ex.i + 1 < ex.items.length) { ex.i++; ex.picked = null; }
   else {
-    ex.end = true; var pc = Math.round(ex.ok / ex.items.length * 100), g = P.exam || (P.exam = {});
+    ex.end = true; var pc = Math.round(ex.ok / ex.items.length * 100), g = ensureEx(ex.col);
     if (g.best == null || pc > g.best) g.best = pc;
-    if (pc >= 80 && !coreIds().some(function (id) { return !(P.mods[id] && P.mods[id].badge); })) g.gold = true;   /* huy hiệu vàng giữ mãi */
+    if (pc >= 80 && !missBadge(ex.col).length) g.gold = true;   /* huy hiệu vàng giữ mãi */
     save();
   }
   renderExam(); main.scrollTop = 0;
@@ -286,7 +301,8 @@ function exNext() {
 
 /* ---------- Sự kiện ---------- */
 main.addEventListener("click", function (e) {
-  var el = e.target.closest("[data-m],[data-a],[data-t],[data-o],[data-eo]"); if (!el) return;
+  var el = e.target.closest("[data-m],[data-a],[data-t],[data-o],[data-eo],[data-c]"); if (!el) return;
+  if (el.dataset.c != null) { colSel = el.dataset.c; render(); return; }
   if (el.dataset.eo != null) return exAnswer(+el.dataset.eo);
   if (el.dataset.m) { cur = el.dataset.m; tab = "basics"; qz = null; loadMod(LIST.filter(function (m) { return m.id === cur; })[0]).then(function () { render(); main.scrollTop = 0; }, function () { main.innerHTML = '<p class="pad">Không tải được module.</p>'; }); return; }
   if (el.dataset.o != null) return answer(+el.dataset.o);
@@ -295,7 +311,7 @@ main.addEventListener("click", function (e) {
   if (a === "list") { cur = null; render(); }
   else if (a === "basics" || a === "adv") { pm(cur)[a] = true; save(); render(); }
   else if (a === "next") nextQ();
-  else if (a === "exstart") { startExam(); renderExam(); main.scrollTop = 0; }
+  else if (a === "exstart") { exCol = ex ? ex.col : exCol; startExam(); renderExam(); main.scrollTop = 0; }
   else if (a === "exnext") exNext();
   else if (a === "exquit") { ex = null; renderExam(); }
   else if (a === "retry") { qz = null; render(); }
@@ -314,9 +330,12 @@ $("theme").addEventListener("click", function () { P.theme = P.theme === "dark" 
 if (EMBED) { var c = $("close"); c.classList.remove("hide"); c.addEventListener("click", function () { try { parent.postMessage({ aiClose: 1 }, location.origin); } catch (e) {} }); }
 
 /* ---------- Khởi động ---------- */
-getJSON(BASE + "modules.json").then(function (idx) {
-  LIST = (idx.modules || []).filter(function (m) { return m && m.id && m.file; });
-  return loadAll();
+var okMod = function (m) { return m && m.id && m.file; };
+getJSON(CB + "index.json").catch(function () { return { collections: [{ id: "aiag", title: "AIAG Core Tools", icon: "🎓", dir: "aiag/" }] }; }).then(function (idx) {
+  COL = (idx.collections || []).filter(function (c) { return c && c.id && c.dir; });
+  return Promise.all(COL.map(function (c) { return getJSON(CB + c.dir + "modules.json").then(function (mi) { return (mi.modules || []).filter(okMod).map(function (m) { m.col = c.id; m.dir = c.dir; return m; }); }); }));
+}).then(function (arrs) {
+  LIST = [].concat.apply([], arrs); exCol = COL.length ? COL[0].id : ""; return loadAll();
 }).then(render, function () {
   main.innerHTML = '<div class="pad"><h2>Không tải được nội dung</h2><p class="muted">Hãy mở trang qua web (GitHub Pages hoặc máy chủ cục bộ) – trình duyệt thường chặn đọc file JSON khi mở trực tiếp từ ổ đĩa (file://).</p></div>';
 });

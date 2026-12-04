@@ -1,0 +1,193 @@
+{
+  "id": "mat-03-loctite",
+  "title": "Loctite – Keo dán và khóa ren",
+  "edition": "Vật tư tiêu hao · Chất kết dính",
+  "icon": "🧪",
+  "flow": [
+    "Chọn keo",
+    "Làm sạch",
+    "Bôi",
+    "Đóng rắn",
+    "Kiểm tra"
+  ],
+  "basics": [
+    {
+      "heading": "Loctite là gì?",
+      "body": "Loctite là thương hiệu chất kết dính và làm kín của **Henkel**. Trong sản xuất cơ khí – điện, thường gặp: **khóa ren (threadlocker)** chống lỏng vít, **chất giữ trục (retaining compound)** cố định vòng bi và bạc, **keo dán tức thì (cyanoacrylate)**, **keo làm kín mặt bích (flange sealant / gasket maker)** và nhiều loại khác.\nĐây là **vật tư tiêu hao**: dùng sai loại hoặc sai cách là nguyên nhân lỗi lỏng vít, rò rỉ phổ biến.",
+      "example": "Vít nắp hộp số được bôi khóa ren để không bị lỏng do rung khi dụng cụ làm việc."
+    },
+    {
+      "heading": "Khóa ren theo màu",
+      "body": "Màu là gợi ý phổ biến về **cường độ** (kiểm tra tài liệu kỹ thuật TDS để chắc chắn):\n- **Tím** – cường độ thấp, dùng cho vít nhỏ, dễ tháo.\n- **Xanh dương** – cường độ trung bình, tháo được bằng dụng cụ thông thường.\n- **Đỏ** – cường độ cao, lắp cố định; thường cần gia nhiệt để tháo.\n- **Xanh lá** – dạng thâm nhập, bôi **sau khi đã lắp** (thấm vào ren).\nChọn theo mức khóa, khả năng tháo lắp bảo trì và vật liệu.",
+      "example": "Vít bảo trì thường tháo ra sửa chọn xanh dương; vít cố định vĩnh viễn trong cụm chịu rung mạnh chọn đỏ."
+    },
+    {
+      "heading": "Cơ chế đóng rắn kỵ khí",
+      "body": "Khóa ren và chất giữ trục thuộc nhóm **kỵ khí (anaerobic)**: chất lỏng đóng rắn khi **không có oxy** (bị kẹp giữa hai bề mặt) và **có ion kim loại**. Bề mặt kém hoạt tính (thép không gỉ, nhôm anod hóa, mạ) đóng rắn chậm, cần **chất kích hoạt (activator)**. Có **thời gian định vị** (đủ giữ chi tiết) và **thời gian đóng rắn hoàn toàn** (thường khoảng 24 giờ ở nhiệt độ phòng, tùy TDS). Nhiệt độ thấp làm chậm quá trình.",
+      "example": "Siết vít thép không gỉ với khóa ren không dùng activator: sau 24 giờ vẫn còn mềm, mô-men tháo thấp."
+    },
+    {
+      "heading": "Keo dán tức thì (cyanoacrylate)",
+      "body": "Đóng rắn nhờ **hơi ẩm trên bề mặt**, bám nhanh nhiều vật liệu (nhựa, cao su, kim loại). Lưu ý: độ ẩm quá cao hoặc quá thấp ảnh hưởng tốc độ; hơi keo có thể gây **trắng mờ (blooming)** quanh mối dán; một số nhựa dễ nứt do ứng suất khi tiếp xúc hóa chất. Cần thử tương thích với vật liệu thật.",
+      "example": "Dán vòng đệm cao su vào vỏ nhựa: thử trước với vật liệu thật vì có nhựa bị nứt sau vài ngày."
+    },
+    {
+      "heading": "Quản lý và kiểm soát trong nhà máy",
+      "body": "- **Bảo quản** đúng điều kiện TDS (thường nơi mát, tránh nắng); chai kỵ khí giữ khoảng trống không khí, không đổ keo thừa ngược lại chai.\n- **FIFO và hạn sử dụng**; ghi **lô keo** vào hồ sơ truy xuất.\n- **Làm sạch** bề mặt (dầu mỡ làm giảm bám dính; dùng dung môi được phép).\n- **Liều lượng** đủ và đúng vị trí (không tràn vào chỗ kín hoặc khớp chuyển động); ưu tiên thiết bị bôi định lượng.\n- **Thời gian chờ** đóng rắn trước khi thử mô-men / vận hành.\n- Kiểm tra bằng **mô-men tháo (break-away / prevailing torque)** theo mẫu.\nĐưa các điều này vào PFMEA, Control Plan và WI.",
+      "example": "Thiếu keo ở một vít do tay bôi: PFMEA ghi nguyên nhân, kiểm soát bằng bôi tự động và kiểm tra bằng camera hoặc mô-men tháo mẫu."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Loctite là thương hiệu của công ty nào?",
+      "options": [
+        "Bosch",
+        "3M",
+        "Henkel",
+        "Toyota"
+      ],
+      "answer": 2,
+      "explain": "Loctite thuộc Henkel."
+    },
+    {
+      "q": "Khóa ren màu xanh dương thường có cường độ nào?",
+      "options": [
+        "Rất thấp",
+        "Cao, cần gia nhiệt mới tháo",
+        "Không khóa được",
+        "Trung bình, tháo được bằng dụng cụ thông thường"
+      ],
+      "answer": 3,
+      "explain": "Xanh dương: cường độ trung bình (kiểm tra TDS)."
+    },
+    {
+      "q": "Khóa ren màu đỏ thường dùng khi nào?",
+      "options": [
+        "Lắp cố định, cần cường độ cao",
+        "Vít nhỏ cần tháo thường xuyên",
+        "Làm sạch bề mặt",
+        "Làm kín mặt bích"
+      ],
+      "answer": 0,
+      "explain": "Đỏ: cường độ cao, thường cần gia nhiệt để tháo."
+    },
+    {
+      "q": "Khóa ren dạng thâm nhập (xanh lá) bôi vào thời điểm nào?",
+      "options": [
+        "Trước khi siết",
+        "Sau khi đã lắp",
+        "Sau 24 giờ",
+        "Khi sản phẩm đã đóng gói"
+      ],
+      "answer": 1,
+      "explain": "Loại thâm nhập thấm vào ren đã lắp."
+    },
+    {
+      "q": "Chất kỵ khí đóng rắn khi nào?",
+      "options": [
+        "Khi có nhiều oxy",
+        "Khi có nước",
+        "Khi thiếu oxy và có ion kim loại",
+        "Khi nhiệt độ trên 200 °C"
+      ],
+      "answer": 2,
+      "explain": "Bị kẹp giữa các bề mặt kim loại thì đóng rắn."
+    },
+    {
+      "q": "Khi bề mặt khó đóng rắn (thép không gỉ, nhôm anod), nên làm gì?",
+      "options": [
+        "Bôi nhiều keo hơn gấp 5 lần",
+        "Bỏ qua",
+        "Tăng lực siết quá mức",
+        "Dùng chất kích hoạt (activator) theo TDS"
+      ],
+      "answer": 3,
+      "explain": "Activator giúp đóng rắn trên bề mặt kém hoạt tính."
+    },
+    {
+      "q": "Điều nào ĐÚNG khi quản lý keo trong nhà máy?",
+      "options": [
+        "Ghi lô keo và dùng theo FIFO, trong hạn sử dụng",
+        "Đổ keo thừa ngược lại chai",
+        "Để keo dưới nắng cho khô",
+        "Dùng keo hết hạn nếu còn đẹp"
+      ],
+      "answer": 0,
+      "explain": "Truy xuất lô và kiểm soát hạn dùng là kiểm soát cơ bản."
+    },
+    {
+      "q": "Cách kiểm tra hiệu quả khóa ren trong sản xuất?",
+      "options": [
+        "Nhìn bằng mắt màu keo",
+        "Đo mô-men tháo (break-away) trên mẫu theo kế hoạch",
+        "Hỏi công nhân",
+        "Chỉ kiểm khi khách khiếu nại"
+      ],
+      "answer": 1,
+      "explain": "Thử mô-men tháo cho biết khóa ren đã đạt chưa."
+    }
+  ],
+  "advanced": [
+    {
+      "heading": "Chọn keo theo vật liệu và môi trường",
+      "body": "Vật liệu nhựa, cao su, bề mặt bị mạ, nhiệt độ làm việc, dầu mỡ, độ rung… đều ảnh hưởng chọn loại. Dùng TDS và thử nghiệm trên chi tiết thực trước khi chốt trong tài liệu thiết kế."
+    },
+    {
+      "heading": "An toàn và sức khỏe",
+      "body": "Đọc SDS: một số loại gây kích ứng da, mắt; cần găng tay, thông gió và quy định xử lý chất thải. Keo tức thì dán da nhanh nên cần hướng dẫn xử lý sự cố."
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Threadlocker",
+      "vi": "Keo khóa ren",
+      "def": "Chất chống lỏng cho mối ghép ren."
+    },
+    {
+      "en": "Retaining compound",
+      "vi": "Keo giữ trục",
+      "def": "Chất cố định chi tiết hình trụ như vòng bi, bạc."
+    },
+    {
+      "en": "Anaerobic",
+      "vi": "Kỵ khí",
+      "def": "Loại keo đóng rắn khi không có oxy và có ion kim loại."
+    },
+    {
+      "en": "Cyanoacrylate",
+      "vi": "Keo dán tức thì",
+      "def": "Keo đóng rắn nhờ hơi ẩm bề mặt."
+    },
+    {
+      "en": "Activator",
+      "vi": "Chất kích hoạt",
+      "def": "Hóa chất giúp keo kỵ khí đóng rắn trên bề mặt khó."
+    },
+    {
+      "en": "TDS / SDS",
+      "vi": "Bảng dữ liệu kỹ thuật / an toàn",
+      "def": "Tài liệu của nhà sản xuất về tính năng và an toàn."
+    },
+    {
+      "en": "Break-away torque",
+      "vi": "Mô-men tháo ban đầu",
+      "def": "Mô-men cần để bắt đầu tháo mối ghép đã dán."
+    },
+    {
+      "en": "Prevailing torque",
+      "vi": "Mô-men duy trì",
+      "def": "Mô-men cần để tiếp tục xoay mối ghép sau khi bắt đầu tháo."
+    },
+    {
+      "en": "Flange sealant",
+      "vi": "Keo làm kín mặt bích",
+      "def": "Chất làm kín thay cho gioăng giữa hai mặt bích."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Henkel Adhesives – Loctite",
+      "url": "https://www.henkel-adhesives.com/"
+    }
+  ]
+}
