@@ -19,7 +19,37 @@
     {
       "heading": "Khóa ren theo màu",
       "body": "Màu là gợi ý phổ biến về **cường độ** (kiểm tra tài liệu kỹ thuật TDS để chắc chắn):\n- **Tím** – cường độ thấp, dùng cho vít nhỏ, dễ tháo.\n- **Xanh dương** – cường độ trung bình, tháo được bằng dụng cụ thông thường.\n- **Đỏ** – cường độ cao, lắp cố định; thường cần gia nhiệt để tháo.\n- **Xanh lá** – dạng thâm nhập, bôi **sau khi đã lắp** (thấm vào ren).\nChọn theo mức khóa, khả năng tháo lắp bảo trì và vật liệu.",
-      "example": "Vít bảo trì thường tháo ra sửa chọn xanh dương; vít cố định vĩnh viễn trong cụm chịu rung mạnh chọn đỏ."
+      "example": "Vít bảo trì thường tháo ra sửa chọn xanh dương; vít cố định vĩnh viễn trong cụm chịu rung mạnh chọn đỏ.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "●",
+            "t": "Tím",
+            "d": "Thấp – vít nhỏ, dễ tháo",
+            "c": "#7c3aed"
+          },
+          {
+            "k": "●",
+            "t": "Xanh dương",
+            "d": "Trung bình – tháo bằng dụng cụ",
+            "c": "#2563eb"
+          },
+          {
+            "k": "●",
+            "t": "Đỏ",
+            "d": "Cao – lắp cố định",
+            "c": "#dc2626"
+          },
+          {
+            "k": "●",
+            "t": "Xanh lá",
+            "d": "Thâm nhập – bôi sau khi lắp",
+            "c": "#16a34a"
+          }
+        ],
+        "cols": 4
+      }
     },
     {
       "heading": "Cơ chế đóng rắn kỵ khí",
@@ -188,6 +218,20 @@
     {
       "title": "Henkel Adhesives – Loctite",
       "url": "https://www.henkel-adhesives.com/"
+    }
+  ],
+  "facts": [
+    {
+      "n": "4",
+      "l": "màu khóa ren phổ biến"
+    },
+    {
+      "n": "0 O₂",
+      "l": "kỵ khí: đóng rắn khi thiếu oxy + có ion kim loại"
+    },
+    {
+      "n": "24 h",
+      "l": "đóng rắn hoàn toàn (tùy TDS)"
     }
   ]
 }

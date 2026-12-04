@@ -19,7 +19,29 @@
     {
       "heading": "Ba yếu tố",
       "body": "1) **Takt time** – nhịp yêu cầu.\n2) **Trình tự công việc (work sequence)** – thứ tự thao tác người vận hành thực hiện.\n3) **Standard WIP** – lượng bán thành phẩm tối thiểu cần giữ trong quá trình để vận hành trôi chảy.\nThiếu một trong ba thì chuẩn chưa đầy đủ.",
-      "example": "Standard WIP giữa hai trạm là 2 sản phẩm: nhiều hơn thì dồn tồn, ít hơn thì trạm sau chờ."
+      "example": "Standard WIP giữa hai trạm là 2 sản phẩm: nhiều hơn thì dồn tồn, ít hơn thì trạm sau chờ.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "⏱",
+            "t": "Takt time",
+            "d": "Nhịp yêu cầu"
+          },
+          {
+            "k": "➜",
+            "t": "Trình tự",
+            "d": "Thứ tự thao tác",
+            "tone": "ok"
+          },
+          {
+            "k": "▢",
+            "t": "Standard WIP",
+            "d": "Lượng bán thành phẩm chuẩn"
+          }
+        ],
+        "cols": 3
+      }
     },
     {
       "heading": "Các biểu mẫu thường dùng",
@@ -183,6 +205,20 @@
     {
       "title": "Lean Enterprise Institute – Lean Lexicon",
       "url": "https://www.lean.org/lexicon-terms/"
+    }
+  ],
+  "facts": [
+    {
+      "n": "3",
+      "l": "yếu tố: takt · trình tự · standard WIP"
+    },
+    {
+      "n": "SDCA",
+      "l": "duy trì chuẩn"
+    },
+    {
+      "n": "PDCA",
+      "l": "cải tiến chuẩn"
     }
   ]
 }

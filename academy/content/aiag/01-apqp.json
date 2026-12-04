@@ -19,7 +19,38 @@
     {
       "heading": "5 giai đoạn của APQP (bản 3rd Edition)",
       "body": "1. **Plan and Define Program** – Hoạch định và xác định chương trình: thu thập tiếng nói khách hàng, mục tiêu, yêu cầu; bản 3rd Edition nhấn mạnh ngay từ giai đoạn này: hoạch định năng lực (capacity planning), quản lý thay đổi (change management), chỉ số theo dõi chương trình (program metrics) và đánh giá rủi ro kèm kế hoạch giảm thiểu (risk assessment & mitigation plan).\n2. **Product Design and Development** – Thiết kế và phát triển sản phẩm: thiết kế, DFMEA, prototype, đặc tính đặc biệt.\n3. **Process Design and Development** – Thiết kế và phát triển quá trình: sơ đồ quá trình, PFMEA, Control Plan sơ bộ, kế hoạch hệ đo.\n4. **Product and Process Validation** – Xác nhận sản phẩm và quá trình: chạy thử sản xuất, MSA, năng lực quá trình, PPAP.\n5. **Feedback, Assessment and Corrective Action** – Phản hồi, đánh giá, hành động khắc phục: sản xuất hàng loạt, giảm biến động, rút kinh nghiệm.\nLưu ý: APQP 3rd Edition (phát hành 2024) tách Control Plan thành manual riêng. Tên gọi và cách đánh số các giai đoạn nên được đối chiếu với manual AIAG bản hiện hành.",
-      "example": "Với motor cho dụng cụ cầm tay: giai đoạn 2 thiết kế cuộn dây và vỏ; giai đoạn 3 thiết kế line quấn dây và trạm test; giai đoạn 4 chạy thử và nộp PPAP; giai đoạn 5 theo dõi tỉ lệ lỗi sau SOP."
+      "example": "Với motor cho dụng cụ cầm tay: giai đoạn 2 thiết kế cuộn dây và vỏ; giai đoạn 3 thiết kế line quấn dây và trạm test; giai đoạn 4 chạy thử và nộp PPAP; giai đoạn 5 theo dõi tỉ lệ lỗi sau SOP.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "1",
+            "t": "Plan & Define Program",
+            "d": "Mục tiêu, năng lực, rủi ro"
+          },
+          {
+            "k": "2",
+            "t": "Product Design & Dev.",
+            "d": "DFMEA, prototype"
+          },
+          {
+            "k": "3",
+            "t": "Process Design & Dev.",
+            "d": "PFMEA, Control Plan sơ bộ"
+          },
+          {
+            "k": "4",
+            "t": "Product & Process Validation",
+            "d": "MSA, năng lực, PPAP"
+          },
+          {
+            "k": "5",
+            "t": "Feedback & Corrective Action",
+            "d": "SOP, giảm biến động"
+          }
+        ],
+        "cols": 5
+      }
     },
     {
       "heading": "Phase gate – cổng chuyển giai đoạn",
@@ -200,6 +231,16 @@
     {
       "title": "IATF – International Automotive Task Force",
       "url": "https://www.iatfglobaloversight.org/"
+    }
+  ],
+  "facts": [
+    {
+      "n": "5",
+      "l": "giai đoạn APQP 3rd Edition"
+    },
+    {
+      "n": "2024",
+      "l": "năm phát hành, Control Plan tách thành manual riêng"
     }
   ]
 }

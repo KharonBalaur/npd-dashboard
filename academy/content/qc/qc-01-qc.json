@@ -13,12 +13,66 @@
     {
       "heading": "QC là gì? QA khác QC ở đâu?",
       "body": "**QC (Quality Control)** là các hoạt động đo, kiểm tra, thử nghiệm để **phát hiện** sản phẩm hoặc quá trình không đạt yêu cầu rồi xử lý. **QA (Quality Assurance)** là các hoạt động **phòng ngừa**: xây dựng quy trình, đào tạo, đánh giá hệ thống để lỗi không xảy ra ngay từ đầu.\nCả hai nằm trong quản lý chất lượng; QC trả lời \"hàng này đạt chưa?\", QA trả lời \"hệ thống của ta có tạo ra hàng đạt một cách ổn định không?\".",
-      "example": "Kỹ thuật viên đo kích thước trục motor và loại sản phẩm ngoài dung sai = QC. Soạn hướng dẫn thao tác, đào tạo, đánh giá chuyền theo lịch = QA."
+      "example": "Kỹ thuật viên đo kích thước trục motor và loại sản phẩm ngoài dung sai = QC. Soạn hướng dẫn thao tác, đào tạo, đánh giá chuyền theo lịch = QA.",
+      "visual": {
+        "type": "compare",
+        "cols": [
+          {
+            "h": "QA – Phòng ngừa",
+            "sub": "Làm đúng ngay từ đầu",
+            "tone": "ok",
+            "items": [
+              "Quy trình, hướng dẫn",
+              "Đào tạo",
+              "Đánh giá hệ thống",
+              "FMEA, bảo trì"
+            ]
+          },
+          {
+            "h": "QC – Phát hiện",
+            "sub": "Kiểm tra và xử lý",
+            "tone": "warn",
+            "items": [
+              "Đo, kiểm, thử",
+              "Loại hàng không đạt",
+              "Cách ly và báo cáo",
+              "Theo dõi xu hướng"
+            ]
+          }
+        ]
+      }
     },
     {
       "heading": "Các điểm kiểm tra trong nhà máy",
       "body": "- **IQC** (Incoming QC): kiểm vật tư, linh kiện khi nhập.\n- **IPQC / PQC** (In-Process QC): kiểm trên chuyền, thường theo Control Plan.\n- **FQC** (Final QC): kiểm thành phẩm cuối chuyền.\n- **OQC** (Outgoing QC): kiểm lô trước khi xuất hàng, thường theo mẫu lấy ngẫu nhiên (xem module AQL).\nKiểm càng sớm thì chi phí sửa càng thấp; nhưng mỗi điểm kiểm đều phải có tiêu chuẩn, dụng cụ đo đã hiệu chuẩn và người được đào tạo.",
-      "example": "Cell pin sai điện áp phát hiện ở IQC chỉ tốn một lần trả hàng; nếu phát hiện ở OQC thì cả pack đã lắp xong phải tháo."
+      "example": "Cell pin sai điện áp phát hiện ở IQC chỉ tốn một lần trả hàng; nếu phát hiện ở OQC thì cả pack đã lắp xong phải tháo.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "IQC",
+            "t": "Đầu vào",
+            "d": "Vật tư, linh kiện nhập"
+          },
+          {
+            "k": "IPQC",
+            "t": "Trên chuyền",
+            "d": "Theo Control Plan"
+          },
+          {
+            "k": "FQC",
+            "t": "Cuối chuyền",
+            "d": "Thành phẩm"
+          },
+          {
+            "k": "OQC",
+            "t": "Xuất hàng",
+            "d": "Lấy mẫu theo AQL",
+            "tone": "ok"
+          }
+        ],
+        "cols": 4
+      }
     },
     {
       "heading": "Phân loại lỗi: Critical – Major – Minor",
@@ -187,6 +241,20 @@
     {
       "title": "ASQ – Quality Resources",
       "url": "https://asq.org/quality-resources"
+    }
+  ],
+  "facts": [
+    {
+      "n": "4",
+      "l": "điểm kiểm: IQC · IPQC · FQC · OQC"
+    },
+    {
+      "n": "3",
+      "l": "loại lỗi: Critical · Major · Minor"
+    },
+    {
+      "n": "4",
+      "l": "nhóm chi phí chất lượng"
     }
   ]
 }

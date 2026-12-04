@@ -17,7 +17,55 @@
     {
       "heading": "Lãng phí (Muda) là gì?",
       "body": "Lãng phí là mọi hoạt động tiêu tốn thời gian, tiền hoặc sức lực **mà khách hàng không sẵn sàng trả tiền**. Có hai loại: lãng phí **cần thiết tạm thời** (ví dụ kiểm tra theo quy định) và lãng phí **thuần túy** (loại bỏ ngay). Bảy lãng phí gốc của Toyota được bổ sung loại thứ tám: **tài năng không được sử dụng**, tạo thành 8 Wastes, hay được nhớ bằng từ **DOWNTIME**.",
-      "example": "Công nhân đi lấy linh kiện cách 10 m mỗi chu kỳ: đó là chuyển động thừa chứ không phải giá trị."
+      "example": "Công nhân đi lấy linh kiện cách 10 m mỗi chu kỳ: đó là chuyển động thừa chứ không phải giá trị.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "D",
+            "t": "Defects",
+            "d": "Lỗi, làm lại",
+            "tone": "bad"
+          },
+          {
+            "k": "O",
+            "t": "Overproduction",
+            "d": "Sản xuất dư",
+            "tone": "bad"
+          },
+          {
+            "k": "W",
+            "t": "Waiting",
+            "d": "Chờ đợi"
+          },
+          {
+            "k": "N",
+            "t": "Non-utilized talent",
+            "d": "Không dùng hết năng lực"
+          },
+          {
+            "k": "T",
+            "t": "Transportation",
+            "d": "Vận chuyển thừa"
+          },
+          {
+            "k": "I",
+            "t": "Inventory",
+            "d": "Tồn kho"
+          },
+          {
+            "k": "M",
+            "t": "Motion",
+            "d": "Chuyển động thừa"
+          },
+          {
+            "k": "E",
+            "t": "Extra-processing",
+            "d": "Xử lý thừa"
+          }
+        ],
+        "cols": 4
+      }
     },
     {
       "heading": "DOWNTIME (1): Defects, Overproduction, Waiting, Non-utilized talent",
@@ -191,6 +239,16 @@
     {
       "title": "Lean Enterprise Institute – Lean Lexicon",
       "url": "https://www.lean.org/lexicon-terms/"
+    }
+  ],
+  "facts": [
+    {
+      "n": "8",
+      "l": "loại lãng phí – nhớ bằng DOWNTIME"
+    },
+    {
+      "n": "#1",
+      "l": "sản xuất dư – “mẹ” của các lãng phí khác"
     }
   ]
 }

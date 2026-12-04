@@ -23,7 +23,40 @@
     {
       "heading": "Hiệu suất cân bằng",
       "body": "**Hiệu suất cân bằng = Tổng thời gian công việc ÷ (số trạm × thời gian trạm lớn nhất) × 100%**. Phần còn lại là **tổn thất cân bằng**.\nVí dụ: 5 trạm với 50, 58, 45, 60, 52 giây; tổng 265, trạm lớn nhất 60. Hiệu suất = 265 ÷ (5 × 60) = 265 ÷ 300 ≈ **88,3%**; tổn thất ≈ 11,7%.",
-      "example": "Muốn nâng hiệu suất: chuyển bớt việc từ trạm 60 giây sang trạm 45 giây."
+      "example": "Muốn nâng hiệu suất: chuyển bớt việc từ trạm 60 giây sang trạm 45 giây.",
+      "visual": {
+        "type": "bars",
+        "title": "Thời gian từng trạm (s) so với takt",
+        "unit": "s",
+        "items": [
+          {
+            "l": "T1",
+            "v": 50
+          },
+          {
+            "l": "T2",
+            "v": 58
+          },
+          {
+            "l": "T3",
+            "v": 45
+          },
+          {
+            "l": "T4",
+            "v": 60,
+            "hl": true
+          },
+          {
+            "l": "T5",
+            "v": 52
+          }
+        ],
+        "line": {
+          "v": 60,
+          "l": "Takt 60 s"
+        },
+        "note": "Hiệu suất = 265 ÷ (5 × 60) = **88,3%**."
+      }
     },
     {
       "heading": "Các bước thực hiện",
@@ -182,6 +215,16 @@
     {
       "title": "Lean Enterprise Institute – Lean Lexicon",
       "url": "https://www.lean.org/lexicon-terms/"
+    }
+  ],
+  "facts": [
+    {
+      "n": "4",
+      "l": "trạm tối thiểu: 240 s ÷ takt 60 s"
+    },
+    {
+      "n": "88,3%",
+      "l": "hiệu suất cân bằng của ví dụ 5 trạm"
     }
   ]
 }

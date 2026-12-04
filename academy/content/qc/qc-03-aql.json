@@ -18,12 +18,80 @@
     {
       "heading": "Cách tra bảng: 4 bước",
       "body": "1) Xác định **cỡ lô**. 2) Chọn **mức kiểm**: tổng quát I, II (mặc định), III hoặc đặc biệt S-1…S-4. 3) Từ cỡ lô và mức kiểm lấy **chữ mã cỡ mẫu**. 4) Với chữ mã và AQL, đọc **n, Ac, Re** trong bảng đơn, chế độ thường (normal).\nVới mức tổng quát II, một số mốc: lô 281–500 → mã H (n = 50); 501–1.200 → J (n = 80); 1.201–3.200 → K (n = 125); 3.201–10.000 → L (n = 200).",
-      "example": "Lô 1.500 cái, mức II → mã K → n = 125."
+      "example": "Lô 1.500 cái, mức II → mã K → n = 125.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "1",
+            "t": "Cỡ lô",
+            "d": "Số sản phẩm trong lô"
+          },
+          {
+            "k": "2",
+            "t": "Mức kiểm",
+            "d": "I · II · III · S-1…4"
+          },
+          {
+            "k": "3",
+            "t": "Chữ mã",
+            "d": "Tra bảng → H, J, K, L…"
+          },
+          {
+            "k": "4",
+            "t": "n · Ac · Re",
+            "d": "Đọc theo AQL",
+            "tone": "ok"
+          }
+        ],
+        "cols": 4
+      }
     },
     {
       "heading": "Ví dụ tính đầy đủ",
       "body": "Lô 1.500 cái, mức II, mã K (n = 125). Với AQL 2.5 bảng cho Ac = 7, Re = 8: lấy 125 cái, có ≤ 7 lỗi thì nhận lô, ≥ 8 thì loại. Với AQL 1.0 ở mã K: Ac = 3, Re = 4.\nVới lô 600 cái (mã J, n = 80) và AQL 1.0: Ac = 2, Re = 3.\nLuôn đối chiếu lại bảng chính thức vì đây chỉ là ví dụ minh họa.",
-      "example": "Lô 600, AQL 1.0: lấy 80 cái; gặp 2 cái lỗi vẫn nhận, gặp 3 cái thì loại."
+      "example": "Lô 600, AQL 1.0: lấy 80 cái; gặp 2 cái lỗi vẫn nhận, gặp 3 cái thì loại.",
+      "visual": {
+        "type": "table",
+        "head": [
+          "Chữ mã",
+          "Cỡ lô (mức II)",
+          "n",
+          "AQL 1.0 Ac/Re",
+          "AQL 2.5 Ac/Re"
+        ],
+        "rows": [
+          [
+            "H",
+            "281–500",
+            "50",
+            "1 / 2",
+            "3 / 4"
+          ],
+          [
+            "J",
+            "501–1.200",
+            "80",
+            "2 / 3",
+            "5 / 6"
+          ],
+          [
+            "K",
+            "1.201–3.200",
+            "125",
+            "3 / 4",
+            "7 / 8"
+          ],
+          [
+            "L",
+            "3.201–10.000",
+            "200",
+            "5 / 6",
+            "10 / 11"
+          ]
+        ],
+        "hl": 2
+      }
     },
     {
       "heading": "Chuyển đổi mức kiểm: thường – ngặt – giảm",
@@ -181,6 +249,20 @@
     {
       "title": "ISO – tìm tiêu chuẩn ISO 2859-1",
       "url": "https://www.iso.org/standards.html"
+    }
+  ],
+  "facts": [
+    {
+      "n": "125",
+      "l": "cỡ mẫu cho lô 1.500 (mã K, mức II)"
+    },
+    {
+      "n": "7 / 8",
+      "l": "Ac / Re ở AQL 2.5, mã K"
+    },
+    {
+      "n": "2 / 5",
+      "l": "chuyển sang kiểm ngặt: 2 lô bị loại trong 5 lô"
     }
   ]
 }

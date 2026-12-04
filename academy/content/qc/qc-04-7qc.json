@@ -13,7 +13,51 @@
     {
       "heading": "Bảy công cụ và khi nào dùng",
       "body": "Bộ 7 QC tools do Kaoru Ishikawa phổ biến, dùng dữ liệu để giải quyết phần lớn vấn đề chất lượng ở hiện trường: **check sheet, stratification (phân tầng), Pareto, histogram, cause-and-effect (fishbone), scatter diagram, control chart**. Một số tài liệu thay phân tầng bằng lưu đồ (flowchart).\nTrình tự thường dùng: thu thập → phân loại → tìm nguyên nhân → kiểm soát để không tái diễn.",
-      "example": "Lỗi bình xịt tăng: check sheet ghi lỗi → Pareto chọn lỗi lớn nhất → fishbone tìm nguyên nhân → control chart theo dõi sau khi sửa."
+      "example": "Lỗi bình xịt tăng: check sheet ghi lỗi → Pareto chọn lỗi lớn nhất → fishbone tìm nguyên nhân → control chart theo dõi sau khi sửa.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "1",
+            "t": "Check sheet",
+            "d": "Thu thập"
+          },
+          {
+            "k": "2",
+            "t": "Stratification",
+            "d": "Phân tầng"
+          },
+          {
+            "k": "3",
+            "t": "Pareto",
+            "d": "Chọn ưu tiên",
+            "tone": "ok"
+          },
+          {
+            "k": "4",
+            "t": "Histogram",
+            "d": "Hình dạng phân bố"
+          },
+          {
+            "k": "5",
+            "t": "Fishbone",
+            "d": "Tìm nguyên nhân",
+            "tone": "warn"
+          },
+          {
+            "k": "6",
+            "t": "Scatter",
+            "d": "Tương quan"
+          },
+          {
+            "k": "7",
+            "t": "Control chart",
+            "d": "Theo dõi theo thời gian",
+            "tone": "info"
+          }
+        ],
+        "cols": 4
+      }
     },
     {
       "heading": "Check sheet và stratification",
@@ -23,7 +67,37 @@
     {
       "heading": "Pareto",
       "body": "Biểu đồ cột sắp xếp **giảm dần** theo số lỗi (hoặc chi phí) cùng đường tích lũy %. Nguyên lý 80/20: một vài nguyên nhân \"thiểu số quan trọng\" gây ra phần lớn vấn đề. Ưu tiên giải quyết cột cao nhất trước.\nGợi ý: nếu mục \"Khác\" quá lớn, hãy chia nhỏ để thấy chi tiết.",
-      "example": "Lỗi rò (45%), xước (25%), lệch nhãn (12%)… giải quyết rò và xước đã xử lý khoảng 70% lỗi."
+      "example": "Lỗi rò (45%), xước (25%), lệch nhãn (12%)… giải quyết rò và xước đã xử lý khoảng 70% lỗi.",
+      "visual": {
+        "type": "bars",
+        "title": "Ví dụ lỗi bình xịt (số lượng)",
+        "unit": "",
+        "items": [
+          {
+            "l": "Rò",
+            "v": 45,
+            "hl": true
+          },
+          {
+            "l": "Xước",
+            "v": 25,
+            "hl": true
+          },
+          {
+            "l": "Lệch nhãn",
+            "v": 12
+          },
+          {
+            "l": "Nứt",
+            "v": 8
+          },
+          {
+            "l": "Khác",
+            "v": 10
+          }
+        ],
+        "note": "Hai cột đầu chiếm **70%** lỗi → xử lý trước."
+      }
     },
     {
       "heading": "Histogram và scatter diagram",
@@ -187,6 +261,20 @@
     {
       "title": "ASQ – Quality Resources",
       "url": "https://asq.org/quality-resources"
+    }
+  ],
+  "facts": [
+    {
+      "n": "7",
+      "l": "công cụ của Ishikawa"
+    },
+    {
+      "n": "80/20",
+      "l": "nguyên lý Pareto"
+    },
+    {
+      "n": "6M",
+      "l": "khung nguyên nhân của fishbone"
     }
   ]
 }

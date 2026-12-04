@@ -14,7 +14,40 @@
     {
       "heading": "5S là gì và để làm gì?",
       "body": "5S là phương pháp tổ chức nơi làm việc xuất phát từ Nhật Bản gồm 5 bước: **Seiri (Sort – sàng lọc), Seiton (Set in order – sắp xếp), Seiso (Shine – làm sạch), Seiketsu (Standardize – tiêu chuẩn hóa), Shitsuke (Sustain – duy trì kỷ luật)**.\nMục tiêu: nơi làm việc an toàn, gọn gàng, dễ thấy bất thường, giảm thời gian tìm kiếm và lỗi; đây là nền tảng cho quản lý trực quan và Lean.",
-      "example": "Trước 5S: tìm tuốc nơ vít mất 2 phút mỗi lần. Sau 5S: bảng bóng (shadow board) cho thấy ngay dụng cụ nào thiếu."
+      "example": "Trước 5S: tìm tuốc nơ vít mất 2 phút mỗi lần. Sau 5S: bảng bóng (shadow board) cho thấy ngay dụng cụ nào thiếu.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "1S",
+            "t": "Seiri",
+            "d": "Sàng lọc"
+          },
+          {
+            "k": "2S",
+            "t": "Seiton",
+            "d": "Sắp xếp"
+          },
+          {
+            "k": "3S",
+            "t": "Seiso",
+            "d": "Sạch sẽ",
+            "tone": "ok"
+          },
+          {
+            "k": "4S",
+            "t": "Seiketsu",
+            "d": "Tiêu chuẩn hóa"
+          },
+          {
+            "k": "5S",
+            "t": "Shitsuke",
+            "d": "Duy trì kỷ luật",
+            "tone": "warn"
+          }
+        ],
+        "cols": 5
+      }
     },
     {
       "heading": "S1 Sort và S2 Set in order",
@@ -183,6 +216,16 @@
     {
       "title": "ASQ – Lean",
       "url": "https://asq.org/quality-resources/lean"
+    }
+  ],
+  "facts": [
+    {
+      "n": "5",
+      "l": "bước: Sort → Sustain"
+    },
+    {
+      "n": "3",
+      "l": "yếu tố sắp xếp: vị trí · tên · số lượng"
     }
   ]
 }

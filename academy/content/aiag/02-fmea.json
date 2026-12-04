@@ -31,7 +31,31 @@
     {
       "heading": "Severity – Occurrence – Detection",
       "body": "Mỗi chuỗi hỏng được chấm 3 thang 1–10:\n- **Severity (S)** – độ nghiêm trọng của **ảnh hưởng**. Chỉ phụ thuộc ảnh hưởng, không giảm được bằng kiểm soát quá trình; muốn giảm S phải đổi thiết kế.\n- **Occurrence (O)** – khả năng **nguyên nhân** xảy ra, xét theo các biện pháp phòng ngừa hiện có.\n- **Detection (D)** – khả năng các biện pháp **phát hiện** hiện có bắt được nguyên nhân / dạng hỏng trước khi sản phẩm đến khách hàng.\nĐiểm cao = tồi hơn ở cả ba thang (D=10 nghĩa là gần như không phát hiện được).",
-      "example": "\"Gioăng bị cắt\": S=7 (rò, hỏng sản phẩm), O=4 (có jig dẫn hướng), D=3 (test rò 100% cuối chuyền)."
+      "example": "\"Gioăng bị cắt\": S=7 (rò, hỏng sản phẩm), O=4 (có jig dẫn hướng), D=3 (test rò 100% cuối chuyền).",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "S",
+            "t": "Severity",
+            "d": "Nghiêm trọng của ảnh hưởng",
+            "tone": "bad"
+          },
+          {
+            "k": "O",
+            "t": "Occurrence",
+            "d": "Khả năng nguyên nhân xảy ra",
+            "tone": "warn"
+          },
+          {
+            "k": "D",
+            "t": "Detection",
+            "d": "Khả năng phát hiện kịp",
+            "tone": "info"
+          }
+        ],
+        "cols": 3
+      }
     },
     {
       "heading": "Action Priority (AP) thay cho RPN",
@@ -386,6 +410,20 @@
     {
       "title": "VDA QMC – Quality Management Center",
       "url": "https://vda-qmc.de/en/"
+    }
+  ],
+  "facts": [
+    {
+      "n": "7",
+      "l": "bước phương pháp AIAG-VDA 2019"
+    },
+    {
+      "n": "S·O·D",
+      "l": "chấm điểm 1–10 → Action Priority"
+    },
+    {
+      "n": "H · M · L",
+      "l": "AP thay RPN"
     }
   ]
 }

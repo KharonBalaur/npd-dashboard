@@ -34,7 +34,31 @@
     {
       "heading": "Tiêu chí chấp nhận: %GR&R và ndc",
       "body": "Quy tắc phổ biến theo MSA:\n- **%GR&R < 10%**: hệ đo chấp nhận được.\n- **10% – 30%**: có thể chấp nhận có điều kiện, tùy tầm quan trọng của ứng dụng, chi phí cải tiến, và thỏa thuận với khách hàng.\n- **> 30%**: không chấp nhận; cần cải tiến hệ đo.\n**ndc** (number of distinct categories) ≈ 1,41 × PV / GR&R; cho biết hệ đo phân biệt được bao nhiêu nhóm giá trị trong biến động quá trình: **ndc ≥ 5** là yêu cầu tối thiểu thông thường. %GR&R có thể tính theo tổng biến động (TV) hoặc theo dung sai; hãy ghi rõ cách tính và thống nhất với khách.",
-      "example": "Test rò: %GR&R = 8%, ndc ≈ 17 → chấp nhận. Máy đo độ nhám: %GR&R = 22%, ndc = 6 → chấp nhận có điều kiện, cần bàn với khách. Panme: %GR&R = 38% → phải cải tiến."
+      "example": "Test rò: %GR&R = 8%, ndc ≈ 17 → chấp nhận. Máy đo độ nhám: %GR&R = 22%, ndc = 6 → chấp nhận có điều kiện, cần bàn với khách. Panme: %GR&R = 38% → phải cải tiến.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "<10%",
+            "t": "%GR&R",
+            "d": "Chấp nhận",
+            "tone": "ok"
+          },
+          {
+            "k": "10–30%",
+            "t": "%GR&R",
+            "d": "Có điều kiện",
+            "tone": "warn"
+          },
+          {
+            "k": ">30%",
+            "t": "%GR&R",
+            "d": "Không chấp nhận",
+            "tone": "bad"
+          }
+        ],
+        "cols": 3
+      }
     },
     {
       "heading": "Attribute Agreement Analysis – đo bằng \"đạt / không đạt\"",
@@ -251,6 +275,20 @@
     {
       "title": "AIAG – Quality (trang chính thức)",
       "url": "https://www.aiag.org/quality"
+    }
+  ],
+  "facts": [
+    {
+      "n": "<10%",
+      "l": "%GR&R: chấp nhận được"
+    },
+    {
+      "n": "10–30%",
+      "l": "có điều kiện"
+    },
+    {
+      "n": "≥ 5",
+      "l": "ndc tối thiểu"
     }
   ]
 }

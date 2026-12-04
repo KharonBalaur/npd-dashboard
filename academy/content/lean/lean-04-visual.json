@@ -23,7 +23,40 @@
     {
       "heading": "Bảng SQDCP",
       "body": "Nhiều nhà máy dùng bảng quản lý hằng ngày theo **S**afety, **Q**uality, **D**elivery, **C**ost, **P**eople (hoặc SQDC). Mỗi chỉ số có mục tiêu, thực tế theo giờ / ca, và hành động khi lệch. Họp ngắn đứng tại bảng (daily stand-up) để xử lý.",
-      "example": "Bảng Quality hiển thị số lỗi mỗi giờ; giờ nào vượt mục tiêu được khoanh đỏ cùng hành động."
+      "example": "Bảng Quality hiển thị số lỗi mỗi giờ; giờ nào vượt mục tiêu được khoanh đỏ cùng hành động.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "S",
+            "t": "Safety",
+            "d": "An toàn",
+            "tone": "bad"
+          },
+          {
+            "k": "Q",
+            "t": "Quality",
+            "d": "Chất lượng"
+          },
+          {
+            "k": "D",
+            "t": "Delivery",
+            "d": "Giao hàng"
+          },
+          {
+            "k": "C",
+            "t": "Cost",
+            "d": "Chi phí"
+          },
+          {
+            "k": "P",
+            "t": "People",
+            "d": "Con người",
+            "tone": "ok"
+          }
+        ],
+        "cols": 5
+      }
     },
     {
       "heading": "Nguyên tắc thiết kế tốt",
@@ -182,6 +215,16 @@
     {
       "title": "Lean Enterprise Institute – Lean Lexicon",
       "url": "https://www.lean.org/lexicon-terms/"
+    }
+  ],
+  "facts": [
+    {
+      "n": "~ vài giây",
+      "l": "để biết bình thường hay bất thường"
+    },
+    {
+      "n": "SQDCP",
+      "l": "5 chỉ số trên bảng hằng ngày"
     }
   ]
 }

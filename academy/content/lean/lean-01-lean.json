@@ -19,7 +19,39 @@
     {
       "heading": "5 nguyên tắc Lean",
       "body": "1) **Value** – xác định giá trị theo góc nhìn khách hàng. 2) **Value stream** – vẽ toàn bộ dòng giá trị, tìm bước không tạo giá trị. 3) **Flow** – làm cho các bước chảy liên tục, không dừng chờ. 4) **Pull** – chỉ làm khi khách hàng (công đoạn sau) cần. 5) **Perfection** – liên tục cải tiến, hướng tới không lãng phí.",
-      "example": "Pull: công đoạn lắp ráp chỉ nhận thêm vỏ nhựa khi thùng kanban trống, thay vì kho đẩy dồn cả pallet."
+      "example": "Pull: công đoạn lắp ráp chỉ nhận thêm vỏ nhựa khi thùng kanban trống, thay vì kho đẩy dồn cả pallet.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "V",
+            "t": "Value",
+            "d": "Giá trị theo khách hàng"
+          },
+          {
+            "k": "S",
+            "t": "Value stream",
+            "d": "Dòng giá trị"
+          },
+          {
+            "k": "F",
+            "t": "Flow",
+            "d": "Chảy liên tục"
+          },
+          {
+            "k": "P",
+            "t": "Pull",
+            "d": "Kéo theo nhu cầu",
+            "tone": "ok"
+          },
+          {
+            "k": "✓",
+            "t": "Perfection",
+            "d": "Hoàn thiện mãi"
+          }
+        ],
+        "cols": 5
+      }
     },
     {
       "heading": "Hai trụ cột: Just-in-Time và Jidoka",
@@ -29,7 +61,31 @@
     {
       "heading": "Ba chữ \"Mu\": Muda, Mura, Muri",
       "body": "**Muda** – lãng phí (xem module 8 Wastes). **Mura** – không đều (khối lượng công việc lúc nhiều lúc ít). **Muri** – quá tải (con người hoặc máy làm việc vượt sức). Ba thứ này liên quan chặt chẽ: Mura gây Muri và Muda. Lean giải quyết cả ba, không chỉ Muda.",
-      "example": "Đơn hàng dồn cuối tuần (Mura) khiến công nhân tăng ca quá sức (Muri) và sinh lỗi, tồn kho (Muda)."
+      "example": "Đơn hàng dồn cuối tuần (Mura) khiến công nhân tăng ca quá sức (Muri) và sinh lỗi, tồn kho (Muda).",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "無駄",
+            "t": "Muda",
+            "d": "Lãng phí",
+            "tone": "bad"
+          },
+          {
+            "k": "斑",
+            "t": "Mura",
+            "d": "Không đều",
+            "tone": "warn"
+          },
+          {
+            "k": "無理",
+            "t": "Muri",
+            "d": "Quá tải",
+            "tone": "info"
+          }
+        ],
+        "cols": 3
+      }
     },
     {
       "heading": "Lean và chất lượng",
@@ -192,6 +248,20 @@
     {
       "title": "ASQ – Lean",
       "url": "https://asq.org/quality-resources/lean"
+    }
+  ],
+  "facts": [
+    {
+      "n": "5",
+      "l": "nguyên tắc Lean"
+    },
+    {
+      "n": "2",
+      "l": "trụ cột TPS: JIT và Jidoka"
+    },
+    {
+      "n": "3 Mu",
+      "l": "Muda · Mura · Muri"
     }
   ]
 }
