@@ -19,7 +19,39 @@
     {
       "heading": "Các bước thực hiện",
       "body": "1) **Chọn họ sản phẩm** (nhóm sản phẩm đi qua cùng công đoạn). 2) **Vẽ hiện trạng**: đi gemba, vẽ từ khách hàng ngược về nhà cung cấp, tự đo dữ liệu. 3) **Phân tích**: tìm chờ đợi, tồn kho, cổ chai. 4) **Vẽ tương lai**: thiết kế dòng chảy tốt hơn (flow, pull, san bằng). 5) **Kế hoạch triển khai** với mốc thời gian và người chịu trách nhiệm.",
-      "example": "Họ sản phẩm: các model bình xịt dùng cùng quy trình lắp motor và test rò."
+      "example": "Họ sản phẩm: các model bình xịt dùng cùng quy trình lắp motor và test rò.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "1",
+            "t": "Họ sản phẩm"
+          },
+          {
+            "k": "2",
+            "t": "Sơ đồ hiện trạng",
+            "d": "Đi gemba, tự đo",
+            "tone": "warn"
+          },
+          {
+            "k": "3",
+            "t": "Phân tích",
+            "d": "Chờ, tồn, cổ chai"
+          },
+          {
+            "k": "4",
+            "t": "Sơ đồ tương lai",
+            "d": "Flow, pull, san bằng",
+            "tone": "ok"
+          },
+          {
+            "k": "5",
+            "t": "Kế hoạch",
+            "d": "Kaizen có người chịu trách nhiệm"
+          }
+        ],
+        "cols": 5
+      }
     },
     {
       "heading": "Ký hiệu và hộp dữ liệu",
@@ -183,6 +215,20 @@
     {
       "title": "Lean Enterprise Institute – Lean Lexicon",
       "url": "https://www.lean.org/lexicon-terms/"
+    }
+  ],
+  "facts": [
+    {
+      "n": "5",
+      "l": "bước thực hiện VSM"
+    },
+    {
+      "n": "PCE",
+      "l": "VA time ÷ lead time"
+    },
+    {
+      "n": "≈ 0,1%",
+      "l": "ví dụ: 6 phút giá trị / 12 ngày chờ"
     }
   ]
 }

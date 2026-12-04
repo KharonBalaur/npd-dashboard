@@ -25,7 +25,43 @@
     {
       "heading": "5 Core Tools (và PPAP)",
       "body": "Bộ \"Core Tools\" thường được nhắc là 5 công cụ: **APQP** (hoạch định), **FMEA** (phân tích rủi ro), **MSA** (đánh giá hệ đo), **SPC** (kiểm soát quá trình bằng thống kê) và **PPAP** (phê duyệt chi tiết sản xuất). **Control Plan** (kế hoạch kiểm soát) là đầu ra then chốt của APQP; từ năm 2024 AIAG phát hành Control Plan thành một manual riêng (1st Edition) tách khỏi APQP, nên thường được học cùng bộ này.\nMỗi công cụ trả lời một câu hỏi: APQP – làm thế nào để đi đúng lộ trình? FMEA – cái gì có thể sai? Control Plan – kiểm soát nó ra sao? MSA – số đo có đáng tin không? SPC – quá trình có ổn định không? PPAP – đã chứng minh đủ năng lực để sản xuất hàng loạt chưa?",
-      "example": "Bình xịt cầm tay mới: FMEA chỉ ra rủi ro \"rò nước ở gioăng\", Control Plan quy định test rò 100%, MSA kiểm tra máy test rò có đo đúng không, SPC theo dõi áp suất test theo ca, PPAP gom bằng chứng nộp khách."
+      "example": "Bình xịt cầm tay mới: FMEA chỉ ra rủi ro \"rò nước ở gioăng\", Control Plan quy định test rò 100%, MSA kiểm tra máy test rò có đo đúng không, SPC theo dõi áp suất test theo ca, PPAP gom bằng chứng nộp khách.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "A",
+            "t": "APQP",
+            "d": "Hoạch định lộ trình"
+          },
+          {
+            "k": "F",
+            "t": "FMEA",
+            "d": "Cái gì có thể sai?"
+          },
+          {
+            "k": "C",
+            "t": "Control Plan",
+            "d": "Kiểm soát thế nào?"
+          },
+          {
+            "k": "M",
+            "t": "MSA",
+            "d": "Số đo có đáng tin?"
+          },
+          {
+            "k": "S",
+            "t": "SPC",
+            "d": "Quá trình có ổn định?"
+          },
+          {
+            "k": "P",
+            "t": "PPAP",
+            "d": "Đủ năng lực sản xuất?"
+          }
+        ],
+        "cols": 3
+      }
     },
     {
       "heading": "Sơ đồ liên kết APQP → FMEA → CP → MSA → SPC → PPAP",
@@ -185,6 +221,20 @@
     {
       "title": "IATF – International Automotive Task Force",
       "url": "https://www.iatfglobaloversight.org/"
+    }
+  ],
+  "facts": [
+    {
+      "n": "5+1",
+      "l": "Core Tools: APQP · FMEA · MSA · SPC · PPAP + Control Plan"
+    },
+    {
+      "n": "2016",
+      "l": "IATF 16949 – tiêu chuẩn QMS ô tô"
+    },
+    {
+      "n": "6",
+      "l": "mắt xích nối nhau trong sơ đồ liên kết"
     }
   ]
 }

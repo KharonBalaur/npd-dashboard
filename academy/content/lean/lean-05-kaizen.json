@@ -23,7 +23,31 @@
     {
       "heading": "Các hình thức kaizen",
       "body": "**Kaizen hằng ngày** do từng cá nhân hoặc tổ thực hiện (hệ thống đề xuất, họp đầu ca). **Kaizen event / blitz** là nhóm liên chức năng làm việc tập trung vài ngày để giải quyết một vấn đề cụ thể. **Kaikaku** là thay đổi lớn, đột phá (đổi layout, mua máy mới). Nhà máy khỏe mạnh có cả ba, nhưng nền tảng là kaizen hằng ngày.",
-      "example": "Kaizen event 3 ngày để đổi layout trạm lắp từ hàng ngang sang hình chữ U."
+      "example": "Kaizen event 3 ngày để đổi layout trạm lắp từ hàng ngang sang hình chữ U.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "日",
+            "t": "Kaizen hằng ngày",
+            "d": "Bước nhỏ, mọi người",
+            "tone": "ok"
+          },
+          {
+            "k": "週",
+            "t": "Kaizen event",
+            "d": "Nhóm, vài ngày",
+            "tone": "info"
+          },
+          {
+            "k": "革",
+            "t": "Kaikaku",
+            "d": "Thay đổi đột phá",
+            "tone": "warn"
+          }
+        ],
+        "cols": 3
+      }
     },
     {
       "heading": "Kaizen và tiêu chuẩn",
@@ -182,6 +206,16 @@
     {
       "title": "Lean Enterprise Institute – Lean Lexicon",
       "url": "https://www.lean.org/lexicon-terms/"
+    }
+  ],
+  "facts": [
+    {
+      "n": "改善",
+      "l": "Kai = thay đổi · Zen = tốt hơn"
+    },
+    {
+      "n": "PDCA",
+      "l": "vòng lặp của mọi cải tiến"
     }
   ]
 }

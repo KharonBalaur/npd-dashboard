@@ -13,7 +13,30 @@
     {
       "heading": "Vì sao lấy mẫu?",
       "body": "Kiểm 100% tốn thời gian, không thực tế với kiểm phá hủy (kéo đứt, thử rơi) và vẫn có sai sót. **Lấy mẫu** là kiểm một phần lô rồi ra quyết định cho cả lô.\nVì chỉ nhìn một phần nên luôn có rủi ro: **rủi ro nhà sản xuất (α)** – lô tốt bị loại nhầm; **rủi ro người tiêu dùng (β)** – lô xấu bị nhận nhầm. Kế hoạch lấy mẫu tốt cân bằng hai rủi ro này.",
-      "example": "Thử rơi vỏ bình xịt là kiểm phá hủy, chỉ có thể làm trên mẫu."
+      "example": "Thử rơi vỏ bình xịt là kiểm phá hủy, chỉ có thể làm trên mẫu.",
+      "visual": {
+        "type": "compare",
+        "cols": [
+          {
+            "h": "Rủi ro α",
+            "sub": "Producer's risk",
+            "tone": "warn",
+            "items": [
+              "Lô TỐT bị loại nhầm",
+              "Nhà sản xuất thiệt"
+            ]
+          },
+          {
+            "h": "Rủi ro β",
+            "sub": "Consumer's risk",
+            "tone": "bad",
+            "items": [
+              "Lô XẤU bị nhận nhầm",
+              "Khách hàng thiệt, dễ khiếu nại"
+            ]
+          }
+        ]
+      }
     },
     {
       "heading": "Cách chọn mẫu",
@@ -27,7 +50,26 @@
     {
       "heading": "Kế hoạch lấy mẫu: đơn, kép, tuần tự",
       "body": "Kế hoạch **đơn** gồm: cỡ mẫu n, số chấp nhận Ac, số loại Re. Ví dụ n = 80, Ac = 3, Re = 4: có ≤ 3 sản phẩm lỗi thì nhận lô, ≥ 4 thì loại.\nKế hoạch **kép** cho phép lấy mẫu thứ hai khi kết quả mẫu đầu chưa rõ; **tuần tự** quyết định dần theo từng sản phẩm. Kế hoạch **C = 0** (Ac = 0) chỉ nhận lô khi không có lỗi nào trong mẫu, thường dùng cho lỗi nghiêm trọng.",
-      "example": "Test rò theo kế hoạch C = 0: mẫu 50 cái, phát hiện 1 cái rò thì cả lô bị loại hoặc kiểm 100%."
+      "example": "Test rò theo kế hoạch C = 0: mẫu 50 cái, phát hiện 1 cái rò thì cả lô bị loại hoặc kiểm 100%.",
+      "visual": {
+        "type": "formula",
+        "expr": "Kế hoạch đơn: n · Ac · Re",
+        "vars": [
+          [
+            "n",
+            "cỡ mẫu"
+          ],
+          [
+            "Ac",
+            "số chấp nhận"
+          ],
+          [
+            "Re",
+            "số loại"
+          ]
+        ],
+        "ex": "n = 80, Ac = 3, Re = 4 → có **≤ 3 lỗi: nhận lô**, ≥ 4 lỗi: loại lô"
+      }
     },
     {
       "heading": "Đường cong OC",
@@ -186,6 +228,20 @@
     {
       "title": "ASQ – Quality Resources",
       "url": "https://asq.org/quality-resources"
+    }
+  ],
+  "facts": [
+    {
+      "n": "α",
+      "l": "rủi ro nhà sản xuất: lô tốt bị loại"
+    },
+    {
+      "n": "β",
+      "l": "rủi ro người tiêu dùng: lô xấu bị nhận"
+    },
+    {
+      "n": "C = 0",
+      "l": "chỉ cần 1 lỗi là loại lô"
     }
   ]
 }

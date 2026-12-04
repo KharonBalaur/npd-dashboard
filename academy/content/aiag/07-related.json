@@ -14,7 +14,47 @@
     {
       "heading": "8D – giải quyết vấn đề theo 8 bước",
       "body": "8D là quy trình giải quyết vấn đề có cấu trúc, thường dùng khi có khiếu nại khách hàng hoặc sự cố chất lượng:\n**D0** Chuẩn bị / đánh giá khẩn cấp · **D1** Lập nhóm · **D2** Mô tả vấn đề (5W2H, so sánh \"là / không là\") · **D3** Hành động ngăn chặn tạm thời (containment) · **D4** Tìm nguyên nhân gốc và **điểm lọt** (escape point) · **D5** Chọn và kiểm chứng hành động khắc phục chính thức · **D6** Thực hiện và xác nhận hiệu quả · **D7** Ngăn tái diễn (cập nhật FMEA, Control Plan, WI, bài học kinh nghiệm, triển khai ngang) · **D8** Ghi nhận nhóm, đóng.\nTrọng tâm: ngăn chặn trước, tìm nguyên nhân gốc bằng bằng chứng, và đóng vòng bằng cách cập nhật hệ thống.",
-      "example": "Khiếu nại: bình xịt rò sau 2 tuần. D3: kiểm 100% tồn kho, cách ly; D4: gioăng bị cắt do jig mòn (nguyên nhân) và test rò áp thấp bỏ sót (điểm lọt); D7: cập nhật PFMEA, CP, WI, thêm chu kỳ kiểm tra jig."
+      "example": "Khiếu nại: bình xịt rò sau 2 tuần. D3: kiểm 100% tồn kho, cách ly; D4: gioăng bị cắt do jig mòn (nguyên nhân) và test rò áp thấp bỏ sót (điểm lọt); D7: cập nhật PFMEA, CP, WI, thêm chu kỳ kiểm tra jig.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "D1",
+            "t": "Lập nhóm"
+          },
+          {
+            "k": "D2",
+            "t": "Mô tả vấn đề"
+          },
+          {
+            "k": "D3",
+            "t": "Ngăn chặn tạm thời",
+            "tone": "warn"
+          },
+          {
+            "k": "D4",
+            "t": "Nguyên nhân gốc + điểm lọt"
+          },
+          {
+            "k": "D5",
+            "t": "Chọn hành động"
+          },
+          {
+            "k": "D6",
+            "t": "Thực hiện"
+          },
+          {
+            "k": "D7",
+            "t": "Ngăn tái diễn",
+            "tone": "ok"
+          },
+          {
+            "k": "D8",
+            "t": "Ghi nhận nhóm"
+          }
+        ],
+        "cols": 4
+      }
     },
     {
       "heading": "Vì sao 8D gắn với Core Tools?",
@@ -227,6 +267,20 @@
     {
       "title": "IATF – International Automotive Task Force",
       "url": "https://www.iatfglobaloversight.org/"
+    }
+  ],
+  "facts": [
+    {
+      "n": "D0–D8",
+      "l": "chín mốc của 8D"
+    },
+    {
+      "n": "CQI",
+      "l": "bộ đánh giá quá trình đặc biệt"
+    },
+    {
+      "n": "10.2.3",
+      "l": "điều khoản IATF về giải quyết vấn đề"
     }
   ]
 }

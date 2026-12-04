@@ -19,12 +19,61 @@
     {
       "heading": "Mã vạch 1D thường gặp",
       "body": "- **Code 39**: chữ in hoa, số và vài ký tự đặc biệt; mật độ thấp, dễ in, bền.\n- **Code 128**: mã hóa nhiều ký tự (ASCII), mật độ cao, có ký tự kiểm tra; phổ biến trong logistics.\n- **EAN-13 / UPC-A**: mã hàng hóa bán lẻ (GS1), 13 / 12 chữ số, trong đó có chữ số kiểm tra.\n- **ITF-14**: mã trên thùng carton.\nChọn loại theo dữ liệu cần mã hóa, không gian in và yêu cầu khách hàng.",
-      "example": "Nhãn thùng dùng Code 128 để chứa mã lô chữ-số; sản phẩm bán lẻ dùng EAN-13."
+      "example": "Nhãn thùng dùng Code 128 để chứa mã lô chữ-số; sản phẩm bán lẻ dùng EAN-13.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "39",
+            "t": "Code 39",
+            "d": "Chữ hoa, số, dễ in"
+          },
+          {
+            "k": "128",
+            "t": "Code 128",
+            "d": "Mật độ cao, logistics",
+            "tone": "ok"
+          },
+          {
+            "k": "EAN",
+            "t": "EAN-13",
+            "d": "Bán lẻ GS1"
+          },
+          {
+            "k": "ITF",
+            "t": "ITF-14",
+            "d": "Thùng carton"
+          }
+        ],
+        "cols": 4
+      }
     },
     {
       "heading": "Mã vạch 2D thường gặp",
       "body": "- **QR Code**: chứa nhiều dữ liệu, đọc nhanh bằng camera, có thể mã hóa URL.\n- **Data Matrix**: rất nhỏ gọn, thường dùng để **khắc trực tiếp lên chi tiết (DPM – Direct Part Marking)** trong ô tô, điện tử.\n- **PDF417**: mã xếp chồng, chứa nhiều dữ liệu.\nMã 2D có khả năng **sửa lỗi**: QR có 4 mức L ≈ 7%, M ≈ 15%, Q ≈ 25%, H ≈ 30% phần dữ liệu có thể bị hỏng mà vẫn đọc được.",
-      "example": "Chi tiết kim loại nhỏ khắc laser Data Matrix 3 × 3 mm; nhãn thùng dùng QR chứa liên kết tới thông tin lô."
+      "example": "Chi tiết kim loại nhỏ khắc laser Data Matrix 3 × 3 mm; nhãn thùng dùng QR chứa liên kết tới thông tin lô.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "QR",
+            "t": "QR Code",
+            "d": "Nhiều dữ liệu, camera đọc"
+          },
+          {
+            "k": "DM",
+            "t": "Data Matrix",
+            "d": "Nhỏ gọn, khắc laser",
+            "tone": "ok"
+          },
+          {
+            "k": "417",
+            "t": "PDF417",
+            "d": "Xếp chồng"
+          }
+        ],
+        "cols": 3
+      }
     },
     {
       "heading": "Chất lượng mã và nguyên nhân lỗi đọc",
@@ -193,6 +242,20 @@
     {
       "title": "GS1 – Barcodes",
       "url": "https://www.gs1.org/standards/barcodes"
+    }
+  ],
+  "facts": [
+    {
+      "n": "30%",
+      "l": "QR mức H sửa lỗi"
+    },
+    {
+      "n": "13",
+      "l": "chữ số EAN-13"
+    },
+    {
+      "n": "DPM",
+      "l": "Data Matrix khắc trực tiếp lên chi tiết"
     }
   ]
 }

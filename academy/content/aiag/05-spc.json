@@ -29,7 +29,26 @@
     {
       "heading": "Cp, Cpk và Pp, Ppk",
       "body": "- **Cp** = (USL − LSL) / 6σ: dung sai rộng bao nhiêu lần so với độ phân tán (chưa tính lệch tâm).\n- **Cpk** = min[(USL − μ) / 3σ, (μ − LSL) / 3σ]: tính cả độ lệch tâm; luôn ≤ Cp.\n- **Pp / Ppk**: cùng công thức nhưng σ là **độ lệch chuẩn tổng thể** (long-term, overall) từ mọi dữ liệu, bao gồm cả biến động giữa các nhóm và thời gian.\n- **Cp/Cpk** thường dùng σ ước lượng **trong nhóm** (within, từ R̄/d2 hoặc MR̄/1,128), phản ánh năng lực tiềm năng khi quá trình ổn định.\nChỉ nên diễn giải năng lực khi quá trình đã ổn định và dữ liệu xấp xỉ phân phối chuẩn (hoặc đã xử lý phù hợp).",
-      "example": "USL = 8,10, LSL = 7,90, mean = 8,03, σ = 0,02 → Cp = 1,67; Cpk = min(0,07/0,06; 0,13/0,06) = 1,17 → quá trình lệch tâm."
+      "example": "USL = 8,10, LSL = 7,90, mean = 8,03, σ = 0,02 → Cp = 1,67; Cpk = min(0,07/0,06; 0,13/0,06) = 1,17 → quá trình lệch tâm.",
+      "visual": {
+        "type": "formula",
+        "expr": "Cpk = min[(USL − μ) ÷ 3σ , (μ − LSL) ÷ 3σ]",
+        "vars": [
+          [
+            "USL/LSL",
+            "giới hạn kỹ thuật"
+          ],
+          [
+            "μ",
+            "trung bình"
+          ],
+          [
+            "σ",
+            "độ lệch chuẩn"
+          ]
+        ],
+        "ex": "USL 8,10 · LSL 7,90 · μ 8,03 · σ 0,02 → Cp = 1,67 nhưng **Cpk = 1,17** (lệch tâm)"
+      }
     },
     {
       "heading": "Mục tiêu thường gặp: Cpk ≥ 1,33 và Ppk ≥ 1,67 khi PPAP",
@@ -252,6 +271,20 @@
     {
       "title": "AIAG – Quality (trang chính thức)",
       "url": "https://www.aiag.org/quality"
+    }
+  ],
+  "facts": [
+    {
+      "n": "1,33",
+      "l": "Cpk mục tiêu sản xuất liên tục"
+    },
+    {
+      "n": "1,67",
+      "l": "Ppk mục tiêu khi PPAP"
+    },
+    {
+      "n": "Cp ≥ Cpk",
+      "l": "Cpk tính cả lệch tâm"
     }
   ]
 }

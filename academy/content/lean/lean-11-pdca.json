@@ -13,7 +13,32 @@
     {
       "heading": "PDCA là gì?",
       "body": "**PDCA** là vòng lặp cải tiến bốn bước: **Plan – Do – Check – Act**, do Walter Shewhart đề xuất và W. Edwards Deming phổ biến (Deming wheel). Mỗi vòng cho một mức hiểu biết và kết quả tốt hơn; sau khi hoàn tất, bắt đầu vòng mới ở mức cao hơn.\nNhiều nơi dùng PDSA (Study thay Check) với ý nghĩa tương tự: nhấn mạnh việc học từ kết quả.",
-      "example": "Giảm lỗi rò: mỗi vòng PDCA thử một đối sách, đo kết quả, giữ cái hiệu quả, rồi vòng tiếp theo nhắm vào nguyên nhân còn lại."
+      "example": "Giảm lỗi rò: mỗi vòng PDCA thử một đối sách, đo kết quả, giữ cái hiệu quả, rồi vòng tiếp theo nhắm vào nguyên nhân còn lại.",
+      "visual": {
+        "type": "cycle",
+        "items": [
+          {
+            "k": "P",
+            "t": "Plan",
+            "d": "Mục tiêu đo được, nguyên nhân, đối sách"
+          },
+          {
+            "k": "D",
+            "t": "Do",
+            "d": "Thử ở phạm vi nhỏ"
+          },
+          {
+            "k": "C",
+            "t": "Check",
+            "d": "So kết quả với mục tiêu"
+          },
+          {
+            "k": "A",
+            "t": "Act",
+            "d": "Chuẩn hóa hoặc điều chỉnh"
+          }
+        ]
+      }
     },
     {
       "heading": "Plan – Lập kế hoạch",
@@ -186,6 +211,16 @@
     {
       "title": "ASQ – Quality Resources",
       "url": "https://asq.org/quality-resources"
+    }
+  ],
+  "facts": [
+    {
+      "n": "4",
+      "l": "bước: Plan · Do · Check · Act"
+    },
+    {
+      "n": "SDCA",
+      "l": "khi ổn định thì chuyển sang duy trì"
     }
   ]
 }

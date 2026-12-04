@@ -17,7 +17,30 @@
     {
       "heading": "Ba giai đoạn: Prototype, Pre-launch, Production",
       "body": "- **Prototype** – kiểm soát khi chế tạo mẫu thử để kiểm chứng thiết kế (thường tập trung đo kích thước, vật liệu, chức năng).\n- **Pre-launch** – kiểm soát giai đoạn sau mẫu, trước sản xuất hàng loạt; thường kiểm tra nhiều hơn để học về quá trình.\n- **Production** – kiểm soát khi sản xuất hàng loạt: tần suất được tối ưu theo năng lực quá trình đã chứng minh.\nTài liệu thường đi từ bản sơ bộ rồi hoàn thiện dần, mỗi giai đoạn là một phiên bản kiểm soát tương xứng mức độ hiểu biết.",
-      "example": "Motor mới: prototype đo 100% kích thước trục; pre-launch kiểm 100% + thu thập dữ liệu SPC; production kiểm mẫu theo tần suất đã được duyệt vì Cpk đạt."
+      "example": "Motor mới: prototype đo 100% kích thước trục; pre-launch kiểm 100% + thu thập dữ liệu SPC; production kiểm mẫu theo tần suất đã được duyệt vì Cpk đạt.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "1",
+            "t": "Prototype",
+            "d": "Kiểm chứng thiết kế"
+          },
+          {
+            "k": "2",
+            "t": "Pre-launch",
+            "d": "Học về quá trình",
+            "tone": "warn"
+          },
+          {
+            "k": "3",
+            "t": "Production",
+            "d": "Tối ưu theo năng lực",
+            "tone": "ok"
+          }
+        ],
+        "cols": 3
+      }
     },
     {
       "heading": "Safe Launch",
@@ -230,6 +253,20 @@
     {
       "title": "VDA QMC – Quality Management Center",
       "url": "https://vda-qmc.de/en/"
+    }
+  ],
+  "facts": [
+    {
+      "n": "3",
+      "l": "giai đoạn: Prototype · Pre-launch · Production"
+    },
+    {
+      "n": "Safe Launch",
+      "l": "kiểm soát chặt có tiêu chí thoát"
+    },
+    {
+      "n": "PFMEA→CP→WI",
+      "l": "ba tài liệu phải khớp nhau"
     }
   ]
 }

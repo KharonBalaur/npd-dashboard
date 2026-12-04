@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#14213d">
 <title>Học sử dụng AI · Thiên Công Tông</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Outfit:wght@500;600;700;800&amp;display=swap">
 <style>
 /* Học sử dụng AI – công cụ 1 trang (HTML/CSS/JS thuần). Chạy riêng hoặc nhúng trong Tools của JLTN_WEBSITE
    (?embed=1&k=<khóa lưu>): khi nhúng, web chính ẩn menu / danh sách công cụ và để khung này chiếm trọn cửa sổ (body.ai-full).
@@ -213,6 +213,19 @@ input[type=search],input[type=text],textarea{width:100%;padding:9px 12px;border:
 }
 @media (prefers-reduced-motion:reduce){.side{transition:none} .lwrap{scroll-behavior:auto}}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+
+/* ===== Giao diện trực quan (đồng bộ với Knowledge): nền giấy, hero poster, thẻ bo tròn ===== */
+html:not([data-theme=dark]){--bg:#f4f0e8}
+h1,h2,h3,.ls-hd h2,.blk-h{font-family:Outfit,Inter,system-ui,sans-serif}
+.ls-hd{padding:0 0 18px}
+.lh{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:8px;border-radius:26px;padding:22px 26px;min-height:230px;background:radial-gradient(120% 140% at 85% 20%,hsl(var(--h) 80% 92%),hsl(var(--h) 60% 86%));box-shadow:0 1px 2px rgba(40,30,10,.06),0 10px 28px rgba(40,30,10,.09);overflow:hidden}
+html[data-theme=dark] .lh{background:radial-gradient(120% 140% at 85% 20%,hsl(var(--h) 35% 24%),hsl(var(--h) 30% 16%))}
+.lh h2{margin:12px 0 0;font-size:clamp(24px,3.6vw,36px);line-height:1.12;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+.lh-a .art{width:100%;max-width:400px;display:block;margin-left:auto}.lh-a .pin{font:600 9.5px Inter,system-ui,sans-serif;letter-spacing:.07em;fill:var(--ink2)}
+.blk{border-left-width:0;border-top:4px solid var(--bc);border-radius:20px;box-shadow:0 1px 2px rgba(40,30,10,.06),0 8px 24px rgba(40,30,10,.07)}
+.blk-h{font-size:15px}
+.prose{font-size:15.5px;line-height:1.7}
+@media(max-width:700px){.lh{grid-template-columns:1fr;padding:14px 16px 18px;min-height:0;border-radius:22px}.lh-a{order:-1}.lh-a .art{max-width:280px;margin:0 auto}.lh h2{font-size:24px}}
 </style>
 </head>
 <body data-tab="learn">
@@ -229,6 +242,7 @@ input[type=search],input[type=text],textarea{width:100%;padding:9px 12px;border:
 <p id="note" role="status" aria-live="polite"></p>
 <div id="sync" class="sync local" role="status" aria-live="polite"></div>
 
+<script src="../academy/visual.js?v=20261204f"></script>
 <script src="data-lessons.js?v=20261126e"></script>
 <script src="data-platforms.js?v=20261127b"></script>
 <script>
@@ -351,8 +365,12 @@ function openLesson(id) {
   const w = $("#lwrap"); if (w) { w.style.scrollBehavior = "auto"; w.scrollTop = 0; w.style.scrollBehavior = ""; }
 }
 const blk = (cls, icon, title, inner, right) => `<section class="blk ${cls}"><h3 class="blk-h"><span class="bi" aria-hidden="true">${icon}</span>${title}${right ? `<span class="r">${right}</span>` : ""}</h3><div class="blk-b">${inner}</div></section>`;
+const LV_H = { 1: 218, 2: 268, 3: 22 };
+/* 3 cụm in đậm đầu tiên của bài làm chú thích cho hình minh họa (dùng KV.art của Knowledge) */
+function lessonTerms(l) { const out = []; String(l.content || "").replace(/<(?:b|strong)>([^<]{2,30})<\/(?:b|strong)>/g, (m, t) => { t = t.replace(/\s*\(.*$/, "").replace(/[:：]$/, ""); if (out.length < 3 && t && !out.includes(t)) out.push(t); return m; }); return out; }
 function lessonHead(l) {
-  return `<div class="ls-meta"><span class="chip lvc">Cấp ${l.level} · ${esc(lvName(l.level))}</span>${l.isFinalTest ? ` <span class="chip gold">🏆 Bài kiểm tra tổng</span>` : ""}${P.passed[l.id] ? ` <span class="chip ok">✓ Đã đạt${P.best[l.id] != null ? " · tốt nhất " + P.best[l.id] + "%" : ""}</span>` : ""}</div><h2>${esc(l.title)}</h2>`;
+  const hu = LV_H[l.level] || 218, art = window.KV ? KV.art(hu, l.isFinalTest ? "🏆" : "✨", lessonTerms(l)) : "";
+  return `<div class="lh" style="--h:${hu}"><div class="lh-t"><div class="ls-meta"><span class="chip lvc">Cấp ${l.level} · ${esc(lvName(l.level))}</span>${l.isFinalTest ? ` <span class="chip gold">🏆 Bài kiểm tra tổng</span>` : ""}${P.passed[l.id] ? ` <span class="chip ok">✓ Đã đạt${P.best[l.id] != null ? " · tốt nhất " + P.best[l.id] + "%" : ""}</span>` : ""}</div><h2>${esc(l.title)}</h2></div><div class="lh-a" aria-hidden="true">${art}</div></div>`;
 }
 function renderLesson() {
   const l = byId(curId), el = $("#lesson"); if (!l || !el) return;

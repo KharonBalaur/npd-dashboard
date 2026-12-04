@@ -24,7 +24,39 @@
     {
       "heading": "5 mức nộp (Submission Levels)",
       "body": "- **Mức 1**: chỉ PSW (và AAR nếu là chi tiết ngoại quan) gửi khách.\n- **Mức 2**: PSW + mẫu sản phẩm + dữ liệu hỗ trợ giới hạn.\n- **Mức 3** (**mặc định** nếu khách không nêu khác): PSW + mẫu sản phẩm + **dữ liệu hỗ trợ đầy đủ**.\n- **Mức 4**: PSW và các hạng mục khác theo định nghĩa của khách.\n- **Mức 5**: PSW + mẫu + dữ liệu đầy đủ, **xem xét tại cơ sở của nhà cung cấp**.\nHạng mục không nộp vẫn phải giữ sẵn tại nhà cung cấp để cung cấp khi được yêu cầu.",
-      "example": "Khách không nói gì về mức nộp → mặc định Mức 3, tức là nộp toàn bộ hồ sơ hỗ trợ + mẫu + PSW."
+      "example": "Khách không nói gì về mức nộp → mặc định Mức 3, tức là nộp toàn bộ hồ sơ hỗ trợ + mẫu + PSW.",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "k": "1",
+            "t": "Mức 1",
+            "d": "Chỉ PSW"
+          },
+          {
+            "k": "2",
+            "t": "Mức 2",
+            "d": "PSW + mẫu + dữ liệu giới hạn"
+          },
+          {
+            "k": "3",
+            "t": "Mức 3 ★",
+            "d": "PSW + mẫu + dữ liệu đầy đủ (mặc định)",
+            "tone": "ok"
+          },
+          {
+            "k": "4",
+            "t": "Mức 4",
+            "d": "Theo khách hàng quy định"
+          },
+          {
+            "k": "5",
+            "t": "Mức 5",
+            "d": "Đầy đủ, xem xét tại nhà cung cấp"
+          }
+        ],
+        "cols": 5
+      }
     },
     {
       "heading": "PSW – Part Submission Warrant",
@@ -233,6 +265,20 @@
     {
       "title": "AIAG – Quality (trang chính thức)",
       "url": "https://www.aiag.org/quality"
+    }
+  ],
+  "facts": [
+    {
+      "n": "18",
+      "l": "hạng mục PPAP"
+    },
+    {
+      "n": "5",
+      "l": "mức nộp, mặc định Mức 3"
+    },
+    {
+      "n": "PSW",
+      "l": "phiếu cam kết, khách ghi quyết định"
     }
   ]
 }

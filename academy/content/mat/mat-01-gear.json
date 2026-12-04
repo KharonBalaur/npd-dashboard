@@ -19,12 +19,42 @@
     {
       "heading": "Thông số cơ bản (hệ module)",
       "body": "- **Module m** (mm) = đường kính vòng chia d ÷ số răng z, nên **d = m × z**.\n- **Bước răng p = π × m**.\n- Đường kính đỉnh răng (bánh răng thẳng tiêu chuẩn) **da = m × (z + 2)**.\n- **Khoảng cách trục** của hai bánh ăn khớp ngoài: **a = m × (z1 + z2) ÷ 2**.\n- **Góc áp lực** phổ biến 20°.\nHai bánh ăn khớp được phải cùng module và góc áp lực.",
-      "example": "m = 1,5; z1 = 20; z2 = 40 → a = 1,5 × 60 ÷ 2 = 45 mm."
+      "example": "m = 1,5; z1 = 20; z2 = 40 → a = 1,5 × 60 ÷ 2 = 45 mm.",
+      "visual": {
+        "type": "formula",
+        "expr": "d = m × z   ·   a = m × (z₁ + z₂) ÷ 2",
+        "vars": [
+          [
+            "m",
+            "module (mm)"
+          ],
+          [
+            "z",
+            "số răng"
+          ],
+          [
+            "a",
+            "khoảng cách trục"
+          ]
+        ],
+        "ex": "m = 1,5 · z₁ = 20 · z₂ = 40 → **a = 45 mm**"
+      }
     },
     {
       "heading": "Tỉ số truyền",
       "body": "**i = z2 ÷ z1** (bánh bị dẫn ÷ bánh dẫn). Tốc độ trục ra = tốc độ vào ÷ i; mô-men ra ≈ mô-men vào × i × hiệu suất. Với hộp số hành tinh (vành răng cố định, trục ra là giá hành tinh): **i = 1 + Zvành ÷ Zmặt trời**.",
-      "example": "z1 = 12, z2 = 48 → i = 4; motor 20.000 vòng/phút → trục ra 5.000 vòng/phút. Hành tinh: vành 48, mặt trời 12 → i = 1 + 48 ÷ 12 = 5."
+      "example": "z1 = 12, z2 = 48 → i = 4; motor 20.000 vòng/phút → trục ra 5.000 vòng/phút. Hành tinh: vành 48, mặt trời 12 → i = 1 + 48 ÷ 12 = 5.",
+      "visual": {
+        "type": "formula",
+        "expr": "i = z₂ ÷ z₁   ·   hành tinh: i = 1 + Z vành ÷ Z mặt trời",
+        "vars": [
+          [
+            "i",
+            "tỉ số truyền"
+          ]
+        ],
+        "ex": "12 → 48 răng: i = 4 → 20.000 vòng/phút còn **5.000**"
+      }
     },
     {
       "heading": "Vật liệu, nhiệt luyện và hỏng hóc",
@@ -183,6 +213,24 @@
     {
       "title": "AGMA – American Gear Manufacturers Association",
       "url": "https://www.agma.org/"
+    }
+  ],
+  "facts": [
+    {
+      "n": "d = m·z",
+      "l": "đường kính vòng chia"
+    },
+    {
+      "n": "i = 4",
+      "l": "bánh 12 răng → 48 răng"
+    },
+    {
+      "n": "i = 5",
+      "l": "hành tinh: 1 + 48/12"
+    },
+    {
+      "n": "20°",
+      "l": "góc áp lực phổ biến"
     }
   ]
 }

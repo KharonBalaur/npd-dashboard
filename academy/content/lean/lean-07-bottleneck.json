@@ -14,7 +14,32 @@
     {
       "heading": "Cổ chai là gì?",
       "body": "**Cổ chai (bottleneck)** là công đoạn có **năng lực thấp nhất** (cycle time dài nhất) trong dòng chảy. Sản lượng của cả chuyền **không thể vượt quá năng lực của cổ chai**. Cải tiến công đoạn không phải cổ chai chỉ tăng tồn kho mà không tăng sản lượng.\nThuật ngữ liên quan: **Theory of Constraints (TOC)** của Eliyahu Goldratt (cuốn \"The Goal\").",
-      "example": "Chuyền có 4 trạm với C/T 40, 55, 50, 45 giây. Cổ chai là trạm 55 giây: sản lượng ≈ 3.600 ÷ 55 ≈ 65 sản phẩm/giờ."
+      "example": "Chuyền có 4 trạm với C/T 40, 55, 50, 45 giây. Cổ chai là trạm 55 giây: sản lượng ≈ 3.600 ÷ 55 ≈ 65 sản phẩm/giờ.",
+      "visual": {
+        "type": "bars",
+        "title": "Cycle time (giây) – sản lượng = 3.600 ÷ cổ chai",
+        "unit": "s",
+        "items": [
+          {
+            "l": "Trạm 1",
+            "v": 40
+          },
+          {
+            "l": "Trạm 2",
+            "v": 55,
+            "hl": true
+          },
+          {
+            "l": "Trạm 3",
+            "v": 50
+          },
+          {
+            "l": "Trạm 4",
+            "v": 45
+          }
+        ],
+        "note": "Cổ chai **55 s** → khoảng **65 sản phẩm/giờ**."
+      }
     },
     {
       "heading": "Cách tìm cổ chai",
@@ -24,7 +49,37 @@
     {
       "heading": "5 bước tập trung của TOC",
       "body": "1) **Identify** – xác định ràng buộc. 2) **Exploit** – khai thác tối đa (không để dừng, chờ vật tư, làm lỗi ở cổ chai). 3) **Subordinate** – các công đoạn khác phục vụ nhịp của cổ chai. 4) **Elevate** – nâng năng lực cổ chai (thêm máy, giảm thời gian chu kỳ). 5) **Repeat** – cổ chai mới sẽ xuất hiện, quay lại bước 1.",
-      "example": "Tăng trạm test song song nâng năng lực; sau đó cổ chai chuyển sang trạm hàn 50 giây."
+      "example": "Tăng trạm test song song nâng năng lực; sau đó cổ chai chuyển sang trạm hàn 50 giây.",
+      "visual": {
+        "type": "cycle",
+        "items": [
+          {
+            "k": "1",
+            "t": "Identify",
+            "d": "Xác định cổ chai"
+          },
+          {
+            "k": "2",
+            "t": "Exploit",
+            "d": "Khai thác tối đa"
+          },
+          {
+            "k": "3",
+            "t": "Subordinate",
+            "d": "Phục vụ cổ chai"
+          },
+          {
+            "k": "4",
+            "t": "Elevate",
+            "d": "Nâng năng lực"
+          },
+          {
+            "k": "5",
+            "t": "Repeat",
+            "d": "Tìm cổ chai mới"
+          }
+        ]
+      }
     },
     {
       "heading": "Ví dụ tính sản lượng",
@@ -183,6 +238,20 @@
     {
       "title": "Lean Enterprise Institute – Lean Lexicon",
       "url": "https://www.lean.org/lexicon-terms/"
+    }
+  ],
+  "facts": [
+    {
+      "n": "65",
+      "l": "sản phẩm/giờ khi cổ chai là 55 s"
+    },
+    {
+      "n": "72",
+      "l": "sản phẩm/giờ sau khi cổ chai còn 50 s"
+    },
+    {
+      "n": "5",
+      "l": "bước tập trung của TOC"
     }
   ]
 }

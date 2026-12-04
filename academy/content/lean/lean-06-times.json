@@ -13,12 +13,56 @@
     {
       "heading": "Takt Time – nhịp của khách hàng",
       "body": "**Takt time** là khoảng thời gian tối đa để làm ra một sản phẩm **sao cho đáp ứng nhu cầu khách hàng**:\n**Takt = Thời gian làm việc khả dụng ÷ Nhu cầu khách hàng**.\nThời gian khả dụng đã trừ nghỉ, họp đầu ca, bảo trì theo kế hoạch. Takt là mục tiêu của dây chuyền, không phải tốc độ máy chạy được.",
-      "example": "Ca 480 phút, trừ nghỉ và họp 60 phút → 420 phút = 25.200 giây. Nhu cầu 420 sản phẩm → takt = 25.200 ÷ 420 = **60 giây**."
+      "example": "Ca 480 phút, trừ nghỉ và họp 60 phút → 420 phút = 25.200 giây. Nhu cầu 420 sản phẩm → takt = 25.200 ÷ 420 = **60 giây**.",
+      "visual": {
+        "type": "formula",
+        "expr": "Takt time = Thời gian khả dụng ÷ Nhu cầu khách hàng",
+        "vars": [
+          [
+            "Thời gian khả dụng",
+            "đã trừ nghỉ, họp, bảo trì"
+          ],
+          [
+            "Nhu cầu",
+            "số sản phẩm cần giao"
+          ]
+        ],
+        "ex": "25.200 s ÷ 420 = **60 s** / sản phẩm"
+      }
     },
     {
       "heading": "Cycle Time – thời gian của quá trình",
       "body": "**Cycle time (C/T)** là thời gian thực tế để một công đoạn hoàn thành một sản phẩm (từ lúc bắt đầu làm sản phẩm này đến lúc bắt đầu sản phẩm kế tiếp). Mỗi công đoạn có C/T riêng.\nNguyên tắc: **C/T của mọi công đoạn nên ≤ takt time**; công đoạn có C/T lớn hơn takt là điểm nghẽn.",
-      "example": "Trạm hàn tab pin có C/T 72 giây trong khi takt là 60 giây: sẽ không bao giờ đáp ứng nhu cầu nếu chỉ có một trạm."
+      "example": "Trạm hàn tab pin có C/T 72 giây trong khi takt là 60 giây: sẽ không bao giờ đáp ứng nhu cầu nếu chỉ có một trạm.",
+      "visual": {
+        "type": "bars",
+        "title": "Cycle time từng trạm so với takt",
+        "unit": "s",
+        "items": [
+          {
+            "l": "Trạm 1",
+            "v": 45
+          },
+          {
+            "l": "Trạm 2",
+            "v": 52
+          },
+          {
+            "l": "Hàn tab",
+            "v": 72,
+            "hl": true
+          },
+          {
+            "l": "Test",
+            "v": 58
+          }
+        ],
+        "line": {
+          "v": 60,
+          "l": "Takt 60 s"
+        },
+        "note": "Trạm hàn (72 s) vượt takt → không đáp ứng nhu cầu."
+      }
     },
     {
       "heading": "Lead Time – thời gian khách hàng chờ",
@@ -182,6 +226,20 @@
     {
       "title": "Lean Enterprise Institute – Lean Lexicon",
       "url": "https://www.lean.org/lexicon-terms/"
+    }
+  ],
+  "facts": [
+    {
+      "n": "60 s",
+      "l": "takt: 25.200 s ÷ 420 sản phẩm"
+    },
+    {
+      "n": "72 s",
+      "l": "C/T trạm hàn > takt → điểm nghẽn"
+    },
+    {
+      "n": "0,83%",
+      "l": "PCE: 120 s giá trị ÷ lead time 4 giờ"
     }
   ]
 }
