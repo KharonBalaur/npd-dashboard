@@ -12,6 +12,7 @@ Ngôn ngữ giao diện: tiếng Anh / tiếng Việt; trao đổi với chủ d
 - `index.html` – chuyển hướng sang JLTN_WEBSITE; `NPD_BuildStatus.html` – chuyển hướng (giữ link cũ)
 - Các thẻ `<script src="*.js?v=…">` trong JLTN_WEBSITE.html có số phiên bản: sửa file .js nào thì đổi v (vd 20261111b → 20261112a)
   để trình duyệt không dùng bản cũ trong bộ nhớ đệm.
+- `aurora.css` – giao diện Aurora (kính mờ tím/xanh) phủ lên CSS inline của JLTN_WEBSITE.html (biến màu, #bar nổi, thẻ kính, trang chủ `.hm-*`); sửa xong đổi `?v=`. Trang chủ vẽ trong `renderHome()` (sprite SVG `AU_SPRITE`). Tên `.hm-hero` đã bị CSS cũ dùng — landing dùng `.hm-top`.
 - `JLTN_WEBSITE.html` – app chính (1 file, JS thuần). Trang: home, lib (Training), eng, zh, tool, cave, fun (Relax); showTab(t).
   Biến toàn cục: S (dữ liệu chung: links, address, library, study, history), tabNow. Thẻ `<script id="board-data">`
   PHẢI luôn rỗng: {"version":1,"projects":[],"history":[]}
