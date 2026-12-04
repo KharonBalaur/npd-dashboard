@@ -10,7 +10,7 @@
 <meta name="format-detection" content="telephone=no">
 <title>JLTN Web</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&amp;family=Patrick+Hand&amp;family=Inter:wght@300;400;500;600;700;800&amp;family=Outfit:wght@500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&amp;family=Patrick+Hand&amp;family=Inter:wght@300;400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@500;600;700;800&amp;display=swap">
 <style>
 :root{
   --navy:#14213d; --navy2:#1f2f52; --lime:#c8d400; --ink:#1b2333; --muted:#6b7385; --line:#dde2ea;
@@ -1708,7 +1708,7 @@ body.ai-full #tool .tl-app,body.ai-full #tool .tl-main{display:block;height:100%
 body.ai-full #tool .tl-run{height:100%;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
 body.ai-full #tool .tl-fr{display:block;width:100vw;height:100vh!important;height:100dvh!important;border:0}
 </style>
-<link rel="stylesheet" href="aurora.css?v=20261204e">
+<link rel="stylesheet" href="aurora.css?v=20261204h">
 </head>
 <body>
 
@@ -1822,8 +1822,9 @@ function homeStats() {
 // Home: the bamboo-grove picture fills the page, Ngọc Nhi stands on the right (her picture + name tag, see fairyStart);
 // the sect plaque sits small in the top-left corner and the six halls are a compact dock of tiles in the bottom-left corner.
 const AU_SPRITE = `<svg id="au-sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="gBub" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#e3f4ff" stop-opacity=".78"/><stop offset=".65" stop-color="#c7b6ff" stop-opacity=".6"/><stop offset="1" stop-color="#ff9fd0" stop-opacity=".62"/></radialGradient><linearGradient id="gRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd8ff"/><stop offset=".5" stop-color="#ff9fd0"/><stop offset="1" stop-color="#a58bff"/></linearGradient><linearGradient id="gF1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb4ff"/><stop offset="1" stop-color="#d7a8ff"/></linearGradient><linearGradient id="gF2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3d9"/><stop offset=".6" stop-color="#b9b0ff"/><stop offset="1" stop-color="#8fd8ff"/></linearGradient><linearGradient id="gF3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe6ff"/></linearGradient><radialGradient id="gJ" cx=".4" cy=".25" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffd3ee"/><stop offset=".75" stop-color="#b79bff"/><stop offset="1" stop-color="#77aaff"/></radialGradient><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9ffd9"/><stop offset=".5" stop-color="#ffd0f0"/><stop offset="1" stop-color="#c3a2ff"/></linearGradient><linearGradient id="gS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8f3ff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#d7e4ff"/></linearGradient><linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9fd0"/><stop offset=".5" stop-color="#b79bff"/><stop offset="1" stop-color="#52d9e6"/></linearGradient><linearGradient id="gT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b8ff"/><stop offset="1" stop-color="#7fb4ff" stop-opacity=".1"/></linearGradient><radialGradient id="gGround" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b9a4ff" stop-opacity=".55"/><stop offset="1" stop-color="#b9a4ff" stop-opacity="0"/></radialGradient><symbol id="ob-bubble" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="url(#gBub)" stroke="url(#gRim)" stroke-width="1.4"/><ellipse cx="35" cy="29" rx="15" ry="8" fill="#fff" opacity=".85" transform="rotate(-32 35 29)"/><circle cx="68" cy="70" r="4" fill="#fff" opacity=".6"/></symbol><symbol id="ob-cube" viewBox="0 0 100 100"><polygon points="50,6 92,28 50,50 8,28" fill="url(#gF3)" stroke="#fff" stroke-opacity=".8"/><polygon points="8,28 50,50 50,94 8,72" fill="url(#gF1)" stroke="#fff" stroke-opacity=".6"/><polygon points="92,28 50,50 50,94 92,72" fill="url(#gF2)" stroke="#fff" stroke-opacity=".6"/><polygon points="14,33 44,49 44,64 14,48" fill="#fff" opacity=".28"/></symbol><symbol id="ob-pyr" viewBox="0 0 100 100"><polygon points="50,6 6,70 50,94" fill="url(#gF1)" stroke="#fff" stroke-opacity=".7"/><polygon points="50,6 94,70 50,94" fill="url(#gF2)" stroke="#fff" stroke-opacity=".7"/><polygon points="50,6 6,70 50,60" fill="#fff" opacity=".35"/><polygon points="6,70 50,94 94,70 50,60" fill="url(#gF3)" opacity=".7"/></symbol><symbol id="ob-jelly" viewBox="0 0 100 100"><g fill="none" stroke="url(#gW)" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M30 54q-7 14 0 26t0 16"/><path d="M42 56q-5 14 1 26t-1 14"/><path d="M56 56q6 14 0 26t2 14"/><path d="M69 54q7 14 1 26t0 16"/></g><path d="M12 54C12 12 88 12 88 54Z" fill="url(#gJ)" stroke="url(#gRim)" stroke-width="1.2"/><ellipse cx="38" cy="30" rx="14" ry="7" fill="#fff" opacity=".6" transform="rotate(-18 38 30)"/></symbol><symbol id="ob-mush" viewBox="0 0 100 100"><rect x="40" y="46" width="20" height="46" rx="10" fill="url(#gS)" stroke="#fff"/><path d="M8 54C8 10 92 10 92 54Z" fill="url(#gM)" stroke="url(#gRim)" stroke-width="1.2"/><circle cx="50" cy="36" r="12" fill="#fff"/><circle cx="50" cy="36" r="7.5" fill="url(#gF1)"/><circle cx="50" cy="36" r="3.6" fill="#2b2f6b"/><circle cx="53" cy="33" r="1.4" fill="#fff"/></symbol><symbol id="ob-fly" viewBox="0 0 100 100"><path d="M50 50C30 14 6 18 10 44c3 18 22 22 40 6Z" fill="url(#gW)" opacity=".9" stroke="#fff"/><path d="M50 50C70 14 94 18 90 44c-3 18-22 22-40 6Z" fill="url(#gF2)" opacity=".9" stroke="#fff"/><path d="M50 52C32 60 22 84 38 88c12 2 12-22 12-36Z" fill="url(#gF1)" opacity=".85" stroke="#fff"/><path d="M50 52c18 8 28 32 12 36-12 2-12-22-12-36Z" fill="url(#gM)" opacity=".85" stroke="#fff"/><rect x="48" y="30" width="4" height="46" rx="2" fill="#fff" opacity=".9"/></symbol><symbol id="ob-gem" viewBox="0 0 100 100"><polygon points="50,94 6,40 24,12 76,12 94,40" fill="url(#gF1)" stroke="#fff" stroke-opacity=".8"/><polygon points="6,40 94,40 50,94" fill="url(#gF2)" opacity=".85"/><polygon points="24,12 36,40 50,12" fill="#fff" opacity=".5"/><polygon points="76,12 64,40 50,12" fill="#fff" opacity=".3"/></symbol><symbol id="ob-star" viewBox="0 0 24 24"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11Z" fill="#fff"/></symbol></defs></svg>`;
-const objIc = (id, cls = "") => `<svg class="ob ${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#ob-${id}"/></svg>`;
-const HALL_OBJ = { lib:"bubble", eng:"cube", zh:"pyr", tool:"jelly", cave:"mush", fun:"fly" };
+const AU_IMG = new Set(["pyr", "star", "gem", "fly", "mush", "cube", "octo"]);   // ảnh kính 3D trong assets/aurora/ (bubble, jelly còn là SVG)
+const objIc = (id, cls = "") => AU_IMG.has(id) ? `<img class="ob ${cls}" src="assets/aurora/${id}.webp?v=1" alt="" loading="lazy" decoding="async">` : `<svg class="ob ${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#ob-${id}"/></svg>`;
+const HALL_OBJ = { lib:"bubble", eng:"cube", zh:"pyr", tool:"octo", cave:"mush", fun:"fly" };
 // Home: landing page in the "Aurora" look – hero with iridescent glass objects, six halls as a strip of glass cards,
 // carousel of knowledge collections, call-to-action banner, personal stats and footer. Ngọc Nhi floats bottom-right (fairyStart).
 function renderHome() {
@@ -1843,15 +1844,17 @@ function renderHome() {
   const cols = COLS.map(c => `<button class="hc" style="--h:${c.h}" ${c.tool ? `data-tool="${c.tool}"` : `data-go="${c.go}"`}><span class="hc-bg"></span>${objIc(c.o)}<span class="hc-t"><b>${esc(c.t)}</b><small>${esc(c.n)} · ${esc(c.s)}</small></span></button>`).join("");
   const st4 = [["lib", "Training", stat.lib || "—", "bubble"], ["eng", "English", stat.eng || "—", "cube"], ["zh", "中文", stat.zh || "—", "gem"], ["cave", "Động Phủ", stat.cave || "—", "mush"]]
     .map(([g, l, v, o]) => `<button class="hs" data-go="${g}">${objIc(o)}<span><b>${esc(v)}</b><small>${esc(l)}</small></span></button>`).join("");
+  const si = (id, x, y, w, h) => AU_IMG.has(id) ? `<image href="assets/aurora/${id}.webp?v=1" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>` : `<use href="#ob-${id}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
   const scene = `<svg class="hm-scn" viewBox="0 0 640 470" role="img" aria-label="Hình minh họa">
-    <ellipse cx="330" cy="418" rx="290" ry="34" fill="url(#gGround)"/>
-    <g class="fl f2"><use href="#ob-mush" x="402" y="92" width="190" height="190"/></g>
-    <g class="fl f1"><use href="#ob-bubble" x="228" y="6" width="176" height="176"/></g>
-    <g class="fl f3"><use href="#ob-cube" x="10" y="206" width="200" height="200"/></g>
-    <g class="fl f4"><use href="#ob-pyr" x="170" y="190" width="260" height="260"/></g>
-    <g class="fl f5"><use href="#ob-jelly" x="474" y="282" width="140" height="140"/></g>
-    <g class="fl f1"><use href="#ob-fly" x="14" y="52" width="92" height="92"/></g>
-    <g class="tw"><use href="#ob-star" x="150" y="110" width="22" height="22"/><use href="#ob-star" x="560" y="40" width="26" height="26"/><use href="#ob-star" x="440" y="236" width="16" height="16"/><use href="#ob-star" x="46" y="176" width="14" height="14"/></g></svg>`;
+    <ellipse cx="330" cy="420" rx="290" ry="32" fill="url(#gGround)"/>
+    <g class="fl f2">${si("mush", 440, 30, 170, 170)}</g>
+    <g class="fl f1">${si("bubble", 236, 0, 150, 150)}</g>
+    <g class="fl f3">${si("cube", 6, 190, 190, 190)}</g>
+    <g class="fl f4">${si("pyr", 150, 100, 270, 270)}</g>
+    <g class="fl f5">${si("jelly", 520, 236, 104, 104)}</g>
+    <g class="fl f2">${si("octo", 262, 258, 250, 188)}</g>
+    <g class="fl f1">${si("fly", 20, 40, 100, 86)}</g>
+    <g class="tw">${si("star", 160, 96, 26, 26)}${si("star", 580, 8, 30, 30)}${si("star", 430, 220, 18, 18)}${si("star", 50, 160, 16, 16)}</g></svg>`;
   el.innerHTML = `<div class="hm">
     <section class="hm-top"><div class="hm-copy">
       <span class="hm-chip">✦ QE Workspace · ${esc(S.address)}</span>
