@@ -9,11 +9,12 @@ const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURICom
 let bad = 0; const ok = (c, m) => { console.log(c ? '  ✓' : '  ✗', m); if (!c) bad++; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const calls = { ai_put: 0, ai_get: 0 };
-let unsupported = false, offlineFail = false;
+let unsupported = false, offlineFail = false, netDown = false;     // netDown: máy chủ không với tới (mất mạng) nhưng trang web vẫn tải được
 async function wire(ctx) {
   await ctx.route('**/script.google.com/**', async route => {
     const req = JSON.parse(route.request().postData() || '{}');
     const H = { 'access-control-allow-origin': '*', 'content-type': 'application/json' };
+    if (netDown && req.action !== undefined) return route.abort('failed');
     if (req.action in calls) calls[req.action]++;
     if (unsupported && /^ai_/.test(req.action)) return route.fulfill({ status: 200, headers: H, body: JSON.stringify({ ok: false, error: 'Yêu cầu không hợp lệ' }) });
     return route.fulfill({ status: 200, headers: H, body: JSON.stringify(G.post(req)) });
@@ -110,7 +111,51 @@ const row = () => { const t = G.sheets['AI_Progress']; return t && t.rows[1] ? J
   const solo = await (await browser.newContext()).newPage(); await solo.goto(`http://localhost:${srv.address().port}/ai-learning/index.html`); await solo.waitForSelector('#sync');
   ok(await solo.locator('#sync').innerText() === 'Chỉ lưu trên máy này', 'không đăng nhập: "Chỉ lưu trên máy này"');
 
-  const errs = [...A.errs, ...B.errs, ...C.errs]; ok(errs.length === 0, 'không có lỗi JS ở trang (' + errs.slice(0, 2).join(' | ') + ')');
+  console.log('Đăng xuất rồi đăng nhập lại: không mất tiến độ (lỗi "học AI không lưu được, reset khi đăng nhập lại")');
+  const aiKeys = page => page.evaluate(() => Object.keys(localStorage).filter(k => /^npdAi@/.test(k)).sort());
+  const relogin = async (page, user, pass) => { await page.waitForSelector('#npd-login form'); await page.fill('input[name=u]', user); await page.fill('input[name=p]', pass); await page.click('.go');
+    await page.waitForSelector('#npd-login', { state: 'detached', timeout: 15000 }); await page.waitForTimeout(800); };
+  const reopen = async page => { await page.evaluate(() => { toolSel = 'ai'; showTab('tool'); }); const fh = await page.waitForSelector('iframe.tl-fr'); const fr = await fh.contentFrame(); await fr.waitForSelector('#sync'); return fr; };
+  const logoutNow = async page => { await page.evaluate(() => { NPD.logout(); }).catch(() => {}); await page.waitForSelector('#npd-login form', { timeout: 15000 }); await page.waitForTimeout(500); };
+  G.reset([['hocvien', 'MatKhauAi123', 'Học Viên', 'Member', '']]); unsupported = false;
+  // 1) đăng xuất NGAY sau khi học, chưa tới 3 giây debounce
+  const D = await openTool(browser, 'hocvien', 'MatKhauAi123'); await waitStatus(D.fr, 'Đã lưu ☁️', 8000);
+  await D.page.evaluate(() => { localStorage.setItem('npdCave@hocvien', '{"x":1}'); localStorage.setItem('npdStack@hocvien', '{"v":1}'); });
+  await learn(D.fr, 'n1-01'); ok(await status(D.fr) === 'Đang lưu...', 'vừa học xong, chưa gửi (còn "Đang lưu...")');
+  await logoutNow(D.page);
+  ok(row() && row().passed['n1-01'] === true, 'đăng xuất ngay: tiến độ đã được gửi lên Sheet trước khi xóa dữ liệu trên máy');
+  ok((await aiKeys(D.page)).length === 0, 'tiến độ đã gửi xong → xóa khỏi máy như mọi dữ liệu cá nhân (không còn npdAi@, không còn cờ ~dirty)');
+  ok(await D.page.evaluate(() => localStorage.getItem('npdCave@hocvien') === null), 'dữ liệu cá nhân khác (npdCave) vẫn bị xóa khi đăng xuất (máy dùng chung)');
+  ok(await D.page.evaluate(() => localStorage.getItem('npdStack@hocvien') !== null), 'khóa chỉ lưu trên máy, chưa có bản trên máy chủ (npdStack) được giữ lại; tiến độ Academy đã đồng bộ nên xóa như dữ liệu cá nhân khác (xem test-academy-sync.js)');
+  await relogin(D.page, 'hocvien', 'MatKhauAi123'); let fd = await reopen(D.page); await waitStatus(fd, 'Đã lưu ☁️', 8000);
+  ok(await fd.evaluate(() => P.passed['n1-01'] === true), 'đăng nhập lại: vẫn thấy bài 1 đã đạt');
+  // 2) máy chủ không với tới lúc đăng xuất: bản trên máy được giữ, đăng nhập lại thì gộp và gửi
+  netDown = true; await learn(fd, 'n1-02'); await waitStatus(fd, 'Chỉ lưu trên máy này', 8000);
+  await logoutNow(D.page);
+  ok(row().passed['n1-02'] === undefined, 'mất mạng: Sheet chưa có bài 2');
+  ok(JSON.stringify(await aiKeys(D.page)) === JSON.stringify(['npdAi@hocvien', 'npdAi@hocvien~dirty']), 'mất mạng: bản trên máy + cờ chưa gửi KHÔNG bị xóa khi đăng xuất');
+  netDown = false; await relogin(D.page, 'hocvien', 'MatKhauAi123'); fd = await reopen(D.page);
+  ok(await waitStatus(fd, 'Đã lưu ☁️', 10000) && await fd.evaluate(() => P.passed['n1-01'] === true && P.passed['n1-02'] === true), 'đăng nhập lại có mạng: còn bài 1 và 2, đã gửi lên');
+  ok(row().passed['n1-02'] === true && row().passed['n1-01'] === true, 'Sheet có cả bài 1 và bài 2');
+  // 3) công cụ đã đóng khi chưa gửi được: đăng xuất tự gửi từ web chính
+  netDown = true; await learn(fd, 'n1-03'); await waitStatus(fd, 'Chỉ lưu trên máy này', 8000);
+  await D.page.evaluate(() => { showTab('home'); document.querySelectorAll('iframe.tl-fr').forEach(f => f.remove()); }); await D.page.waitForTimeout(800); ok(await D.page.evaluate(() => !document.querySelector('iframe.tl-fr')), 'đã đóng công cụ (không còn iframe)');
+  netDown = false; await logoutNow(D.page);
+  ok(row().passed['n1-03'] === true, 'công cụ đã đóng: đăng xuất tự gửi nốt bài 3 từ web chính');
+  ok((await aiKeys(D.page)).length === 0, 'gửi được → xóa bản trên máy');
+  // 4) máy chủ chưa cập nhật Apps Script: không bao giờ gửi được → đăng xuất không được xóa tiến độ
+  await relogin(D.page, 'hocvien', 'MatKhauAi123'); unsupported = true; await D.page.evaluate(() => { localStorage.removeItem('npdAi@hocvien'); localStorage.removeItem('npdAi@hocvien~dirty'); });
+  fd = await reopen(D.page); await waitStatus(fd, 'Chỉ lưu trên máy này', 8000); await learn(fd, 'n1-01'); await sleep(3600);
+  ok(await status(fd) === 'Chỉ lưu trên máy này', 'máy chủ cũ: "Chỉ lưu trên máy này"');
+  await logoutNow(D.page);
+  ok((await aiKeys(D.page)).includes('npdAi@hocvien'), 'máy chủ cũ: đăng xuất KHÔNG xóa tiến độ trên máy (không còn bản nào khác)');
+  await relogin(D.page, 'hocvien', 'MatKhauAi123'); fd = await reopen(D.page); await waitStatus(fd, 'Chỉ lưu trên máy này', 8000);
+  ok(await fd.evaluate(() => P.passed['n1-01'] === true), 'máy chủ cũ: đăng nhập lại vẫn thấy bài đã học');
+  unsupported = false; await D.page.reload(); await D.page.waitForTimeout(1200); fd = await reopen(D.page);
+  ok(await waitStatus(fd, 'Đã lưu ☁️', 10000) && row() && row().passed['n1-01'] === true, 'cập nhật Apps Script xong, mở lại công cụ → tiến độ giữ trên máy được gửi lên Sheet');
+  await D.ctx.close();
+
+  const errs = [...A.errs, ...B.errs, ...C.errs, ...D.errs]; ok(errs.length === 0, 'không có lỗi JS ở trang (' + errs.slice(0, 2).join(' | ') + ')');
   await browser.close(); srv.close();
   console.log(bad ? `\nCÓ ${bad} LỖI` : '\nTất cả đạt'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

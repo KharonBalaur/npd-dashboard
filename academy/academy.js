@@ -19,7 +19,7 @@ var safeUrl = function (u) { return /^https?:\/\//i.test(u) ? u : "#"; };
 var storeOk = true, P = load();
 function clean(o) { o = o && typeof o === "object" ? o : {}; if (!o.mods || typeof o.mods !== "object") o.mods = {}; if (!o.known || typeof o.known !== "object") o.known = {}; if (!o.exams || typeof o.exams !== "object") o.exams = {}; o.v = 1; return o; }
 function load() { try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { storeOk = false; return clean(null); } }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { storeOk = false; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { storeOk = false; } try { if (EMBED && parent.npdPersonal) parent.npdPersonal(KEY); } catch (e) { /* chạy riêng: chỉ lưu trên máy */ } }   /* web chính (sheets-bridge.js) gửi lên tab Cá nhân của Sheet sau ~1,2 giây */
 function pm(id) { return P.mods[id] || (P.mods[id] = {}); }
 
 /* ---------- Dữ liệu ---------- */

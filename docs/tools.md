@@ -55,7 +55,7 @@ Chuyển từ `CLAUDE.md` nguyên văn (chỉ đổi chỗ, không bỏ thông t
 - Nội dung: `academy/content/aiag/modules.json` {modules:[{id,file,title,icon,summary}]} + mỗi module một file JSON
   {id,title,edition,icon,basics[{heading,body,example}],quiz[{q,options,answer,explain}],advanced[{heading,body}],glossary[{en,vi,def}],sources[{title,url}]};
   trường tùy chọn `flow:[…]` vẽ sơ đồ chip ở tab Nền tảng. Thêm module = thêm file JSON + một dòng trong modules.json (không sửa code). body/example hỗ trợ **đậm** và xuống dòng.
-- Tiến độ npdAcademy@user (localStorage, chưa đồng bộ Sheet): {v:1, mods:{id:{basics,adv,best,badge}}, known:{"modId|term":true}, theme}. Quiz >= 80% → badge (giữ mãi). Không đổi id module đã phát hành.
+- Tiến độ npdAcademy@user (localStorage, ĐỒNG BỘ tab "Cá nhân" của Sheet như npdIv: `save()` gọi `parent.npdPersonal(KEY)`; khóa npdAcademy nằm trong MINE ở sheets-bridge.js và MINE_KEYS ở Code.gs – Apps Script cũ chưa có khóa này thì chỉ lưu trên máy, đăng xuất không xóa; hai máy cùng đổi → giữ bản nhiều bước / huy hiệu hơn, bản kia ở `npdAcademy~bak@user`): {v:1, mods:{id:{basics,adv,best,badge}}, known:{"modId|term":true}, theme}. Quiz >= 80% → badge (giữ mãi). Không đổi id module đã phát hành.
 - Nội dung diễn đạt lại, không chép nguyên văn manual AIAG; cần mở qua http(s) (fetch JSON không chạy với file://).
 - Widget trong tab Nâng cao: mục `advanced[i].widget = {type, …}`; loại hiện có `ap` (tra Action Priority từ S/O/D; cấu hình `rules` [[sMin,sMax,oMin,oMax,dMin,dMax,"H|M|L"]] khớp đầu tiên thắng, `labels`, `note`). Bảng trong 02-fmea.json là xấp xỉ giáo khoa, CHƯA phải bảng AP chính thức: thay `rules` bằng bảng chính thức khi có. Thêm loại widget mới = thêm vào `WIDGETS` trong academy.js.
 - Widget `grr` (kết luận từ %GR&R + ndc; cấu hình good/limit/ndcMin) trong 04-msa.json và `cpk` (Cp/Cpk hoặc Pp/Ppk từ USL, LSL, mean, sigma; cấu hình targets {within, overall}, marginal) trong 05-spc.json.
@@ -70,7 +70,10 @@ Chuyển từ `CLAUDE.md` nguyên văn (chỉ đổi chỗ, không bỏ thông t
   Mở công cụ: ai_get → gộp với localStorage: bản có `at` mới hơn làm gốc, bản cũ chỉ BỔ SUNG bài đã đạt / điểm cao hơn (trừ khi bản mới hơn Reset sau đó: `rs`). Lưu: `save()` ghi localStorage ngay + đặt `at`,
   gửi Sheet sau 3 giây không sửa; cờ chưa gửi ở localStorage `<khóa>~dirty`; mất mạng / lỗi → thử lại khi `online`, mỗi 30 giây, backoff 5–120 giây, và khi ẩn / đóng trang (keepalive). Server từ chối bản cũ hơn (`stale`, trả bản đang lưu) → trang gộp rồi gửi lại.
   Góc trái dưới: "Đã lưu ☁️" / "Đang lưu..." / "Chỉ lưu trên máy này" (chạy riêng, chưa đăng nhập, mất mạng, hoặc Apps Script chưa cập nhật). Chỉ thêm trường `at`, `rs`; không đổi định dạng cũ.
-  Kiểm thử: `node tools/test-ai-sync.js` (2 trình duyệt cùng tài khoản; cần Playwright) và phần "Tiến độ AI" trong `node tools/test-auth.js`.
+  Đăng xuất (sheets-auth.js `logout`): trước khi hủy token gửi nốt tiến độ AI (công cụ đang mở: `window.npdAiFlush()` = `Sync.flush()`; đã đóng mà còn cờ `~dirty`: web chính gọi `ai_put`); sau đó `wipeLocal` xóa dữ liệu cá nhân trên máy NHƯNG giữ lại
+  (1) khóa có cờ `~dirty` (chưa gửi được: mất mạng, Apps Script chưa cập nhật… – lần đăng nhập sau công cụ tự gộp và gửi) và (2) khóa chỉ lưu trên máy, chưa đồng bộ Sheet (`LOCAL_ONLY`: npdStack) hoặc máy chủ chưa hỗ trợ (`npdMineUnsupported`, vd. Apps Script cũ chưa có khóa npdAcademy). Trước đây mọi khóa `…@user` bị xóa nên đăng xuất ngay
+  sau khi học (chưa tới 3 giây) hoặc khi máy chủ chưa cập nhật Apps Script là mất sạch tiến độ.
+  Kiểm thử: `node tools/test-ai-sync.js` (2 trình duyệt cùng tài khoản + phần đăng xuất / đăng nhập lại; cần Playwright) và phần "Tiến độ AI" trong `node tools/test-auth.js`.
 
 ## Knowledge – Kho kiến thức QE (key `acad`, nhóm "l" Học tập, thư mục `academy/`; trước đây "AIAG Core Tools Academy")
 - Gộp mọi bộ kiến thức thành một công cụ. `academy/content/index.json` liệt kê các bộ {id, title, icon, dir, desc}; mỗi bộ có `modules.json` {modules:[{id,file,title,icon,summary,core?}]} và mỗi module một file JSON

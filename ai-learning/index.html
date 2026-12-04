@@ -658,6 +658,12 @@ const Sync = (() => {
     } catch (e) { backoff(); return false; }
     finally { busy = false; if (again) { again = false; later(300); } }
   }
+  // Đăng xuất / đóng công cụ: gửi nốt phần chưa gửi (không chờ debounce 3 giây). true = không còn gì chờ gửi.
+  async function flush() {
+    clearTimeout(timer); timer = 0; clearTimeout(retryT);
+    for (let i = 0; i < 4 && isDirty(); i++) { if (busy) { await new Promise(r => setTimeout(r, 400)); continue; } if (!can() || off) break; await push(false); }
+    return !isDirty();
+  }
   function mark() {
     setDirty(true);
     if (!can()) { show("local", whyLocal()); return; }
@@ -672,12 +678,13 @@ const Sync = (() => {
     setInterval(() => { if (isDirty() && !busy && !timer) push(false); }, 30000);
     pull();
   }
-  return { start, mark, push, pull, state: () => ({ dirty: isDirty(), off, can: can() }) };
+  return { start, mark, push, pull, flush, state: () => ({ dirty: isDirty(), off, can: can() }) };
 })();
 
 applyTheme();
 go("learn");
 Sync.start();
+window.npdAiFlush = () => Sync.flush();                                  // web chính (đăng xuất) gọi để gửi nốt tiến độ trước khi xóa dữ liệu trên máy
 </script>
 </body>
 </html>
