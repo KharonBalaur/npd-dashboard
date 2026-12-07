@@ -94,7 +94,7 @@ html[data-theme=dark] .chip.on{background:var(--lime);color:var(--navy);border-c
 optgroup{font-style:normal}
 
 /* ===================== Giao diện trực quan (poster · trang "mổ xẻ") ===================== */
-:root{--paper:#eeeaff;--paper2:#e4e8ff;--red:#e0483e;--ff:Outfit,Inter,"Segoe UI",system-ui,sans-serif;--sh1:0 1px 2px rgba(40,30,10,.06),0 8px 24px rgba(40,30,10,.07);--sh2:0 2px 4px rgba(40,30,10,.08),0 18px 40px rgba(40,30,10,.14)}
+:root{--paper:#eeeaff;--paper2:#e4e8ff;--red:#e0483e;--ff:"Be Vietnam Pro",Inter,"Segoe UI",system-ui,sans-serif;--sh1:0 1px 2px rgba(40,30,10,.06),0 8px 24px rgba(40,30,10,.07);--sh2:0 2px 4px rgba(40,30,10,.08),0 18px 40px rgba(40,30,10,.14)}
 html[data-theme=dark]{--paper:#0d1529;--paper2:#131d36;--sh1:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);--sh2:0 2px 4px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.5)}
 body{background:radial-gradient(900px 600px at 10% -5%,#ffd9ec,transparent 60%),radial-gradient(900px 700px at 95% 5%,#cfe0ff,transparent 60%),var(--paper) fixed}
 h1,h2,h3,.fact b,.fmx,.score{font-family:var(--ff)}
