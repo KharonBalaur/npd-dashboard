@@ -3,7 +3,8 @@
  * Dùng các hàm chung của JLTN_WEBSITE.html: $, esc, lsGet, lsSet, uKey, pgHead. Nút dùng thuộc tính data-f (không đụng data-x của trang chính).
  * Bảng Xếp Hạng (mục "top"): kỷ lục mọi người, lấy từ action "rank" (row.fun, Code.gs funBest_).
  * Kỷ lục lưu theo tài khoản: npdFun@user = { best:{spot, react, memo, math}, plays:{trò:số lần}, calm:số phút đã thở,
- *   gen: game Bản Nguyên Kỳ Duyên (genesis.js) }
+ *   gen: game Bản Nguyên Kỳ Duyên (genesis.js),
+ *   bg: { caro|chess|xiangqi: { w, l, d } } số ván thắng / thua / hòa của các trò cờ (boardgames/) }
  * (chỉ thêm trường; đồng bộ lên tab "Cá nhân" qua sheets-bridge như các dữ liệu cá nhân khác).
  */
 (function () {
@@ -13,6 +14,9 @@
     ['react', '⚡', 'Phản Xạ', 'Đèn xanh là bấm! 5 lượt, tính thời gian phản xạ trung bình.'],
     ['memo', '💊', 'Luyện Đan', 'Lật thẻ tìm cặp dược liệu giống nhau, càng ít lượt càng giỏi.'],
     ['math', '🧮', 'Tính Nhẩm', '60 giây tính nhẩm nhanh: cộng, trừ, nhân, phần trăm.'],
+    ['caro', '🛠', 'Caro Ryobi', 'Caro với 2 công cụ cầm tay thay cho X và O: tự chọn cỡ bàn, số quân thắng, luật; chơi với máy, 2 người, phòng online hoặc đấu bảng.'],
+    ['chess', '♟', 'Cờ Vua', 'Cờ vua đầy đủ luật (nhập thành, phong cấp, bắt Tốt qua đường) – chơi với máy, 2 người hoặc phòng online, có hướng dẫn từng bước.'],
+    ['xiangqi', '🐘', 'Cờ Tướng', 'Cờ tướng đầy đủ luật (cản chân Mã, cản mắt Tượng, Pháo, hai Tướng đối mặt) – chơi với máy, 2 người hoặc phòng online, có hướng dẫn.'],
     ['calm', '🌬', 'Tĩnh Tâm', 'Thở hộp 4 – 4 – 4 – 4 theo vòng tròn, 1 đến 5 phút cho đầu óc nhẹ nhõm.'],
     ['idea', '🎲', 'Gieo Quẻ 5 Phút', 'Không biết làm gì? Gieo một quẻ: việc nhỏ, câu đố hoặc chuyện cười QE.'],
     ['top', '🏆', 'Bảng Xếp Hạng', 'Ai mắt tinh, tay nhanh, nhớ giỏi, nhẩm siêu nhất tông môn? Xem kỷ lục của mọi người.'],
@@ -48,9 +52,11 @@
   const played = k => { const d = fs(); d.plays[k] = (+d.plays[k] || 0) + 1; fsave(d); };
   // kỷ lục: lower = true nghĩa là càng nhỏ càng tốt (ms, số lượt)
   const record = (k, v, lower) => { const d = fs(), o = d.best[k]; const better = o === undefined || (lower ? v < o : v > o); if (better) { d.best[k] = v; fsave(d); } return better; };
-  const bestTxt = k => { const b = fs().best[k]; if (b === undefined) return 'chưa có kỷ lục';
+  const BGK = ['caro', 'chess', 'xiangqi'];
+  const bgTxt = k => { const o = (fs().bg || {})[k]; return o && (o.w || o.l || o.d) ? `Thắng ${o.w || 0} · Hòa ${o.d || 0} · Thua ${o.l || 0}` : 'chưa có ván nào'; };
+  const bestTxt = k => { if (BGK.includes(k)) return bgTxt(k); const b = fs().best[k]; if (b === undefined) return 'chưa có kỷ lục';
     return k === 'react' ? `kỷ lục ${b} ms` : k === 'memo' ? `kỷ lục ${b} lượt` : k === 'spot' ? `kỷ lục ${b} màn` : k === 'math' ? `kỷ lục ${b} câu` : ''; };
-  const stop = () => { clearInterval(timer); clearTimeout(timer); cancelAnimationFrame(raf); timer = 0; raf = 0; };
+  const stop = () => { clearInterval(timer); clearTimeout(timer); cancelAnimationFrame(raf); timer = 0; raf = 0; if (window.BG && BG.stopAll) BG.stopAll(); };   // BG.stopAll: dừng hỏi phòng online / đồng hồ của các trò cờ
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -208,6 +214,17 @@
   // ---------- Bản Nguyên Kỳ Duyên (genesis.js – lưu trong npdFun.gen) ----------
   VIEW.gene = () => { if (!T || T.k !== 'gene') { played('gene'); T = { k:'gene' }; } const s = $('#fnStage'); if (!s) return;
     if (window.GenesisGame) GenesisGame.mount(s); else stage('<p class="fn-p">Không tải được game (genesis.js).</p>'); };
+
+  // ---------- Trò cờ: Caro Ryobi, Cờ Vua, Cờ Tướng (thư mục boardgames/, nạp khi mở trò lần đầu) ----------
+  // core.js (dùng chung) → engine → giao diện. Kết quả (thắng / thua / hòa) ghi vào npdFun.bg; lỗi tải thì báo, không ảnh hưởng các trò khác.
+  const BGV = '20261217a', BGJS = { caro: ['caro-engine.js', 'caro-tools.js', 'caro.js'], chess: ['chess-engine.js', 'duel.js', 'chess.js'], xiangqi: ['xiangqi-engine.js', 'duel.js', 'xiangqi.js'] }, bgJs = {};
+  const bgScript = f => bgJs[f] || (bgJs[f] = new Promise((ok, no) => { const el = document.createElement('script'); el.src = 'boardgames/' + f + '?v=' + BGV; el.onload = ok; el.onerror = () => { delete bgJs[f]; no(new Error(f)); }; document.head.appendChild(el); }));
+  const bgLoad = async k => { await bgScript('core.js'); for (const f of BGJS[k]) await bgScript(f); };
+  const bgRec = k => r => { if (r !== 'w' && r !== 'l' && r !== 'd') return; const d = fs(); d.bg = d.bg && typeof d.bg === 'object' ? d.bg : {}; const o = d.bg[k] = Object.assign({ w: 0, l: 0, d: 0 }, d.bg[k]); o[r] = (+o[r] || 0) + 1; fsave(d); };
+  const bgView = k => { if (!$('#fnStage')) return; const tok = T = { k, bg: true }; stage('<p class="fn-p">⏳ Đang tải trò chơi…</p>');
+    bgLoad(k).then(() => { if (T !== tok || cur !== k) return; const s = $('#fnStage'); if (s) BG.games[k].mount(s, { rec: bgRec(k), played: () => played(k) }); })
+      .catch(() => { if (T === tok) stage('<p class="fn-p">Không tải được trò chơi (thư mục boardgames). Kiểm tra mạng rồi bấm lại ô trò chơi.</p>'); }); };
+  BGK.forEach(k => { VIEW[k] = () => bgView(k); });
 
   // ---------- Gieo Quẻ 5 Phút ----------
   VIEW.idea = () => { const it = T && T.k === 'idea' ? T.it : null;

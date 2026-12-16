@@ -43,6 +43,8 @@ const CFG = {
   PRACTICE_MAX: 4000,      // ký tự / bài thực hành
   PRACTICE_SEND: 400,      // Admin: số dòng mới nhất gửi về (dòng Chờ duyệt luôn được gửi)
   SHEET_AI: 'AI_Progress', // tiến độ công cụ "Học sử dụng AI": Username | ProgressJSON | UpdatedAt (mỗi người chỉ đọc / ghi dòng của mình)
+  ROOM_SEC: 6 * 60 * 60,   // phòng chơi cờ (caro / cờ vua / cờ tướng) sống tối đa 6 giờ kể từ thao tác cuối (CacheService)
+  ROOM_MAX_MOVES: 1000,
   AI_MAX: 45000,           // ký tự JSON tiến độ AI (giới hạn của một ô Sheet là 50.000)
 };
 
@@ -96,6 +98,14 @@ function doPost(e) {
       case 'presence': out = presence_(req.token, req.model, req.active); break;
       case 'ai_get': out = aiGet_(req.token); break;
       case 'ai_put': out = aiPut_(req.token, req.progress, req.at); break;
+      case 'room_new': out = roomNew_(req.token, req.game, req.cfg, req.first); break;
+      case 'room_list': out = roomList_(req.token, req.game); break;
+      case 'room_join': out = roomJoin_(req.token, req.code); break;
+      case 'room_get': out = roomGet_(req.token, req.code, req.rev); break;
+      case 'room_move': out = roomMove_(req.token, req.code, req.g, req.seq, req.mv, req.res); break;
+      case 'room_end': out = roomEnd_(req.token, req.code, req.g, req.w, req.why); break;
+      case 'room_again': out = roomAgain_(req.token, req.code, req.g); break;
+      case 'room_leave': out = roomLeave_(req.token, req.code); break;
       case 'logout': out = logout_(req.token); break;
       default:       out = { ok: false, error: 'Yêu cầu không hợp lệ' };
     }
@@ -910,6 +920,147 @@ function aiPut_(token, progress, at) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/* ---------------- Phòng chơi cờ (caro / cờ vua / cờ tướng) ----------------
+ * Phòng nằm trong CacheService (không ghi Sheet): key rm_<MÃ> = JSON phòng, rm_idx = chỉ mục phòng đang chờ. Sống tối đa ROOM_SEC kể từ lần cập nhật cuối.
+ * Hai người chơi (chủ phòng = 0, khách = 1) gửi nước đi tuần tự; trang hỏi lại bằng room_get (kèm rev để khỏi tải lại khi chưa đổi).
+ * Máy chủ kiểm: đúng người chơi trong phòng, đúng LƯỢT, đúng số thứ tự nước (seq) và đúng ván (g), định dạng nước đi, ô caro trong bàn và chưa ai đặt.
+ * Máy chủ KHÔNG chạy luật cờ vua / cờ tướng / chuỗi caro: tính hợp lệ của nước đi và kết quả do hai trang cùng kiểm (bạn bè chơi với nhau).
+ * Tên đăng nhập không bao giờ gửi cho người khác: chỉ có họ tên và "you" (bạn là người chơi số mấy).
+ */
+const ROOM_GAMES = ['caro', 'chess', 'xiangqi'], ROOM_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function roomCfg_(game, c) {
+  c = c && typeof c === 'object' ? c : {};
+  if (game !== 'caro') return {};
+  const iv = (v, lo, hi, d) => { v = Math.round(Number(v)); return isNaN(v) ? d : Math.max(lo, Math.min(hi, v)); }, r = c.rules && typeof c.rules === 'object' ? c.rules : {};
+  const w = iv(c.w, 3, 30, 15), h = iv(c.h, 3, 30, w);
+  const tools = Array.isArray(c.tools) ? c.tools.slice(0, 2).map(t => String(t).replace(/[^a-z]/g, '').slice(0, 12)) : [];
+  return { w, h, k: iv(c.k, 3, Math.min(10, Math.max(w, h)), 5), rules: { exact: !!r.exact, blockEnds: !!r.blockEnds, centerFirst: !!r.centerFirst, misere: !!r.misere, mpt: Number(r.mpt) === 2 ? 2 : 1, wrap: !!r.wrap }, tools, seed: iv(c.seed, 1, 2147483646, 1) };
+}
+// người chơi (0 / 1) phải đi nước thứ n (n = số nước đã đi)
+function roomTurn_(room, n) {
+  if (room.game === 'caro' && room.cfg.rules && room.cfg.rules.mpt === 2) return n === 0 ? room.first : ((((n - 1) >> 1) % 2 === 0) ? 1 - room.first : room.first);
+  return n % 2 === 0 ? room.first : 1 - room.first;
+}
+function roomMoveOk_(room, mv) {
+  if (room.game === 'caro') { const c = room.cfg, n = Number(mv); return typeof mv === 'number' && n === Math.floor(n) && n >= 0 && n < c.w * c.h && room.moves.indexOf(n) < 0; }
+  if (typeof mv !== 'string') return false;
+  return room.game === 'chess' ? /^[a-h][1-8][a-h][1-8][qrbn]?$/.test(mv) : /^[a-i](10|[1-9])[a-i](10|[1-9])$/.test(mv);
+}
+function roomLoad_(code) {
+  const raw = CacheService.getScriptCache().get('rm_' + String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8));
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch (e) { return null; }
+}
+function roomSave_(room) { room.rev = (room.rev || 0) + 1; room.upd = Date.now(); CacheService.getScriptCache().put('rm_' + room.code, JSON.stringify(room), CFG.ROOM_SEC); }
+function roomIdx_() { try { return JSON.parse(CacheService.getScriptCache().get('rm_idx') || '{}') || {}; } catch (e) { return {}; } }
+function roomIdxSave_(ix) { CacheService.getScriptCache().put('rm_idx', JSON.stringify(ix), CFG.ROOM_SEC); }
+function roomMe_(room, user) { return room.players.findIndex(p => p && p.u === norm_(user.username)); }
+function roomView_(room, me) {
+  return { ok: true, code: room.code, game: room.game, cfg: room.cfg, status: room.status, g: room.g, first: room.first, moves: room.moves, res: room.res, score: room.score, rev: room.rev,
+    players: room.players.map(p => p ? { name: p.name, left: !!p.left } : null), you: me, again: room.again };
+}
+function roomWith_(token, code, fn) {                                          // đọc phòng + khóa + ghi lại; fn(room, me, user) trả { out } hoặc { out, save: true }
+  const user = authFresh_(token);
+  if (!user) return { ok: false, expired: true, error: 'Phiên đăng nhập đã hết hạn' };
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) return { ok: false, error: 'Máy chủ bận, thử lại sau' };
+  try {
+    const room = roomLoad_(code); if (!room) return { ok: false, error: 'Không thấy phòng (đã đóng hoặc nhập sai mã)' };
+    const me = roomMe_(room, user), r = fn(room, me, user);
+    if (r.save) roomSave_(room);
+    return r.out === undefined ? roomView_(room, r.me !== undefined ? r.me : me) : r.out;
+  } finally { lock.releaseLock(); }
+}
+function roomNew_(token, game, cfg, first) {
+  const user = authFresh_(token);
+  if (!user) return { ok: false, expired: true, error: 'Phiên đăng nhập đã hết hạn' };
+  if (ROOM_GAMES.indexOf(game) < 0) return { ok: false, error: 'Trò chơi không hợp lệ' };
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) return { ok: false, error: 'Máy chủ bận, thử lại sau' };
+  try {
+    const ix = roomIdx_(), now = Date.now();
+    Object.keys(ix).forEach(k => { if (now - ix[k].t > CFG.ROOM_SEC * 1000 || !CacheService.getScriptCache().get('rm_' + k)) delete ix[k]; });
+    // mỗi người chỉ mở tối đa 3 phòng đang chờ
+    const mine = Object.keys(ix).filter(k => ix[k].u === norm_(user.username)); if (mine.length >= 3) return { ok: false, error: 'Bạn đang có 3 phòng chờ – vào phòng cũ hoặc rời bớt' };
+    let code = ''; for (let t = 0; t < 20 && (!code || ix[code] || CacheService.getScriptCache().get('rm_' + code)); t++) { code = ''; for (let i = 0; i < 4; i++) code += ROOM_CHARS.charAt(Math.floor(Math.random() * ROOM_CHARS.length)); }
+    const fp = first === 'guest' ? 1 : first === 'host' ? 0 : Math.floor(Math.random() * 2);
+    const room = { code, game, cfg: roomCfg_(game, cfg), created: now, status: 'wait', g: 0, first: fp, moves: [], res: null, score: [0, 0, 0], again: [false, false], rev: 0,
+      players: [{ u: norm_(user.username), name: String(user.name || user.username).slice(0, 40), left: false }, null] };
+    roomSave_(room); ix[code] = { g: game, t: now, u: norm_(user.username) }; roomIdxSave_(ix);
+    return roomView_(room, 0);
+  } finally { lock.releaseLock(); }
+}
+function roomList_(token, game) {
+  const user = authFresh_(token);
+  if (!user) return { ok: false, expired: true, error: 'Phiên đăng nhập đã hết hạn' };
+  const ix = roomIdx_(), now = Date.now(), out = [];
+  Object.keys(ix).forEach(k => { if (game && ix[k].g !== game) return; const room = roomLoad_(k); if (!room || room.status !== 'wait' || now - ix[k].t > CFG.ROOM_SEC * 1000) return;
+    out.push({ code: k, game: room.game, host: room.players[0].name, cfg: room.cfg, mine: room.players[0].u === norm_(user.username), ago: Math.round((now - room.created) / 1000) }); });
+  out.sort((a, b) => a.ago - b.ago);
+  return { ok: true, rooms: out.slice(0, 20) };
+}
+function roomJoin_(token, code) {
+  return roomWith_(token, code, (room, me, user) => {
+    if (me >= 0) { room.players[me].left = false; return { save: true }; }                 // vào lại phòng của mình
+    if (room.players[1]) return { out: { ok: false, error: 'Phòng đã đủ 2 người' } };
+    room.players[1] = { u: norm_(user.username), name: String(user.name || user.username).slice(0, 40), left: false }; room.status = 'play';
+    const ix = roomIdx_(); delete ix[room.code]; roomIdxSave_(ix);
+    return { save: true, out: undefined, me: 1 };
+  });
+}
+function roomGet_(token, code, rev) {
+  const user = authFresh_(token);
+  if (!user) return { ok: false, expired: true, error: 'Phiên đăng nhập đã hết hạn' };
+  const room = roomLoad_(code); if (!room) return { ok: false, error: 'Không thấy phòng (đã đóng hoặc nhập sai mã)' };
+  const me = roomMe_(room, user); if (me < 0) return { ok: false, error: 'Bạn không ở trong phòng này' };
+  if (rev !== undefined && Number(rev) === room.rev) return { ok: true, same: true, rev: room.rev };
+  return roomView_(room, me);
+}
+function roomMove_(token, code, g, seq, mv, res) {
+  return roomWith_(token, code, (room, me) => {
+    if (me < 0) return { out: { ok: false, error: 'Bạn không ở trong phòng này' } };
+    if (room.status !== 'play' || room.res) return { out: { ok: false, error: 'Ván đã kết thúc hoặc chưa đủ người' } };
+    if (Number(g) !== room.g) return { out: { ok: false, stale: true, error: 'Ván đã đổi' } };
+    if (Number(seq) !== room.moves.length) return { out: { ok: false, stale: true, error: 'Nước đi bị lệch số thứ tự – đang đồng bộ lại' } };
+    if (roomTurn_(room, room.moves.length) !== me) return { out: { ok: false, error: 'Chưa tới lượt bạn' } };
+    if (room.moves.length >= CFG.ROOM_MAX_MOVES) return { out: { ok: false, error: 'Ván quá dài' } };
+    if (!roomMoveOk_(room, mv)) return { out: { ok: false, error: 'Nước đi không hợp lệ' } };
+    room.moves.push(mv);
+    if (res && typeof res === 'object') { const w = Number(res.w); if (w === 0 || w === 1 || w === 2) { room.res = { w, why: String(res.why || '').replace(/[^a-z_]/g, '').slice(0, 20) }; room.status = 'end'; roomScore_(room); } }
+    return { save: true };
+  });
+}
+function roomScore_(room) { if (room.res.w === 2) room.score[2]++; else room.score[room.res.w]++; }
+function roomEnd_(token, code, g, w, why) {                                     // đầu hàng / hết giờ / hòa: kết thúc ván hiện tại
+  return roomWith_(token, code, (room, me) => {
+    if (me < 0) return { out: { ok: false, error: 'Bạn không ở trong phòng này' } };
+    if (room.res || Number(g) !== room.g || room.status !== 'play') return {};
+    const ww = Number(w); const reason = String(why || '').replace(/[^a-z_]/g, '').slice(0, 20);
+    if (reason === 'resign') room.res = { w: 1 - me, why: 'resign' };              // chỉ được đầu hàng cho chính mình
+    else if (ww === 0 || ww === 1 || ww === 2) room.res = { w: ww, why: reason || 'end' };
+    else return { out: { ok: false, error: 'Kết quả không hợp lệ' } };
+    room.status = 'end'; roomScore_(room); return { save: true };
+  });
+}
+function roomAgain_(token, code, g) {                                           // cả hai bấm "ván nữa" → ván mới, đổi người đi trước
+  return roomWith_(token, code, (room, me) => {
+    if (me < 0) return { out: { ok: false, error: 'Bạn không ở trong phòng này' } };
+    if (!room.res || Number(g) !== room.g) return {};
+    room.again[me] = true;
+    if (room.again[0] && room.again[1]) { room.g++; room.first = 1 - room.first; room.moves = []; room.res = null; room.again = [false, false]; room.status = 'play'; if (room.cfg && room.cfg.seed) room.cfg.seed = (room.cfg.seed * 48271) % 2147483647 || 1; }
+    return { save: true };
+  });
+}
+function roomLeave_(token, code) {
+  return roomWith_(token, code, (room, me) => {
+    if (me < 0) return { out: { ok: true } };
+    if (room.status === 'wait') { CacheService.getScriptCache().remove('rm_' + room.code); const ix = roomIdx_(); delete ix[room.code]; roomIdxSave_(ix); return { out: { ok: true, closed: true } }; }
+    room.players[me].left = true;
+    if (!room.res && room.status === 'play') { room.res = { w: 1 - me, why: 'leave' }; room.status = 'end'; roomScore_(room); }
+    return { save: true, out: { ok: true } };
+  });
 }
 
 /* ---------------- Luyện phỏng vấn (chỉ Admin) ----------------

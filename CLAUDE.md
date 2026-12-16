@@ -33,6 +33,7 @@ Ngôn ngữ giao diện: tiếng Anh / tiếng Việt; trao đổi với chủ d
 | Học sử dụng AI (bài học, nền tảng AI, trình tạo prompt) | `ai-learning/index.html`, `data-lessons.js`, `data-platforms.js` | tools.md |
 | Công cụ (Luyện Phỏng Vấn, Chuỗi Dung Sai…) | `JLTN_WEBSITE.html` (TOOLS), `interview.js`, `tools/stackup.html` | tools.md |
 | Trò chơi nhỏ Relax | `fun.js` | relax-genesis.md |
+| Trò cờ Relax (Caro Ryobi, Cờ Vua, Cờ Tướng, phòng online) | `boardgames/*.js`, `fun.js` (ô trò chơi), `apps-script/Code.gs` (`room_*`), ảnh bàn / quân `assets/boardgames/` (`tools/slice_boardgames.py`) | boardgames.md |
 | Game Bản Nguyên Kỳ Duyên | `genesis.js` | relax-genesis.md, balance-todo.md |
 | Ảnh trong game Bản Nguyên Kỳ Duyên (vật phẩm, dị năng, truyền kỳ, huy hiệu) | `art.js`, `assets/`, `docs/art-mapping.md` | relax-genesis.md |
 | Huyết Sử (22 chương) | `genesis-lore-src/cNN.txt` → `build.js` → `genesis-lore.js`; truyện: `story/` | relax-genesis.md |
