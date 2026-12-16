@@ -2,6 +2,7 @@
 //   A. Trang thử (boardgames/*.js trong trang trống): chơi với máy / 2 người / hướng dẫn / phong cấp / chiếu / đi lại / gợi ý / xoay bàn
 //   B. Phòng online với 2 trình duyệt + Code.gs thật (tools/gas-mock.js): caro, cờ vua (chiếu hết, ván nữa, rời phòng, nước đi sai), cờ tướng
 //   C. Trang thật JLTN_WEBSITE.html: ô trò chơi ở Relax, nạp file theo yêu cầu, ghi thắng / thua vào npdFun.bg, điện thoại dọc / ngang không tràn, nút ≥ 44px
+//   E. Giao diện ảnh (assets/boardgames): bàn + quân vẽ sẵn, tắt ảnh / ảnh lỗi thì quay về kiểu cũ, quân không bị cắt, không tràn, nút ≥ 44px
 // Chạy: node tools/test-boardgames-ui.js     (SHOTS=thư_mục để lưu ảnh chụp màn hình điện thoại; PARTS=B chỉ chạy phần B)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -19,10 +20,10 @@ const PH = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: tr
 const STUB = (user, tok) => `window.__S={};window.lsGet=(k,d)=>{const v=window.__S[k];return v===undefined?d:JSON.parse(JSON.stringify(v))};window.lsSet=(k,v)=>{window.__S[k]=JSON.parse(JSON.stringify(v))};window.uKey=k=>k+'@t';
  window.NPD={user:()=>${user ? `({username:'${user.u}',name:'${user.n}'})` : 'null'},call:(a,pl)=>${tok ? `window.gasPost(Object.assign({action:a,token:'${tok}'},pl||{}))` : `Promise.resolve({ok:false,error:'Yêu cầu không hợp lệ'})`},expired(){}};`;
 async function harness(browser, games, o) {
-  o = o || {}; const ctx = await browser.newContext(PH), p = await ctx.newPage(); p.errs = []; p.recs = [];
+  o = o || {}; const ctx = await browser.newContext(o.vp ? Object.assign({}, PH, { viewport: o.vp }) : PH), p = await ctx.newPage(); p.errs = []; p.recs = [];
   p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') p.errs.push(m.text()); }); p.on('dialog', d => d.accept());
   await p.exposeFunction('gasPost', req => G.post(Object.assign({}, req))); await p.exposeFunction('recHook', r => p.recs.push(r));
-  await p.setContent('<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:14px/1.4 system-ui,sans-serif;margin:8px}</style></head><body><div id="fnStage"></div></body></html>');
+  await p.setContent('<html><head>' + (o.base ? '<base href="' + o.base + '">' : '') + '<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:14px/1.4 system-ui,sans-serif;margin:8px}</style></head><body><div id="fnStage"></div></body></html>');
   const tok = o.user && !o.noServer ? G.post({ action: 'login', username: o.user.u, password: o.user.p }).token : null;
   await p.addScriptTag({ content: STUB(o.user, tok) });
   for (const f of ['core.js', ...games]) await p.addScriptTag({ content: fs.readFileSync(path.join(BGD, f), 'utf8') });
@@ -156,9 +157,9 @@ const metrics = p => p.evaluate(() => { const out = { over: document.documentEle
 async function partC(browser) {
   G.reset([['an', 'MatKhauAn123', 'An Nguyễn', 'Member', ''], ['binh', 'MatKhauBinh123', 'Bình Lê', 'Member', '']]);
   console.log('C1. Trang thật (điện thoại dọc): ô trò chơi, nạp theo yêu cầu, ghi kết quả'); const P = await site(browser, 'an', 'MatKhauAn123', PH);
-  ok(!P.reqs.some(u => /boardgames\//.test(u)), 'chưa mở Relax thì không tải file nào của boardgames/');
+  ok(!P.reqs.some(u => /boardgames\//.test(u)), 'chưa mở Relax thì không tải file nào của boardgames/ (kể cả ảnh assets/boardgames/)');
   await P.evaluate(() => showTab('fun')); await P.waitForSelector('.fn-tile'); ok(await P.evaluate(() => ['caro', 'chess', 'xiangqi'].every(k => !!document.querySelector(`.fn-tile[data-k=${k}]`))), 'Relax có 3 ô: Caro Ryobi, Cờ Vua, Cờ Tướng'); ok(!P.reqs.some(u => /boardgames\//.test(u)), 'mở Relax vẫn chưa tải boardgames/ (chỉ tải khi bấm vào trò)');
-  await P.click('.fn-tile[data-k=chess]'); await P.waitForSelector('#fnStage .bg-duel'); ok(P.reqs.some(u => /boardgames\/core\.js\?v=20261216a/.test(u)) && P.reqs.some(u => /boardgames\/chess\.js/.test(u)) && !P.reqs.some(u => /caro\.js|xiangqi\.js/.test(u)), 'bấm Cờ Vua chỉ tải core + engine + duel + chess (có ?v=)');
+  await P.click('.fn-tile[data-k=chess]'); await P.waitForSelector('#fnStage .bg-duel'); await sleep(600); ok(P.reqs.some(u => /assets\/boardgames\/chess_board\.webp\?v=/.test(u)) && !P.reqs.some(u => /assets\/boardgames\/xq_/.test(u)), 'ảnh chỉ tải khi mở trò: bấm Cờ Vua tải ảnh cờ vua, chưa tải ảnh cờ tướng'); ok(P.reqs.some(u => /boardgames\/core\.js\?v=\d{8}[a-z]/.test(u)) && P.reqs.some(u => /boardgames\/chess\.js/.test(u)) && !P.reqs.some(u => /caro\.js|xiangqi\.js/.test(u)), 'bấm Cờ Vua chỉ tải core + engine + duel + chess (có ?v=)');
   let m = await metrics(P); ok(!m.over && m.small.length === 0, `menu cờ vua: không tràn ngang, nút ≥ 44px ${m.small.join(' ')}`); await shot(P, 'site_chess_menu');
   await P.selectOption('#dAI', '1'); await P.selectOption('#dSide', 'w'); await P.click('[data-bg=start][data-k=ai]'); await taps(P, 'BGChess', 'e2e4'); await waitFor(async () => /e4\s+\S+/.test((await histText(P)).replace(/\s+/g, ' ')));
   m = await metrics(P); ok(!m.over && m.small.length === 0 && m.bdRight <= m.vw, `ván cờ vua: bàn ${m.bdW}px trong màn ${m.vw}px, không tràn, nút ≥ 44px ${m.small.join(' ')}`); await shot(P, 'site_chess_game');
@@ -240,8 +241,64 @@ async function partD(browser) {
   const errs = [...p.errs, ...A.errs, ...B.errs]; ok(errs.length === 0, 'không lỗi JS ' + errs.slice(0, 3).join(' | ')); await p.context().close(); await A.context().close(); await B.context().close();
 }
 
+async function partE(browser) {
+  const base = `http://127.0.0.1:${srv.address().port}/`, H = (games, o) => harness(browser, games, Object.assign({ base }, o || {}));
+  const CHESS = ['chess-engine.js', 'duel.js', 'chess.js'], XQ = ['xiangqi-engine.js', 'duel.js', 'xiangqi.js'];
+  const geo = p => p.evaluate(() => { const bd = document.querySelector('.bg-bd'), wrap = document.getElementById('bgBdBox'), w = wrap.getBoundingClientRect(), imgs = [...document.querySelectorAll('.bg-sq img')];
+    const top = Math.min(...imgs.map(i => i.getBoundingClientRect().top)), cell = document.querySelector('.bg-sq').getBoundingClientRect();
+    return { skin: !!document.querySelector('.bg-skin'), n: imgs.length, loaded: imgs.every(i => i.complete && i.naturalWidth > 0), clipped: top < w.top - 0.5, cw: cell.width, ch: cell.height,
+      over: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1, wrapScroll: wrap.scrollWidth > wrap.clientWidth + 1 || wrap.scrollHeight > wrap.clientHeight + 1,
+      small: [...document.querySelectorAll('.bg-btn')].filter(b => b.getBoundingClientRect().height < 43.5).length }; });
+  console.log('E1. Cờ vua – ảnh bàn + quân, điện thoại dọc');
+  let p = await H(CHESS); await mount(p, 'chess'); await sleep(500);
+  ok(await p.evaluate(() => !!document.getElementById('dSkin') && document.getElementById('dSkin').checked), 'menu có ô "Bàn và quân vẽ hình", mặc định bật');
+  await p.click('[data-bg=start][data-k=local]'); await sleep(300); let g = await geo(p); await shot(p, 'skin_chess_start');
+  ok(g.skin && g.n === 32 && g.loaded, `dùng ảnh: ${g.n}/32 quân là <img>, tất cả đã tải xong`);
+  ok(!g.clipped, 'đầu quân (Vua, Hậu hàng trên cùng) không bị cắt ở mép trên'); ok(!g.over && !g.wrapScroll, 'không tràn ngang / dọc'); ok(g.cw >= 36 && g.ch >= 36, `ô cờ đủ to để chạm (${Math.round(g.cw)}×${Math.round(g.ch)} px)`); ok(g.small === 0, 'mọi nút ≥ 44px');
+  ok(await p.evaluate(() => !document.querySelector('.bg-cp')), 'không còn quân SVG của kiểu cũ');
+  await p.click('.bg-sq[data-s="52"]'); ok(await p.evaluate(() => document.querySelectorAll('.bg-sq.sel').length === 1 && document.querySelectorAll('.bg-sq.tg').length === 2), 'chạm vào quân Tốt e2 (ảnh) → chọn quân, hiện 2 chấm (e3, e4)');
+  await taps(p, 'BGChess', 'e2e4', 'e7e5', 'g1f3'); ok((await histText(p)).includes('Nf3'), 'đi quân bằng ảnh bình thường: ' + (await histText(p)).replace(/\s+/g, ' ').trim());
+  await shot(p, 'skin_chess_game');
+  await p.click('[data-bg=flip]'); g = await geo(p); ok(g.skin && g.n === 32 && !g.clipped, 'xoay bàn vẫn đủ 32 quân, không bị cắt (Vua trắng lên trên)'); await shot(p, 'skin_chess_flip');
+  console.log('E2. Cờ vua – chọn quân phong cấp dùng ảnh'); await p.click('[data-bg=menuback]'); await p.click('[data-bg=start][data-k=local]');
+  await taps(p, 'BGChess', 'a2a4', 'b7b5', 'a4b5', 'a7a6', 'b5a6', 'h7h6', 'a6a7', 'h6h5', 'a7b8');
+  ok(await p.evaluate(() => document.querySelectorAll('[data-bg=promo] img.bg-pk').length) === 4, 'bốn nút phong cấp đều có ảnh quân'); await shot(p, 'skin_chess_promo');
+  ok(await p.evaluate(() => [...document.querySelectorAll('[data-bg=promo]')].every(b => b.getBoundingClientRect().height >= 43.5)), 'nút phong cấp ≥ 44px');
+  await p.click('[data-bg=promo][data-k=q]'); ok((await histText(p)).includes('axb8=Q'), 'chọn Hậu bằng nút có ảnh → axb8=Q');
+  console.log('E3. Cờ vua – hướng dẫn dùng ảnh'); await p.click('[data-bg=menuback]'); await p.click('[data-bg=help]'); await p.click('[data-bg=tu-next]'); await sleep(200);
+  ok(await p.evaluate(() => !!document.querySelector('#bgDemo .bg-skin') && document.querySelectorAll('#bgDemo img').length > 0), 'bàn ví dụ trong hướng dẫn cũng dùng ảnh');
+  await p.evaluate(() => document.querySelector('#bgDemo .bg-sq img.pw').click()); await sleep(100);
+  ok(await p.evaluate(() => document.querySelectorAll('#bgDemo .bg-sq.tg').length) > 0, 'chạm quân ví dụ vẫn hiện chấm nước đi'); await p.click('[data-bg=tu-close]');
+  console.log('E4. Tắt "Bàn và quân vẽ hình" → kiểu cũ'); await p.evaluate(() => document.getElementById('dSkin').click()); await p.click('[data-bg=start][data-k=local]'); await sleep(200); g = await geo(p).catch(() => null);
+  ok(await p.evaluate(() => !document.querySelector('.bg-skin') && document.querySelectorAll('.bg-cp').length === 32 && !document.querySelector('.bg-sq img')), 'kiểu cũ: 32 quân SVG, không có ảnh');
+  ok(await p.evaluate(() => (BG.pref('chess', {}) || {}).skin === false), 'lựa chọn được nhớ (npdBgUi: skin=false)');
+  await p.context().close();
+  console.log('E5. Ảnh không tải được → tự dùng kiểu cũ, không vỡ');
+  p = await H(CHESS); await p.route('**/assets/boardgames/**', r => r.abort()); await mount(p, 'chess'); await sleep(500); await p.click('[data-bg=start][data-k=local]'); await sleep(300);
+  ok(await p.evaluate(() => !document.querySelector('.bg-skin') && document.querySelectorAll('.bg-cp').length === 32 && document.querySelectorAll('.bg-sq').length === 64), 'ảnh lỗi: vẫn bàn 8×8 với 32 quân SVG');
+  await taps(p, 'BGChess', 'e2e4'); ok((await histText(p)).includes('e4'), 'vẫn chơi được bình thường');
+  ok(p.errs.filter(e => !/Failed to load resource|ERR_FAILED/.test(e)).length === 0, 'không lỗi JS khi ảnh hỏng'); await p.context().close();
+  console.log('E6. Cờ tướng – ảnh bàn + quân chữ Hán');
+  p = await H(XQ); await mount(p, 'xiangqi'); await sleep(500); await p.click('[data-bg=start][data-k=local]'); await sleep(300); g = await geo(p); await shot(p, 'skin_xiangqi_start');
+  ok(g.skin && g.n === 32 && g.loaded && await p.evaluate(() => document.querySelectorAll('.bg-sq img.bg-pd').length === 32 && document.querySelectorAll('.bg-sq').length === 90), 'bàn 9×10 = 90 giao điểm, 32 quân là ảnh đã tải xong');
+  ok(!g.over && !g.wrapScroll && g.small === 0, 'không tràn, nút ≥ 44px'); ok(g.cw >= 34 && g.ch >= 30, `giao điểm đủ to để chạm (${Math.round(g.cw)}×${Math.round(g.ch)} px)`);
+  const pos = await p.evaluate(() => { const bd = document.querySelector('.bg-bd').getBoundingClientRect(), c = document.querySelector('.bg-sq[data-s="' + BGXiangqi.nameSq('e1') + '"]').getBoundingClientRect(), im = document.querySelector('.bg-sq[data-s="' + BGXiangqi.nameSq('e1') + '"] img').getBoundingClientRect(); return { dx: Math.abs((im.left + im.width / 2) - (c.left + c.width / 2)), dy: Math.abs((im.top + im.height / 2) - (c.top + c.height / 2)), dia: im.width, ch: c.height, bw: bd.width, ex: (c.left + c.width / 2 - bd.left) / bd.width, ey: (c.top + c.height / 2 - bd.top) / bd.height }; });
+  ok(pos.dx < 1.5 && pos.dy < 1.5 && pos.dia <= pos.ch * 0.95, `quân nằm giữa giao điểm (lệch ${pos.dx.toFixed(1)}, ${pos.dy.toFixed(1)} px), đường kính ${Math.round(pos.dia)} ≤ chiều cao ô ${Math.round(pos.ch)}`);
+  ok(Math.abs(pos.ex - (181.5 + 4 * 82.5 - 137) / 750) < .006 && Math.abs(pos.ey - (182 + 9 * 73.2 - 137) / 750) < .008, `tâm ô e1 trùng giao điểm e1 trên ảnh bàn (${pos.ex.toFixed(3)}, ${pos.ey.toFixed(3)})`);
+  await p.click('.bg-sq[data-s="' + (await p.evaluate(() => BGXiangqi.nameSq('h1'))) + '"]'); ok(await p.evaluate(() => document.querySelectorAll('.bg-sq.sel').length === 1 && document.querySelectorAll('.bg-sq.tg').length === 2), 'chạm Mã h1 (ảnh) → 2 chấm (g3, i3)');
+  await p.click('[data-bg=flip]'); await sleep(100); ok(await p.evaluate(() => document.querySelectorAll('.bg-sq img').length === 32 && document.querySelector('.bg-edgeS span').textContent === '1'), 'xoay bàn: nhãn hàng đảo (trên cùng là 1), đủ 32 quân'); await p.click('[data-bg=flip]');
+  console.log('E7. Cờ tướng – chữ Việt: quân vẽ bằng mã trên ảnh bàn'); await p.click('[data-bg=menuback]'); await p.evaluate(() => document.getElementById('dHan').click()); await p.click('[data-bg=start][data-k=local]'); await sleep(200);
+  ok(await p.evaluate(() => !!document.querySelector('.bg-skin') && document.querySelectorAll('.bg-sq img.bg-pd').length === 0 && document.querySelectorAll('.bg-xp').length === 32), 'chữ Việt: giữ ảnh bàn, 32 quân vẽ bằng mã (tên Việt)'); await shot(p, 'skin_xiangqi_viet');
+  noErr(p, 'không lỗi JS (cờ tướng)'); await p.context().close();
+  console.log('E8. Điện thoại nằm ngang');
+  p = await H(CHESS, { vp: { width: 844, height: 390 } }); await mount(p, 'chess'); await sleep(500); await p.click('[data-bg=start][data-k=local]'); await sleep(300); g = await geo(p);
+  ok(g.skin && g.n === 32 && !g.clipped && !g.over && g.small === 0, 'cờ vua ngang: đủ quân, không cắt, không tràn ngang, nút ≥ 44px'); await p.context().close();
+  p = await H(XQ, { vp: { width: 844, height: 390 } }); await mount(p, 'xiangqi'); await sleep(500); await p.click('[data-bg=start][data-k=local]'); await sleep(300); g = await geo(p);
+  ok(g.skin && g.n === 32 && !g.over && g.small === 0, 'cờ tướng ngang: đủ quân, không tràn ngang, nút ≥ 44px'); await p.context().close();
+}
+
 (async () => {
   await new Promise(r => srv.listen(0, r)); const browser = await chromium.launch();
-  for (const [k, part] of [['A', partA], ['B', partB], ['C', partC], ['D', partD]]) { if (!(process.env.PARTS || 'ABCD').includes(k)) continue; try { await part(browser); } catch (e) { console.log('LỖI', e.stack); bad++; } }
+  for (const [k, part] of [['A', partA], ['B', partB], ['C', partC], ['D', partD], ['E', partE]]) { if (!(process.env.PARTS || 'ABCDE').includes(k)) continue; try { await part(browser); } catch (e) { console.log('LỖI', e.stack); bad++; } }
   await browser.close(); srv.close(); console.log(bad ? `\n${bad} KIỂM TRA LỖI` : '\nTất cả đạt'); process.exit(bad ? 1 : 0);
 })();

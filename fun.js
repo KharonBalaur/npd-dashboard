@@ -217,7 +217,7 @@
 
   // ---------- Trò cờ: Caro Ryobi, Cờ Vua, Cờ Tướng (thư mục boardgames/, nạp khi mở trò lần đầu) ----------
   // core.js (dùng chung) → engine → giao diện. Kết quả (thắng / thua / hòa) ghi vào npdFun.bg; lỗi tải thì báo, không ảnh hưởng các trò khác.
-  const BGV = '20261216a', BGJS = { caro: ['caro-engine.js', 'caro-tools.js', 'caro.js'], chess: ['chess-engine.js', 'duel.js', 'chess.js'], xiangqi: ['xiangqi-engine.js', 'duel.js', 'xiangqi.js'] }, bgJs = {};
+  const BGV = '20261217a', BGJS = { caro: ['caro-engine.js', 'caro-tools.js', 'caro.js'], chess: ['chess-engine.js', 'duel.js', 'chess.js'], xiangqi: ['xiangqi-engine.js', 'duel.js', 'xiangqi.js'] }, bgJs = {};
   const bgScript = f => bgJs[f] || (bgJs[f] = new Promise((ok, no) => { const el = document.createElement('script'); el.src = 'boardgames/' + f + '?v=' + BGV; el.onload = ok; el.onerror = () => { delete bgJs[f]; no(new Error(f)); }; document.head.appendChild(el); }));
   const bgLoad = async k => { await bgScript('core.js'); for (const f of BGJS[k]) await bgScript(f); };
   const bgRec = k => r => { if (r !== 'w' && r !== 'l' && r !== 'd') return; const d = fs(); d.bg = d.bg && typeof d.bg === 'object' ? d.bg : {}; const o = d.bg[k] = Object.assign({ w: 0, l: 0, d: 0 }, d.bg[k]); o[r] = (+o[r] || 0) + 1; fsave(d); };

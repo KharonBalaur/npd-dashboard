@@ -57,6 +57,10 @@
     checkText: 'Chiếu! Vua đang bị tấn công – phải thoát chiếu.',
     reasons: { checkmate: 'chiếu hết', stalemate: 'pat (hết nước đi mà không bị chiếu)', insufficient: 'không đủ quân để chiếu hết', fifty: '50 nước không ăn quân / đi Tốt', repetition: 'lặp thế 3 lần', resign: 'đối thủ đầu hàng', leave: 'đối thủ rời phòng' },
     tutorial: steps,
+    // ảnh bàn + quân vẽ sẵn (assets/boardgames, cắt bằng tools/slice_boardgames.py); vùng 8×8 ô nằm trong khung gỗ của ảnh bàn 750×750
+    skin: { board: 'chess_board', grid: { x: 0.04667, y: 0.04667, w: 0.90733, h: 0.90733 }, maxBw: 500, pcls: 'bg-pi', pw: 88, ph: 200, chipH: 34,
+      piece: p => 'chess_' + (E.isW(p) ? 'w' : 'b') + p.toLowerCase(), chip: s => 'chess_' + s + 'k',
+      names: ['w', 'b'].reduce((a, c) => a.concat([...'kqrbnp'].map(t => 'chess_' + c + t)), []) },
   };
   DEF.css = '';
   const CSS = `
@@ -66,6 +70,8 @@
 .bg-rk,.bg-fl{position:absolute;font:700 10px/1 system-ui,sans-serif;font-style:normal;pointer-events:none;z-index:2} .bg-rk{left:2px;top:2px} .bg-fl{right:2px;bottom:1px}
 .bg-chess .bg-sq.l .bg-rk,.bg-chess .bg-sq.l .bg-fl{color:#b58863} .bg-chess .bg-sq.d .bg-rk,.bg-chess .bg-sq.d .bg-fl{color:#f0d9b5}
 .bg-chess{box-shadow:0 0 0 3px #7a5638,0 3px 10px rgba(0,0,0,.2);border-radius:2px;margin:3px}
+.bg-chess.bg-skin{box-shadow:none;border-radius:0;margin:calc(var(--cs)*.4) 0 0} .bg-chess.bg-skin .bg-sq.l,.bg-chess.bg-skin .bg-sq.d{background:none}
+.bg-chess.bg-skin .bg-sq.l .bg-rk,.bg-chess.bg-skin .bg-sq.l .bg-fl{color:#2f4a6b} .bg-chess.bg-skin .bg-sq.d .bg-rk,.bg-chess.bg-skin .bg-sq.d .bg-fl{color:#efe3c0}
 .bg-chip{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #1d2433;flex:none} .bg-chip.w{background:#fbfaf2} .bg-chip.b{background:#2b3345}
 `;
   (function () { if (document.getElementById('bg-chess-css')) return; const st = document.createElement('style'); st.id = 'bg-chess-css'; st.textContent = CSS; document.head.appendChild(st); })();

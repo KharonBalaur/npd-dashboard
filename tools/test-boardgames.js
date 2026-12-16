@@ -4,7 +4,7 @@
 //   · Caro Ryobi: luật (đủ K, đúng K, chặn 2 đầu, chơi ngược, 2 nước/lượt, nước đầu giữa, bàn cuộn), AI, 2 tool khác nhau, đấu bảng
 //   · Phòng online: room_* của Code.gs thật qua tools/gas-mock.js
 // Chạy: node tools/test-boardgames.js   (giao diện + trình duyệt: node tools/test-boardgames-ui.js)
-const path = require('path'), R = f => require(path.join(__dirname, '..', 'boardgames', f));
+const path = require('path'), fs = require('fs'), R = f => require(path.join(__dirname, '..', 'boardgames', f));
 let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('  ✗', m); } else if (process.env.V) console.log('  ✓', m); };
 const section = t => console.log(t);
 const BG = R('core.js'), CH = R('chess-engine.js'), XQ = R('xiangqi-engine.js'), CA = R('caro-engine.js');
@@ -161,5 +161,23 @@ section('Phòng online – room_* (Code.gs chạy trong Node)');
   call(C, 'room_new', { game: 'caro' }); call(C, 'room_new', { game: 'caro' }); call(C, 'room_new', { game: 'caro' }); r = call(C, 'room_new', { game: 'caro' }); ok(!r.ok && /3 phòng/.test(r.error), 'tối đa 3 phòng chờ');
   r = call(null, 'room_new', { game: 'caro' }); ok(!r.ok, 'chưa đăng nhập bị từ chối'); r = call(A, 'room_new', { game: 'poker' }); ok(!r.ok, 'trò lạ bị từ chối');
   r = call(A, 'room_new', { game: 'caro', cfg: { w: 999, h: -5, k: 99, rules: { x: 1 } } }); ok(r.ok && r.cfg.w === 30 && r.cfg.h === 3 && r.cfg.k <= 10, 'cấu hình được kẹp trong giới hạn'); }
+
+section('Ảnh bàn và quân (assets/boardgames – cờ vua, cờ tướng)');
+{
+  const dir = path.join(__dirname, '..', 'assets', 'boardgames');
+  const webp = f => { const b = fs.readFileSync(path.join(dir, f + '.webp')); if (b.toString('latin1', 0, 4) !== 'RIFF' || b.toString('latin1', 8, 12) !== 'WEBP') return null;
+    const k = b.toString('latin1', 12, 16); if (k !== 'VP8X') return { k, alpha: false }; return { k, alpha: !!(b[20] & 0x10), w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) }; };
+  const need = [['chess_board', 750, 750], ['xq_board', 750, 750]];
+  for (const c of 'wb') for (const t of 'kqrbnp') need.push([`chess_${c}${t}`, 88, 200]);
+  for (const c of 'rb') for (const t of 'kabnrcp') need.push([`xq_${c}${t}`, 112, 112]);
+  let miss = [], bad2 = [];
+  for (const [f, w, h] of need) { if (!fs.existsSync(path.join(dir, f + '.webp'))) { miss.push(f); continue; } const i = webp(f); if (!i || !i.alpha || i.w !== w || i.h !== h) bad2.push(f + ':' + JSON.stringify(i)); }
+  ok(miss.length === 0, `đủ ${need.length} file ảnh (bàn + 12 quân cờ vua + 14 quân cờ tướng)` + (miss.length ? ' – thiếu: ' + miss.join(', ') : ''));
+  ok(bad2.length === 0, 'mọi ảnh là webp có kênh trong suốt, đúng kích thước (bàn 750², quân cờ vua 88×200, quân cờ tướng 112²)' + (bad2.length ? ' – sai: ' + bad2.join(', ') : ''));
+  const src = n => fs.readFileSync(path.join(__dirname, '..', 'boardgames', n), 'utf8');
+  ok(/skin:\s*\{\s*board:\s*'chess_board'/.test(src('chess.js')) && /skin:\s*\{\s*board:\s*'xq_board'/.test(src('xiangqi.js')), 'chess.js và xiangqi.js khai báo skin trỏ đúng tên ảnh bàn');
+  const total = fs.readdirSync(dir).filter(f => f.endsWith('.webp')).length; ok(total === need.length, `không có ảnh thừa trong assets/boardgames (${total}/${need.length})`);
+  ok(fs.readdirSync(dir).reduce((a, f) => a + fs.statSync(path.join(dir, f)).size, 0) < 400 * 1024, 'tổng dung lượng ảnh < 400 KB (nhẹ cho điện thoại)');
+}
 
 console.log(bad ? `\n${bad} / ${n} KIỂM TRA LỖI` : `\nTất cả ${n} kiểm tra đạt`); process.exit(bad ? 1 : 0);

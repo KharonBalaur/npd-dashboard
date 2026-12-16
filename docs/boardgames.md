@@ -12,9 +12,18 @@ Ba trò nằm ở tab Relax (ô trò chơi trong `fun.js`), **nạp theo yêu c�
 | `caro-engine.js` | Caro tổng quát W×H, K quân liền, luật tùy chọn (đúng K, chặn 2 đầu, nước đầu giữa, chơi ngược, 2 nước/lượt, bàn cuộn), AI 3 mức, rút 2 tool khác nhau |
 | `caro-tools.js` | 14 biểu tượng công cụ cầm tay (SVG tự vẽ, không phải logo hãng) làm quân cờ |
 | `duel.js` | Khung dùng chung cho cờ vua / cờ tướng: menu, với máy, 2 người, phòng, hướng dẫn tương tác, vẽ bàn |
-| `chess.js`, `xiangqi.js`, `caro.js` | Giao diện từng trò (quân cờ, hướng dẫn, riêng caro có đấu bảng) |
+| `chess.js`, `xiangqi.js`, `caro.js` | Giao diện từng trò (quân cờ, hướng dẫn, riêng caro có đấu bảng; cờ vua / cờ tướng khai báo khối `skin` dùng ảnh) |
+| `../assets/boardgames/*.webp`, `../tools/slice_boardgames.py` | Ảnh bàn + quân cờ vua / cờ tướng và công cụ cắt ảnh (xem mục dưới) |
 
 Engine dùng được cả trong trình duyệt (`window.BGChess`…) lẫn Node (`module.exports`) nên kiểm thử không cần trình duyệt.
+
+## Ảnh bàn và quân (cờ vua, cờ tướng) – `assets/boardgames/`
+Cờ vua và cờ tướng dùng ảnh vẽ sẵn cho bàn và quân (28 file webp, ~250 KB, có kênh trong suốt): `chess_board`, `xq_board` (750×750), `chess_{w|b}{k|q|r|b|n|p}` (88×200, cùng một khung, đáy thẳng hàng nên Vua cao nhất), `xq_{r|b}{k|a|b|n|r|c|p}` (112×112, chữ Hán: 帥仕相傌俥炮兵 / 將士象馬車砲卒).
+- Sinh bằng `python3 tools/slice_boardgames.py --chess-board … --chess-pieces … --xq-board … --xq-pieces …` (4 ảnh nền xanh #00FF00 1024×1024; khử nền, despill, bỏ dấu sao Gemini ở góc). Cần numpy, opencv-python-headless, pillow. Ảnh gốc không nằm trong repo. **Làm lại ảnh thì đổi `IMGV` trong `boardgames/duel.js`** (và `BGV` trong fun.js, `fun.js?v=` trong JLTN_WEBSITE.html).
+- Khối `skin` trong `chess.js` / `xiangqi.js` khai báo: tên ảnh bàn, vùng ô cờ trong ảnh bàn (`grid`, tỉ lệ 0..1 đo từ ảnh: cờ vua 8×8 ô vuông; cờ tướng 9×10 **giao điểm** – cột cách 82,5 px, hàng cách 73,2 px trên ảnh 750 px), kích thước quân, hàm quân → tên ảnh. `duel.js` (`renderSkin`) đặt lưới ô trong suốt đè lên ảnh bàn nên chạm, chấm nước đi, ô chọn / nước vừa đi / chiếu dùng chung code với kiểu cũ.
+- **Dự phòng:** `duel.js` tải trước TẤT CẢ ảnh; chỉ khi tải đủ mới dùng ảnh (`def._sk`). Một ảnh lỗi → cả trò quay về kiểu cũ (quân SVG / đĩa chữ vẽ bằng mã). Người chơi cũng tắt được ở menu (ô "Bàn và quân vẽ hình", `npdBgUi.<trò>.skin`).
+- Cờ tướng chọn "chữ Việt" thì giữ ảnh bàn, quân vẽ bằng mã (ảnh quân chỉ có chữ Hán). Nhãn hàng / cột nằm ngoài ảnh bàn, căn theo giao điểm.
+- Khi xoay bàn, ảnh bàn giữ nguyên (cả hai bàn đối xứng 180°; chữ 楚河 漢界 luôn đọc xuôi); chỉ quân và nhãn đổi chỗ.
 
 ## Chế độ chơi
 - **Với máy** (Dễ / Vừa / Khó), **2 người chung máy** (cờ vua / cờ tướng có tùy chọn tự xoay bàn), **phòng online**, **hướng dẫn** (bàn ví dụ chạm được: chạm quân thấy ô đi được, chạm ô để thử đi).
@@ -35,8 +44,8 @@ Kết thúc ván: người vừa đi nước cuối gửi kèm `res`; nếu thi�
 Máy chủ cũ (chưa có `room_*`): web vẫn chạy, sảnh báo "Máy chủ chưa cập nhật Apps Script", chơi với máy / 2 người không ảnh hưởng. **Sau khi merge: copy `apps-script/Code.gs` sang Apps Script rồi Deploy → Manage deployments → Edit → New version.**
 
 ## Kiểm thử
-- `node tools/test-boardgames.js`: engine (perft cờ vua / cờ tướng so với số chuẩn, luật, kết thúc ván, AI), đấu bảng, `room_*` bằng Code.gs thật (gas-mock). Không cần trình duyệt.
-- `node tools/test-boardgames-ui.js` (Chromium): chơi từng trò, hướng dẫn, phòng 2 trình duyệt, trang thật (ô trò chơi, ghi `npdFun.bg`, điện thoại dọc / ngang không tràn, nút ≥ 44px). `SHOTS=thư_mục` để lưu ảnh chụp, `PARTS=B` để chạy riêng một phần.
+- `node tools/test-boardgames.js`: engine (perft cờ vua / cờ tướng so với số chuẩn, luật, kết thúc ván, AI), đấu bảng, `room_*` bằng Code.gs thật (gas-mock), đủ 28 file ảnh webp đúng kích thước và có kênh trong suốt. Không cần trình duyệt.
+- `node tools/test-boardgames-ui.js` (Chromium): chơi từng trò, hướng dẫn, phòng 2 trình duyệt, trang thật (ô trò chơi, ghi `npdFun.bg`, điện thoại dọc / ngang không tràn, nút ≥ 44px) và phần E (giao diện ảnh: quân không bị cắt, giao điểm cờ tướng trùng đường kẻ, tắt ảnh / ảnh lỗi thì quay về kiểu cũ, nút phong cấp có ảnh). `SHOTS=thư_mục` để lưu ảnh chụp, `PARTS=B` để chạy riêng một phần.
 
 ## Chưa làm / ghi chú
 - Đấu bảng và loại trực tiếp chỉ có ở caro; cờ vua / cờ tướng chưa có.

@@ -60,6 +60,11 @@
     options: c => { HAN = c.han !== false; return `<label class="bg-chk"><input type="checkbox" id="dHan" ${HAN ? 'checked' : ''}><span><b>Quân cờ dùng chữ Hán</b><small>Bỏ chọn để hiện tên tiếng Việt (Tướng, Sĩ, Tượng, Mã, Xe, Pháo, Tốt) – hợp khi máy không có phông chữ Hán.</small></span></label>`; },
     readOptions: (c, g) => { if (g('dHan')) { c.han = g('dHan').checked; HAN = c.han; } },
     tutorial: steps,
+    // ảnh bàn + quân (chữ Hán) vẽ sẵn; ô cờ tướng căn theo GIAO ĐIỂM đường kẻ (9 cột cách 82,5 px, 10 hàng cách 73,2 px trên ảnh 750×750).
+    // Chọn "chữ Việt" thì quân vẫn vẽ bằng mã (piece trả null) trên ảnh bàn.
+    skin: { board: 'xq_board', grid: { x: 0.00433, y: 0.0112, w: 0.99, h: 0.97627 }, maxBw: 520, pcls: 'bg-pd', pw: 112, ph: 112, chipH: 28,
+      piece: p => (HAN ? 'xq_' + (E.isR(p) ? 'r' : 'b') + p.toLowerCase() : null), chip: s => 'xq_' + (s === 'w' ? 'r' : 'b') + 'k',
+      names: ['r', 'b'].reduce((a, c) => a.concat([...'kabnrcp'].map(t => 'xq_' + c + t)), []) },
   };
   const CSS = `
 .bg-xq{background:#f1d9a2;box-shadow:0 0 0 3px #7a5638,0 3px 10px rgba(0,0,0,.2);border-radius:2px;margin:3px}
@@ -71,6 +76,9 @@
 .bg-xp{position:relative;z-index:1;width:86%;height:86%;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fffbe9,#f3dfae);border:2px solid;box-shadow:inset 0 0 0 2px #f3dfae,0 1px 3px rgba(0,0,0,.35);font:700 calc(var(--cs)*.235)/1 system-ui,sans-serif;pointer-events:none;letter-spacing:-.3px}
 .bg-xp.han{font:700 calc(var(--cs)*.5)/1 "Noto Serif CJK SC","Noto Serif SC","Songti SC","SimSun","STSong","Source Han Serif SC",serif} .bg-xp.r{color:#c0281c;border-color:#c0281c} .bg-xp.b{color:#1d2433;border-color:#1d2433}
 .bg-chip.r{background:#c0281c;border-color:#8c1a12}
+.bg-xq.bg-skin{background:none;box-shadow:none;border-radius:0;margin:0} .bg-xq.bg-skin .bg-bdg{z-index:auto}
+.bg-xq.bg-skin .bg-xp{height:90%;width:auto;aspect-ratio:1}
+.bg-xq.bg-skin .bg-sq.lm::before,.bg-xq.bg-skin .bg-sq.hint::before,.bg-xq.bg-skin .bg-sq.chk::before{width:auto;height:92%;aspect-ratio:1}
 `;
   (function () { if (document.getElementById('bg-xq-css')) return; const st = document.createElement('style'); st.id = 'bg-xq-css'; st.textContent = CSS; document.head.appendChild(st); })();
   HAN = BG.pref('xiangqi', {}).han !== false;
