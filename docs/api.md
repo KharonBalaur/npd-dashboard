@@ -25,5 +25,12 @@ Chuyển từ `CLAUDE.md` nguyên văn (chỉ đổi chỗ, không bỏ thông t
 - {action:"iv_data", token} → {ok, items:[{id, t (q / k / meta), g, data, at}]} và {action:"iv_save", token, items:[{id, t, g, title, data}],
   replace, del:[id]} → {ok, saved, deleted} – tab "Phỏng vấn", CHỈ Quyền = Admin (authFresh_ đọc lại tab Tài khoản); id /^[\w:.-]{1,40}$/,
   ≤ 400 dòng / lần, mỗi data ≤ MINE_MAX. Không nằm trong READ_TABS / EDIT_TABS (action "data" / "save" không bao giờ gửi tab này).
+- Phòng chơi online của các trò cờ (boardgames/, xem docs/boardgames.md), cần đăng nhập, lưu trong CacheService (hết hạn 6 giờ):
+  {action:"room_new", token, game:"caro|chess|xiangqi", cfg, first:"random|host|guest"} → {ok, code, you, first, status, cfg, players:[{name,left}], moves, g, score, rev}
+  · {action:"room_list", token, game} → {ok, rooms:[{code, host, cfg, ago, mine}]} · {action:"room_join", token, code}
+  · {action:"room_get", token, code, rev} → {ok, same:true} khi rev không đổi, ngược lại cả phòng
+  · {action:"room_move", token, code, g, seq, mv, res?} (lệch g / seq → {stale:true}; mv: caro = chỉ số ô, cờ vua "e2e4"/"e7e8q", cờ tướng "h3e3"; res = {w:0|1|2, why} kèm nước cuối)
+  · {action:"room_end", token, code, g, why, w?} (why "resign" = chính người gọi đầu hàng) · {action:"room_again", token, code, g} (cả hai bấm → ván mới, đổi người đi trước) · {action:"room_leave", token, code}
+  Máy chủ kiểm lượt / số thứ tự / dạng nước đi, KHÔNG kiểm luật cờ (trình duyệt tự kiểm). Không bao giờ trả tên đăng nhập, chỉ tên hiển thị.
 - img_put / img_get / presence – còn trong Code.gs, hiện trang không dùng
 - {action:"logout", token}

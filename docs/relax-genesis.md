@@ -93,3 +93,6 @@ Chuyển từ `CLAUDE.md` nguyên văn (chỉ đổi chỗ, không bỏ thông t
 - Túi trữ vật: dòng riêng `.gx-shbag` ở chợ (nút `data-g="bagup"`), luôn có, không nằm trong kho theo năm `C.shop` và không đi qua `C.shop.sold` / `sid`. Mua món chợ khi túi đầy: món đã có trong túi vẫn mua được (chồng), món mới bị khóa ("Túi đầy").
 - Bản lưu cũ: `bagUpgrade` đổi `C.inv` (mảng id phẳng) sang `C.bag` một lần (cờ `bagv`), không bỏ món nào (chỉ bỏ id không còn trong dữ liệu, như trước), giữ thứ tự xuất hiện đầu tiên; chạy lại không đổi thêm. `C.inv` cũ được giữ nguyên làm bản gốc và mã mới không đọc nữa (tab chạy mã cũ không thấy túi rỗng và không xóa nhầm `bag`).
 - Bỏ / bán cả một chồng từ 2 món (trong hộp thoại túi đầy) hỏi xác nhận `confirm("Bỏ ×N Tên?")` / `confirm("Bán ×N Tên lấy V vàng?")`; ô chỉ 1 món thì làm ngay. Lời mời bị loại khi hàng đợi `C.offers` đầy (tối đa 4) được ghi nhật ký đời: "Bỏ lỡ cơ hội: <lời mời> (hàng đợi lời mời đầy)." (`offerPush`, `offerLbl`); lời mời túi không bao giờ bị loại.
+
+## Trò cờ: Caro Ryobi, Cờ Vua, Cờ Tướng (fun.js + boardgames/)
+Ba ô trò chơi ở Relax, mã nằm riêng trong `boardgames/` và chỉ tải khi bấm vào trò. Kết quả ghi vào `npdFun.bg.<caro|chess|xiangqi> = {w, l, d}` (chỉ thêm trường). Chi tiết (file, luật, phòng online, kiểm thử): `docs/boardgames.md`.
